@@ -8,6 +8,7 @@ SITE = "https://www.fisga.co"
 # Permanent redirects: old address → new address
 REDIRECTS = {
     "/promo": SITE + "/",
+    "/AIInsights": SITE + "/",
     "/case-study-go-to-market-pricing-porsche-912.html": "/case-studies/go-to-market-pricing-porsche-912",
     "/case-study-cpg-segmentation-electrodog-usa.html": "/case-studies/cpg-segmentation-electrodog-usa",
     "/case-study-plant-based-verdant-foods-launch.html": "/case-studies/plant-based-verdant-foods-launch",

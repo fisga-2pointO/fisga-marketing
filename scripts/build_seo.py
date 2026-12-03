@@ -28,7 +28,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.fisga.co"
 PARTIALS = os.path.join(ROOT, "scripts", "partials")
-SKIP_DIRS = {".git", ".claude", "scripts", "node_modules"}
+SKIP_DIRS = {".git", ".claude", "scripts", "node_modules", "orisa-template", "redesign"}
 
 # Copy rules for visible text on new pages (warnings, not errors)
 COPY_RULES = [
@@ -36,14 +36,18 @@ COPY_RULES = [
     ("AI-powered", '"AI-powered"'),
     ("synthetic", '"synthetic"'),
     ("simulation", '"simulation"'),
+    ("research tool", '"research tool"'),
     ("Census", "named federal agency"),
     ("BLS", "named federal agency"),
     ("FRED", "named federal agency"),
+    ("BRFSS", "named federal agency"),
+    ("General Social Survey", "named federal agency"),
+    ("PUMS", "named federal agency"),
     ("Bureau", "named federal agency"),
     ("CDC", "named federal agency"),
     ("USDA", "named federal agency"),
 ]
-COPY_RULE_PATHS = ("faq.html", "methodology.html", "learn/", "about/", "case-studies/index.html")
+COPY_RULE_PATHS = ("index.html", "faq.html", "methodology.html", "learn/", "about/", "case-studies/", "early-access.html")
 
 errors, warnings = [], []
 
@@ -288,9 +292,9 @@ def build_sitemap(pages):
 
 LLMS_HEADER = """# Fisga
 
-> Fisga is a decision intelligence and market research platform for CPG brands, operators and founders. It answers pricing, positioning, feasibility, concept testing and segmentation questions in minutes, grounded in U.S. federal data. Fisga is based in Salt Lake City, Utah, and was founded by Eduardo Henriques.
+> Fisga is a decision intelligence platform for CPG brands, the agencies that serve them, and Mexican brands entering the US. It answers pricing, positioning, feasibility, concept testing and segmentation questions in minutes, grounded in ground truth data. Fisga is based in Salt Lake City, Utah, and was founded by Eduardo Henriques.
 
-Every Fisga finding traces to a named public government dataset. Studies typically run in under 20 minutes, compared with six to eight weeks for traditional research. Contact: hello@fisga.co.
+Every Fisga finding traces to ground truth data: household, spending, labor and health data, not a live survey. Studies run in minutes, not months. Contact: hello@fisga.co.
 """
 
 LLMS_SECTIONS = [
