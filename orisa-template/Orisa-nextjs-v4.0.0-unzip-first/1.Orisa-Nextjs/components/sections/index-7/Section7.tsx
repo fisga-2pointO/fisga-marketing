@@ -65,7 +65,7 @@ export default function Section7() {
                                 ))}
                             </ul>
 
-                            <div className="sec-7-home-7__cta d-inline-flex align-items-stretch at_fade_anim">
+                            <div className="sec-7-home-7__cta d-inline-flex align-items-center gap-2 at_fade_anim">
                                 <Link href="https://koalendar.com/e/meet-with-fisga" target="_blank" rel="noopener" className="at-btn sec-7-home-7__cta-btn">
                                     <span>
                                         <span className="text-1">Book a demo</span>
@@ -85,11 +85,6 @@ export default function Section7() {
                         </div>
                     </div>
                 </div>
-            </div>
-
-            {/* Decorative rotating star */}
-            <div className="sec-7-home-7__star" aria-hidden="true">
-                <Image src="/assets/imgs/pages/home-7/sec-7-rotating.svg" alt="" width={100} height={100} />
             </div>
         </div>
     );

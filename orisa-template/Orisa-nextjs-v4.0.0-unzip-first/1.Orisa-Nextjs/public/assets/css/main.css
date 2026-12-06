@@ -21452,8 +21452,17 @@ input.footer-15__form-input:focus {
 /*----------------------------------------*/
 .sec-7-home-7 {
   position: relative;
-  background: #7f0b01;
-  color: #fefefe;
+  background: var(--at-theme-primary, #EBFC72);
+  color: #0C0C0A;
+}
+@media (min-width: 1200px) {
+  /* A large photo reads as cramped at the sitewide 48px text margin in a
+     way running copy doesn't, so give this section's edge more room.
+     !important: the .px-lg-5 utility class itself is !important. */
+  .sec-7-home-7 .container-2200 {
+    padding-left: 80px !important;
+    padding-right: 80px !important;
+  }
 }
 .sec-7-home-7__media {
   width: 100%;
@@ -21469,7 +21478,7 @@ input.footer-15__form-input:focus {
   display: block;
 }
 .sec-7-home-7__eyebrow {
-  color: #fefefe;
+  color: #0C0C0A;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.05em;
@@ -21480,7 +21489,7 @@ input.footer-15__form-input:focus {
   font-weight: 600;
   line-height: 52px;
   letter-spacing: -0.05em;
-  color: #fefefe;
+  color: #0C0C0A;
   max-width: 650px;
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px) {
@@ -21514,13 +21523,18 @@ input.footer-15__form-input:focus {
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: #fefefe;
+  color: #0C0C0A;
   margin: 0;
 }
-.sec-7-home-7__cta-btn {
-  background: var(--at-theme-primary, #f0460e);
-  color: #0C0C0A !important;
-  border-radius: 50px 0 0 50px;
+.sec-7-home-7 .sec-7-home-7__cta-btn {
+  /* Own background+text pair (not just color) so this always wins over
+     .at-btn's background-color, which previously left near-black text on
+     a near-black button here. Fully rounded (matching the hero's own CTA
+     pattern) and gapped from the circle, rather than a half-flat edge
+     jammed against it. */
+  background: #0C0C0A;
+  color: #fefefe !important;
+  border-radius: 50px;
   padding-inline: 27px;
   min-height: 50px;
 }
@@ -21528,7 +21542,7 @@ input.footer-15__form-input:focus {
   width: 50px;
   min-width: 50px;
   height: 50px;
-  background: var(--at-theme-primary, #f0460e);
+  background: #0C0C0A;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -21540,36 +21554,6 @@ input.footer-15__form-input:focus {
 }
 .sec-7-home-7__cta-circle img {
   display: block;
-}
-.sec-7-home-7__star {
-  position: absolute;
-  right: 100px;
-  bottom: 120px;
-  width: 100px;
-  height: 100px;
-  pointer-events: none;
-}
-.sec-7-home-7__star img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  animation: sec7Home7Spin 12s linear infinite;
-}
-@media only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
-  .sec-7-home-7__star {
-    right: 24px;
-    bottom: 24px;
-    opacity: 0.9;
-  }
-}
-
-@keyframes sec7Home7Spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 /*----------------------------------------*/
 /*  sec-8-home-7 (Team — Dedicated Team + Staggered Portrait Grid)
