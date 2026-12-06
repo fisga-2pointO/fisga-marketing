@@ -1,0 +1,111 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+
+// Early Access lead-capture form, used in both the hero and the closing
+// CTA. UI-only: there is no backend on the live site either, so this just
+// prevents the default submit and swaps in an inline confirmation message.
+
+const ROLE_OPTIONS = [
+    "Independent consultant",
+    "Agency or consultancy",
+    "Brand or operator",
+    "Investor or advisor",
+];
+
+const ARROW_SVG = (
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path
+            d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
+            fill="currentColor"
+        />
+    </svg>
+);
+
+export default function EarlyAccessForm({ idPrefix }: { idPrefix: string }) {
+    const [submitted, setSubmitted] = useState(false);
+
+    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        setSubmitted(true);
+    }
+
+    if (submitted) {
+        return (
+            <div
+                className="p-30"
+                style={{ background: "rgba(235,252,114,0.08)", border: "1px solid var(--at-theme-primary)", borderRadius: 12 }}
+                role="status"
+            >
+                <p className="fz-font-lg fw-600 mb-2" style={{ color: "var(--at-theme-primary)" }}>
+                    Request received
+                </p>
+                <p className="fz-font-md neutral-100 mb-0">
+                    You&apos;re on the list. Expect a message from us personally.
+                </p>
+            </div>
+        );
+    }
+
+    return (
+        <form onSubmit={handleSubmit} noValidate className="d-flex flex-column gap-3">
+            <input
+                type="text"
+                name="name"
+                id={`${idPrefix}-name`}
+                placeholder="Your name"
+                required
+                autoComplete="name"
+                aria-label="Your name"
+                className="bg-neutral-900 neutral-0 px-4 border-0 rounded-3 w-100"
+            />
+            <input
+                type="text"
+                name="company"
+                id={`${idPrefix}-company`}
+                placeholder="Company or consultancy"
+                required
+                autoComplete="organization"
+                aria-label="Company or consultancy"
+                className="bg-neutral-900 neutral-0 px-4 border-0 rounded-3 w-100"
+            />
+            <input
+                type="email"
+                name="email"
+                id={`${idPrefix}-email`}
+                placeholder="Your work email"
+                required
+                autoComplete="email"
+                aria-label="Your work email"
+                className="bg-neutral-900 neutral-0 px-4 border-0 rounded-3 w-100"
+            />
+            <select
+                name="role"
+                id={`${idPrefix}-role`}
+                required
+                defaultValue=""
+                aria-label="What best describes you?"
+                className="form-select bg-neutral-900 neutral-0 px-4 border-0 rounded-3 w-100"
+            >
+                <option value="" disabled>
+                    What best describes you?
+                </option>
+                {ROLE_OPTIONS.map((role) => (
+                    <option key={role} value={role} className="neutral-900">
+                        {role}
+                    </option>
+                ))}
+            </select>
+            <button type="submit" className="at-btn bg-theme-primary common-black justify-content-center mt-2">
+                <span>
+                    <span className="text-1">Request Early Access</span>
+                    <span className="text-2">Request Early Access</span>
+                </span>
+                <i>
+                    {ARROW_SVG}
+                    {ARROW_SVG}
+                </i>
+            </button>
+        </form>
+    );
+}

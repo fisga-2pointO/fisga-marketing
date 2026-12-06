@@ -23,7 +23,7 @@ export default function CharAnimEffect() {
 
           const chars = text.split("").map((char) => {
             const span = document.createElement("span");
-            span.textContent = char === " " ? " " : char;
+            span.textContent = char === " " ? " " : char;
             span.style.display = "inline-block";
             span.style.opacity = "0";
             span.style.transform = "translateY(20px)";
