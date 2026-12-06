@@ -12,7 +12,7 @@ import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
 export default function ElectroDogCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
             <CaseStudyHero
                 category="Consumer Segmentation &middot; Pet CPG"
                 date="June 6, 2026"

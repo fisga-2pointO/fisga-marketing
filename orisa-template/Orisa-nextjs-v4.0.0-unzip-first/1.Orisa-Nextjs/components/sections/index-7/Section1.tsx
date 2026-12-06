@@ -31,12 +31,11 @@ export default function Section1() {
                 <div className="sec-1-home-7__bg-right"></div>
             </div>
 
-            <div className="sec-1-home-7__img-wrap">
-                <div className="anim-zoomin">
-                    <HeroImageRotator />
-                </div>
-            </div>
-
+            {/* On desktop the image is absolutely positioned over the left
+                column regardless of source order; below the stacking
+                breakpoint it becomes an in-flow block, so it's placed after
+                the copy here so visitors read the pitch before the bare
+                product photo. */}
             <div className="container-fluid p-relative">
                 <div className="row g-0 align-items-stretch">
                     {/* LEFT: Hero image, kept clean */}
@@ -62,12 +61,13 @@ export default function Section1() {
                             {/* Headline with diagonal arrow */}
                             <div className="sec-1-home-7__headline-wrap p-relative">
                                 <h1 className="sec-1-home-7__headline text-white text-uppercase fw-700 mb-30 at_fade_anim" data-start="100%" data-delay="0.3">
-                                    Stop guessing your:<br />
-                                    Price.<br />
-                                    Your concept.<br />
-                                    Your launch.<br />
-                                    Your customer.<br />
-                                    Your market.
+                                    Stop guessing your:
+                                    <span className="sec-1-home-7__headline-list">
+                                        <span className="sec-1-home-7__headline-item">Price</span>
+                                        <span className="sec-1-home-7__headline-item">Concept</span>
+                                        <span className="sec-1-home-7__headline-item">Customer</span>
+                                        <span className="sec-1-home-7__headline-item">Market</span>
+                                    </span>
                                 </h1>
                                 <span className="sec-1-home-7__headline-arrow-cover d-none d-md-inline-block">
                                     <span className="sec-1-home-7__headline-arrow at_fade_anim" data-start="100%" data-delay="0.6">
@@ -78,7 +78,10 @@ export default function Section1() {
 
                             {/* Description */}
                             <p className="sec-1-home-7__desc text-white mb-40 at_fade_anim" data-start="100%" data-delay="0.5">
-                                Fisga models the buyers in your market from federal data and measures how they respond to your price, your product and your launch plan. You get a defensible answer in minutes, not a $30K study in six weeks.
+                                Fisga models your buyers from federal data and tests how they react to your price, product and launch plan.
+                                <span className="sec-1-home-7__desc-strong d-block fw-700">
+                                    A defensible answer in minutes. Not a $30K study in six weeks.
+                                </span>
                             </p>
 
                             {/* Primary CTA + icon bubble */}
@@ -99,6 +102,12 @@ export default function Section1() {
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <div className="sec-1-home-7__img-wrap">
+                <div className="anim-zoomin">
+                    <HeroImageRotator />
                 </div>
             </div>
         </div>

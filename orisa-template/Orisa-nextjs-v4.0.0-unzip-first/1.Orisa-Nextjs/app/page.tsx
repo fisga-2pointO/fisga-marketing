@@ -15,7 +15,7 @@ import Section11 from "@/components/sections/index-7/Section11";
 export default function Home() {
     return (
         <>
-            <Layout headerStyle={7} footerStyle={7}>
+            <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "dark" }}>
                 <Section1 />
                 <Section2 />
                 <Section6 />

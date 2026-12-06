@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import MenuClone from "./MenuClone";
 import { OffcanvasMenuMount } from "@/components/layout/MobileMenuCloneContext";
@@ -41,7 +42,24 @@ export default function SideBarServer() {
                     <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
                         <div className="at-offcanvas-logo">
                             <Link href="/">
-                                <h6 className="fw-700 fz-24 mb-0">Fisga</h6>
+                                {/* This panel's background flips with the theme toggle
+                                    (var(--at-common-white)), so the wordmark must too. */}
+                                <Image
+                                    width={2506}
+                                    height={852}
+                                    src="/assets/imgs/template/logo/fisga-logo-dark-dot.png"
+                                    alt="Fisga"
+                                    className="fisga-logo-dot fisga-logo-dot--light-bg"
+                                    style={{ width: "118px", height: "auto" }}
+                                />
+                                <Image
+                                    width={1384}
+                                    height={471}
+                                    src="/assets/imgs/template/logo/fisga-logo-white-dot.png"
+                                    alt="Fisga"
+                                    className="fisga-logo-dot fisga-logo-dot--dark-bg"
+                                    style={{ width: "118px", height: "auto" }}
+                                />
                             </Link>
                         </div>
                         <div className="at-offcanvas-close-btn">
@@ -89,7 +107,14 @@ export default function SideBarServer() {
                     <div className="at-offcanvas-2-left">
                         <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
                             <Link href="/">
-                                <h6 className="fw-700 fz-24 mb-0">Fisga</h6>
+                                <Image
+                                    width={1437}
+                                    height={471}
+                                    src="/assets/imgs/template/logo/fisga-logo-white-dot.png"
+                                    alt="Fisga"
+                                    className="fisga-logo-dot"
+                                    style={{ width: "118px", height: "auto" }}
+                                />
                             </Link>
                             <span className="hamburger-close-btn close-sidebar" role="button" tabIndex={0} aria-label="Close">
                                 <CloseIconSvg />

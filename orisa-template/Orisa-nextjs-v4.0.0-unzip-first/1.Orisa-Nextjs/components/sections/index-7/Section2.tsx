@@ -90,7 +90,7 @@ export default function Section2() {
                             </div>
                         </div>
                         <div className="sec-2-home-7__cell sec-2-home-7__cell--feature sec-2-home-7__col-2">
-                            <div className="ps-4">
+                            <div className="ps-lg-4">
                                 <div className="sec-2-home-7__feature-icon mb-3 at_fade_anim">
                                     {FEATURE_DATA[0].icon}
                                 </div>
@@ -113,7 +113,7 @@ export default function Section2() {
                             </div>
                         </div>
                         <div className="sec-2-home-7__cell sec-2-home-7__cell--feature sec-2-home-7__col-3">
-                            <div className="ps-4">
+                            <div className="ps-lg-4">
                                 <div className="sec-2-home-7__feature-icon mb-3 at_fade_anim">
                                     {FEATURE_DATA[1].icon}
                                 </div>
@@ -139,7 +139,7 @@ export default function Section2() {
                             </div>
                         </div>
                         <div className="sec-2-home-7__cell sec-2-home-7__cell--feature sec-2-home-7__col-4">
-                            <div className="ps-4">
+                            <div className="ps-lg-4">
                                 <div className="sec-2-home-7__feature-icon mb-3 at_fade_anim">
                                     {FEATURE_DATA[2].icon}
                                 </div>

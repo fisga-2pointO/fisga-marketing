@@ -33,7 +33,7 @@ const PROOF_LINES = [
 
 export default function EarlyAccessPage() {
     return (
-        <Layout headerStyle={7} footerStyle={7}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
             {/* SECTION 1 — Hero with lead-capture form */}
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">

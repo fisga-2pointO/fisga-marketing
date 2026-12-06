@@ -3481,8 +3481,8 @@ input[type=color] {
   padding: 5px 8px;
 }
 .at-main-menu.menu-light.style-1 {
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.42);
   backdrop-filter: blur(2px);
   height: 48px;
 }
@@ -20342,12 +20342,13 @@ input.footer-15__form-input:focus {
   position: absolute;
   inset: 0 0 0 0;
   overflow: hidden;
-  max-width: 45%;
-  margin-top: 80px;
+  max-width: 50%;
+  margin-top: 0;
 }
 @media only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
   .sec-1-home-7__img-wrap {
     position: relative;
+    max-width: 100%;
     height: 520px;
   }
 }
@@ -20365,8 +20366,8 @@ input.footer-15__form-input:focus {
   height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
-  -o-object-position: center top;
-     object-position: center top;
+  -o-object-position: center center;
+     object-position: center center;
 }
 .sec-1-home-7__coords {
   position: absolute;
@@ -20488,7 +20489,9 @@ input.footer-15__form-input:focus {
 }
 @media only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
   .sec-1-home-7__content {
-    padding: 40px 24px 60px;
+    /* left: 4px + the .container-fluid parent's own 12px = 16px, matching
+       every other section's container-2200 + px-3 edge at this breakpoint */
+    padding: 40px 24px 60px 4px;
     max-width: 100%;
   }
 }
@@ -20513,39 +20516,59 @@ input.footer-15__form-input:focus {
 }
 .sec-1-home-7__headline {
   font-family: var(--at-ff-heading);
-  font-size: 68px;
+  font-size: 64px;
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
 @media only screen and (min-width: 1400px) and (max-width: 1599px) {
   .sec-1-home-7__headline {
-    font-size: 60px;
+    font-size: 56px;
   }
 }
 @media only screen and (min-width: 1200px) and (max-width: 1399px) {
   .sec-1-home-7__headline {
-    font-size: 52px;
+    font-size: 48px;
   }
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px) {
   .sec-1-home-7__headline {
-    font-size: 44px;
+    font-size: 40px;
   }
 }
 @media only screen and (min-width: 768px) and (max-width: 991px) {
   .sec-1-home-7__headline {
-    font-size: 64px;
+    font-size: 60px;
   }
 }
 @media only screen and (min-width: 576px) and (max-width: 767px) {
   .sec-1-home-7__headline {
-    font-size: 52px;
+    font-size: 48px;
   }
 }
 @media (max-width: 574.98px) {
   .sec-1-home-7__headline {
-    font-size: 40px;
+    font-size: 36px;
   }
+}
+.sec-1-home-7__headline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 6px;
+}
+.sec-1-home-7__headline-item {
+  position: relative;
+  padding-left: 30px;
+}
+.sec-1-home-7__headline-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--at-theme-primary);
 }
 .sec-1-home-7__headline-arrow-cover {
   position: absolute;
@@ -20593,6 +20616,10 @@ input.footer-15__form-input:focus {
   line-height: 1.45;
   letter-spacing: -0.02em;
   max-width: 560px;
+}
+.sec-1-home-7__desc-strong {
+  margin-top: 14px;
+  color: var(--at-theme-primary);
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px) {
   .sec-1-home-7__desc {
@@ -44569,6 +44596,42 @@ body.at-magic-cursor #magic-cursor {
 [data-bs-theme=dark] .at-header-logo img,
 [data-bs-theme=dark] .at-offcanvas-logo img {
   filter: invert(1);
+}
+[data-bs-theme=dark] .fisga-logo-dot {
+  filter: none !important;
+}
+.fisga-logo-dot--dark-bg {
+  display: none;
+}
+[data-bs-theme=dark] .fisga-logo-dot--dark-bg {
+  display: inline-block;
+}
+[data-bs-theme=dark] .fisga-logo-dot--light-bg {
+  display: none;
+}
+.fisga-logo-dot--mobile-bp {
+  display: none;
+}
+@media (max-width: 991.98px) {
+  .fisga-logo-dot--desktop-bp {
+    display: none;
+  }
+  .fisga-logo-dot--mobile-bp {
+    display: inline-block;
+  }
+}
+@media (max-width: 991.98px) {
+  /* Below this breakpoint every section's content sits at a flat 16px edge
+     (container-2200's px-3, or .sec-1-home-7__content's own match); the
+     header's Bootstrap .container centers with its own max-width instead,
+     pushing the logo well past that edge, so pin it to match here. */
+  .header-7 .container {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }
 [data-bs-theme=dark] .invert-0 {
   filter: invert(0) !important;

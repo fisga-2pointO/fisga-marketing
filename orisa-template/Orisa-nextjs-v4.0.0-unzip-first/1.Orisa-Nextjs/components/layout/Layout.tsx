@@ -33,6 +33,7 @@ import ServerEffects from "@/components/layout/ServerEffects";
 
 interface HeaderProps {
     style?: string;
+    forceLogo?: "white" | "dark";
 }
 
 const HEADER_COMPONENTS: Record<number, React.ComponentType<HeaderProps>> = {

@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function CaseStudiesIndex() {
     return (
-        <Layout headerStyle={7} footerStyle={7}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Real Findings</p>

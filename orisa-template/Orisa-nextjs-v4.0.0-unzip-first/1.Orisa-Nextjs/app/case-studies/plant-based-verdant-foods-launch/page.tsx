@@ -12,7 +12,7 @@ import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
 export default function FieldstoneFoodsCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
             <CaseStudyHero
                 category="Feasibility Study &middot; Plant-Based Launch"
                 date="June 6, 2026"

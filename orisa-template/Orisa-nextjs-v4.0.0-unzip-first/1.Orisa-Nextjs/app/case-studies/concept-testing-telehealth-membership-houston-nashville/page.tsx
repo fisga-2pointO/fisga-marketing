@@ -10,7 +10,7 @@ import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
 export default function TelehealthMembershipCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
             <CaseStudyHero
                 category="Concept Testing &middot; Health Membership"
                 date="October 19, 2026"

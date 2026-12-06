@@ -12,7 +12,7 @@ import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
 export default function EinstiegCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
             <CaseStudyHero
                 category="Decision Intelligence &middot; Feasibility Study &middot; Automotive"
                 date="June 6, 2026"
