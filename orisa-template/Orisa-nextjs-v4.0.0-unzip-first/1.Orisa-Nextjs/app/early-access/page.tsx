@@ -77,7 +77,7 @@ export default function EarlyAccessPage() {
                             <div key={card.title} className="col-lg-4 col-12">
                                 <div className="p-30 h-100" style={{ background: "var(--at-neutral-0)", borderRadius: 12 }}>
                                     <h3 className="h5 mb-3">{card.title}</h3>
-                                    <p className="fz-font-md neutral-700 mb-0">{card.desc}</p>
+                                    <p className="fz-font-md neutral-900 mb-0">{card.desc}</p>
                                 </div>
                             </div>
                         ))}
@@ -99,7 +99,7 @@ export default function EarlyAccessPage() {
                                 national policy and billion-dollar brand decisions. When you cite a number in your
                                 deck, it has a source behind it.
                             </p>
-                            <div className="p-40" style={{ border: "1px dashed var(--at-neutral-700)", borderRadius: 12 }}>
+                            <div className="p-40" style={{ border: "1px dashed var(--at-neutral-900)", borderRadius: 12 }}>
                                 <p className="fz-font-md neutral-500 mb-0">
                                     Visual needed: a data-layer diagram showing federal data sources flowing into a
                                     Fisga insight.
@@ -118,7 +118,7 @@ export default function EarlyAccessPage() {
                             <p className="cs-eyebrow text-uppercase mb-40 justify-content-center">Trusted by</p>
                             <div className="d-flex flex-column gap-3">
                                 {PROOF_LINES.map((line) => (
-                                    <p key={line.name} className="fz-font-lg neutral-700 mb-0">
+                                    <p key={line.name} className="fz-font-lg neutral-900 mb-0">
                                         <strong className="neutral-900">{line.name}</strong>: {line.work}
                                     </p>
                                 ))}

@@ -11,16 +11,18 @@ import "@/public/assets/css/main.css";
 import "@/public/assets/css/sticky-cards.css";
 
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Raleway } from "next/font/google";
+import { Roboto } from "next/font/google";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const robotoBody = Roboto({
     subsets: ["latin"],
+    weight: ["300", "400", "500", "700", "900"],
     display: "swap",
     variable: "--at-ff-body",
 });
 
-const raleway = Raleway({
+const robotoHeading = Roboto({
     subsets: ["latin"],
+    weight: ["300", "400", "500", "700", "900"],
     display: "swap",
     variable: "--at-ff-heading",
 });
@@ -48,7 +50,7 @@ export default function RootLayout({
                 {/* eslint-disable-next-line @next/next/no-sync-scripts */}
                 <script src="/scripts/theme-init.js" />
             </head>
-            <body className={`${plusJakartaSans.variable} ${raleway.variable}`}>
+            <body className={`${robotoBody.variable} ${robotoHeading.variable}`}>
                 <div className="px-blur-bottom"></div>
                 {children}
             </body>

@@ -16,7 +16,7 @@ const thStyle = {
     fontWeight: 700,
     fontSize: 12,
     letterSpacing: "0.04em",
-    color: "var(--at-neutral-700)",
+    color: "var(--at-neutral-900)",
 };
 
 const tdStyle = {
@@ -25,7 +25,7 @@ const tdStyle = {
     borderBottom: "1px solid var(--at-neutral-100)",
     verticalAlign: "top" as const,
     fontSize: 14,
-    color: "var(--at-neutral-700)",
+    color: "var(--at-neutral-900)",
 };
 
 const tocItems = [
@@ -103,7 +103,7 @@ export default function DataUsePage() {
                             </div>
 
                             <h2 id="roles" className="mb-20" style={{ scrollMarginTop: 140 }}>1. Roles</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 For the documents, briefs, study configurations, and other materials a customer uploads (&quot;Customer Content&quot;), Micstura LLC acts as a service provider and processor. The customer decides what to upload and for what purpose, and we process that content on the customer&apos;s behalf and per its instructions. For account, billing, and website analytics data, we act as a controller. This split is described in our <Link href="/privacy-policy">Privacy Policy</Link>.
                             </p>
 
@@ -128,17 +128,17 @@ export default function DataUsePage() {
                                     </tbody>
                                 </table>
                             </div>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 The ground truth datasets that ground the modeling (household, spending, labor and health data) are public data sources and do not contain your Customer Content.
                             </p>
 
                             <h2 id="purpose-and-scope" className="mb-20" style={{ scrollMarginTop: 140 }}>3. Purpose and Scope</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We process Customer Content solely to provide the Service: to run the studies you configure, to generate Outputs, and to store and make those Outputs available to you. We also process operational data to secure, maintain, debug, and improve the Service. We do not use Customer Content for advertising, and we do not sell it.
                             </p>
 
                             <h2 id="subprocessors" className="mb-20" style={{ scrollMarginTop: 140 }}>4. Subprocessors</h2>
-                            <p className="fz-font-lg neutral-700 mb-20">
+                            <p className="fz-font-lg neutral-900 mb-20">
                                 We engage the following subprocessors to deliver the Service. Each is bound by contractual obligations to protect data and to process it only to provide their service to us.
                             </p>
                             <div style={{ border: "1px solid var(--at-neutral-100)", borderRadius: 8, overflow: "hidden", margin: "0 0 20px", overflowX: "auto" as const }}>
@@ -163,63 +163,63 @@ export default function DataUsePage() {
                                     </tbody>
                                 </table>
                             </div>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We may update this list as our infrastructure evolves. For contract customers, we will provide advance notice of new subprocessors where the Data Processing Addendum requires it.
                             </p>
 
                             <h2 id="no-model-training" className="mb-20" style={{ scrollMarginTop: 140 }}>5. No Model Training on Your Content</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We access AI providers through their API tiers under terms that do not permit them to use your content to train their models. We do not use Customer Content to train our own or any third party&apos;s foundation models. Customer Content is used to generate the Outputs you request and to operate and debug the Service, not to build general-purpose models.
                             </p>
 
                             <h2 id="security-measures" className="mb-20" style={{ scrollMarginTop: 140 }}>6. Security Measures</h2>
                             <ul className="mb-20">
-                                <li className="fz-font-lg neutral-700"><strong>Encryption in transit</strong> using TLS for data moving between your browser, our systems, and our subprocessors.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Encryption at rest</strong> for stored data at the database and storage layer provided by our hosting and database providers.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Access controls</strong> including authentication, role-based permissions, and row-level security in the database to separate customer data.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Least-privilege access</strong> to production systems, restricted to personnel who need it to operate the Service.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Secrets management</strong> for API keys and credentials, kept out of source control.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Monitoring and logging</strong> to detect and investigate anomalies and errors.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Encryption in transit</strong> using TLS for data moving between your browser, our systems, and our subprocessors.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Encryption at rest</strong> for stored data at the database and storage layer provided by our hosting and database providers.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Access controls</strong> including authentication, role-based permissions, and row-level security in the database to separate customer data.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Least-privilege access</strong> to production systems, restricted to personnel who need it to operate the Service.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Secrets management</strong> for API keys and credentials, kept out of source control.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Monitoring and logging</strong> to detect and investigate anomalies and errors.</li>
                             </ul>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 No system is perfectly secure. We continue to improve our controls as the product matures.
                             </p>
 
                             <h2 id="data-residency" className="mb-20" style={{ scrollMarginTop: 140 }}>7. Data Residency</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 Customer Content, account data, and Outputs are stored and processed in the United States. Our subprocessors process data in the United States as listed in Section 4.
                             </p>
 
                             <h2 id="retention-and-deletion" className="mb-20" style={{ scrollMarginTop: 140 }}>8. Retention and Deletion</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We retain Customer Content for the life of your account or until you delete it. When you delete content or close your account, it is removed from active systems and purged from backups within a limited period, except where retention is required to comply with law, resolve disputes, or enforce our agreements. On termination, we make Customer Content available for export for a limited period on request before deletion. Contract customers may agree to specific retention and deletion terms in an Order Form or Data Processing Addendum.
                             </p>
 
                             <h2 id="incident-notification" className="mb-20" style={{ scrollMarginTop: 140 }}>9. Incident Notification</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 If we become aware of a security incident that compromises the confidentiality, integrity, or availability of Customer Content, we will notify affected customers without undue delay and provide information reasonably available to us to help the customer meet its own obligations. Specific timelines may be set in a Data Processing Addendum.
                             </p>
 
                             <h2 id="customer-responsibilities" className="mb-20" style={{ scrollMarginTop: 140 }}>10. Customer Responsibilities</h2>
-                            <p className="fz-font-lg neutral-700 mb-20">Because you control what you upload, you are responsible for:</p>
+                            <p className="fz-font-lg neutral-900 mb-20">Because you control what you upload, you are responsible for:</p>
                             <ul className="mb-50">
-                                <li className="fz-font-lg neutral-700">having the rights and permissions to upload your Customer Content and to have us process it;</li>
-                                <li className="fz-font-lg neutral-700">not uploading regulated or highly sensitive data (such as protected health information, government-issued identifiers, or full payment card numbers) unless we have agreed in writing to receive it;</li>
-                                <li className="fz-font-lg neutral-700">configuring access within your organization appropriately and managing your users and their permissions;</li>
-                                <li className="fz-font-lg neutral-700">providing any notices to, and obtaining any consents from, individuals whose information you include in Customer Content;</li>
-                                <li className="fz-font-lg neutral-700">using Outputs responsibly and consistent with our <Link href="/terms-of-service">Terms of Service</Link>, including not presenting Outputs as human survey results or as guaranteed predictions.</li>
+                                <li className="fz-font-lg neutral-900">having the rights and permissions to upload your Customer Content and to have us process it;</li>
+                                <li className="fz-font-lg neutral-900">not uploading regulated or highly sensitive data (such as protected health information, government-issued identifiers, or full payment card numbers) unless we have agreed in writing to receive it;</li>
+                                <li className="fz-font-lg neutral-900">configuring access within your organization appropriately and managing your users and their permissions;</li>
+                                <li className="fz-font-lg neutral-900">providing any notices to, and obtaining any consents from, individuals whose information you include in Customer Content;</li>
+                                <li className="fz-font-lg neutral-900">using Outputs responsibly and consistent with our <Link href="/terms-of-service">Terms of Service</Link>, including not presenting Outputs as human survey results or as guaranteed predictions.</li>
                             </ul>
 
                             <h2 id="dpa" className="mb-20" style={{ scrollMarginTop: 140 }}>11. Data Processing Addendum</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 Contract customers that need a Data Processing Addendum (DPA), a subprocessor notification commitment, or a security questionnaire completed can request one at <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>. We are happy to support procurement and vendor-security reviews.
                             </p>
 
                             <h2 id="changes-and-contact" className="mb-20" style={{ scrollMarginTop: 140 }}>12. Changes and Contact</h2>
-                            <p className="fz-font-lg neutral-700 mb-20">
+                            <p className="fz-font-lg neutral-900 mb-20">
                                 We may update this page as the Service and our infrastructure change. Material changes will be reflected in the &quot;Last updated&quot; date above.
                             </p>
-                            <p className="fz-font-lg neutral-700 mb-0">
+                            <p className="fz-font-lg neutral-900 mb-0">
                                 Micstura LLC<br />
                                 2720 S W Temple St<br />
                                 South Salt Lake, UT 84115<br />

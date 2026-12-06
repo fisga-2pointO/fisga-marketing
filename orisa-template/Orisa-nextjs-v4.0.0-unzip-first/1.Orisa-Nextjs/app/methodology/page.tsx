@@ -37,32 +37,32 @@ export default function MethodologyPage() {
                             </div>
 
                             <h2 className="mb-20">The question and the brief</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 <strong>Copy needed:</strong> how a decision is captured and scoped before a study runs.
                             </p>
 
                             <h2 className="mb-20">The data behind every study</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 <strong>Copy needed:</strong> what kinds of public data ground each study (demographics, spending, economic, health and behavior, search signals) and how client documents add context.
                             </p>
 
                             <h2 className="mb-20">How buyer segments are built</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 <strong>Copy needed:</strong> how consumer profiles are constructed, calibrated and grouped into segments.
                             </p>
 
                             <h2 className="mb-20">How findings are scored and reported</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 <strong>Copy needed:</strong> ranges and confidence intervals, what &ldquo;high intent&rdquo; means, and how to read a result.
                             </p>
 
                             <h2 className="mb-20">Limits and when to use other research</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 <strong>Copy needed:</strong> what Fisga is and is not designed to answer. Being clear about limits makes the page more credible to readers.
                             </p>
 
                             <h2 className="mb-20">See it applied</h2>
-                            <p className="fz-font-lg neutral-700 mb-0">
+                            <p className="fz-font-lg neutral-900 mb-0">
                                 Each <Link href="/case-studies">case study</Link> walks through a real decision from brief to recommendation.
                             </p>
                         </div>

@@ -16,7 +16,7 @@ const thStyle = {
     fontWeight: 700,
     fontSize: 12,
     letterSpacing: "0.04em",
-    color: "var(--at-neutral-700)",
+    color: "var(--at-neutral-900)",
 };
 
 const tdStyle = {
@@ -25,7 +25,7 @@ const tdStyle = {
     borderBottom: "1px solid var(--at-neutral-100)",
     verticalAlign: "top" as const,
     fontSize: 14,
-    color: "var(--at-neutral-700)",
+    color: "var(--at-neutral-900)",
 };
 
 const tocItems = [
@@ -96,59 +96,59 @@ export default function PrivacyPolicyPage() {
                             </div>
 
                             <h2 id="scope-and-roles" className="mb-20" style={{ scrollMarginTop: 140 }}>1. Scope and Roles</h2>
-                            <p className="fz-font-lg neutral-700 mb-20">
+                            <p className="fz-font-lg neutral-900 mb-20">
                                 This Policy covers information we process when you visit fisga.co, create an account, or use the Service.
                             </p>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 For account, billing, and website data, we act as the party that determines how the data is used (a &quot;controller&quot;). For the documents, briefs, and other content a customer uploads to run studies (&quot;Customer Content&quot;), we act as a &quot;service provider&quot; or &quot;processor&quot; on behalf of the customer, and we handle that content according to the customer&apos;s instructions and our <Link href="/terms-of-service">Terms of Service</Link> and <Link href="/data-use">Data Use and Processing</Link> page. If you are an individual whose information appears in Customer Content, please direct privacy requests to the customer that controls that data.
                             </p>
 
                             <h2 id="information-we-collect" className="mb-20" style={{ scrollMarginTop: 140 }}>2. Information We Collect</h2>
                             <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--at-neutral-900)", marginTop: 0, marginBottom: 10 }}>2.1 Information you provide</h3>
                             <ul className="mb-30">
-                                <li className="fz-font-lg neutral-700"><strong>Account information</strong> such as your name, business email address, organization, role, and password.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Customer Content</strong> that you upload or submit, including documents, briefs, study parameters, and prompts. Customer Content may contain personal information if you choose to include it.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Communications</strong> you send us, such as support requests and emails.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Billing details.</strong> Payments are processed by our payment processor. We receive limited billing information such as your plan, transaction status, and the last four digits of your card. We do not store full payment card numbers.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Account information</strong> such as your name, business email address, organization, role, and password.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Customer Content</strong> that you upload or submit, including documents, briefs, study parameters, and prompts. Customer Content may contain personal information if you choose to include it.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Communications</strong> you send us, such as support requests and emails.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Billing details.</strong> Payments are processed by our payment processor. We receive limited billing information such as your plan, transaction status, and the last four digits of your card. We do not store full payment card numbers.</li>
                             </ul>
                             <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--at-neutral-900)", marginTop: 30, marginBottom: 10 }}>2.2 Information we collect automatically</h3>
                             <ul className="mb-50">
-                                <li className="fz-font-lg neutral-700"><strong>Usage and telemetry data</strong> about how you interact with the Service, including requests to our chat and study features, timestamps, feature usage, credits consumed, and prompt and response metadata captured through our model and observability tooling.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Device and log data</strong> such as IP address, browser type, pages viewed, and diagnostic information.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Cookies and similar technologies</strong> as described in Section 7.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Usage and telemetry data</strong> about how you interact with the Service, including requests to our chat and study features, timestamps, feature usage, credits consumed, and prompt and response metadata captured through our model and observability tooling.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Device and log data</strong> such as IP address, browser type, pages viewed, and diagnostic information.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Cookies and similar technologies</strong> as described in Section 7.</li>
                             </ul>
 
                             <h2 id="how-we-use-information" className="mb-20" style={{ scrollMarginTop: 140 }}>3. How We Use Information</h2>
-                            <p className="fz-font-lg neutral-700 mb-20">We use information to:</p>
+                            <p className="fz-font-lg neutral-900 mb-20">We use information to:</p>
                             <ul className="mb-50">
-                                <li className="fz-font-lg neutral-700">provide, operate, secure, and maintain the Service and generate the Outputs you request;</li>
-                                <li className="fz-font-lg neutral-700">create and manage your account and authenticate you;</li>
-                                <li className="fz-font-lg neutral-700">process payments and manage subscriptions;</li>
-                                <li className="fz-font-lg neutral-700">monitor, debug, and improve the quality, reliability, and performance of the Service, including through telemetry on requests;</li>
-                                <li className="fz-font-lg neutral-700">communicate with you about the Service, including support, security, and administrative messages;</li>
-                                <li className="fz-font-lg neutral-700">detect, prevent, and address fraud, abuse, and security incidents;</li>
-                                <li className="fz-font-lg neutral-700">comply with legal obligations and enforce our agreements.</li>
+                                <li className="fz-font-lg neutral-900">provide, operate, secure, and maintain the Service and generate the Outputs you request;</li>
+                                <li className="fz-font-lg neutral-900">create and manage your account and authenticate you;</li>
+                                <li className="fz-font-lg neutral-900">process payments and manage subscriptions;</li>
+                                <li className="fz-font-lg neutral-900">monitor, debug, and improve the quality, reliability, and performance of the Service, including through telemetry on requests;</li>
+                                <li className="fz-font-lg neutral-900">communicate with you about the Service, including support, security, and administrative messages;</li>
+                                <li className="fz-font-lg neutral-900">detect, prevent, and address fraud, abuse, and security incidents;</li>
+                                <li className="fz-font-lg neutral-900">comply with legal obligations and enforce our agreements.</li>
                             </ul>
 
                             <h2 id="ai-processing" className="mb-20" style={{ scrollMarginTop: 140 }}>4. AI Processing of Your Content</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 To generate Outputs, we send your inputs and relevant Customer Content to third-party artificial intelligence providers through their application programming interfaces (APIs). We use these providers under terms that permit them to process your content only to provide the service to us, and that do not permit them to use your content to train their models. We also use an observability and prompt-management tool to log requests and responses so we can operate, debug, and improve the Service. We do not use your Customer Content to train our own or third parties&apos; foundation models. The AI providers and other subprocessors we use are listed in Section 6 and in our <Link href="/data-use">Data Use and Processing</Link> page.
                             </p>
 
                             <h2 id="how-we-share-information" className="mb-20" style={{ scrollMarginTop: 140 }}>5. How We Share Information</h2>
-                            <p className="fz-font-lg neutral-700 mb-20">We share information only as follows:</p>
+                            <p className="fz-font-lg neutral-900 mb-20">We share information only as follows:</p>
                             <ul className="mb-20">
-                                <li className="fz-font-lg neutral-700"><strong>Subprocessors.</strong> With the service providers listed in Section 6, who process data on our behalf to deliver the Service, under contracts that require them to protect it.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Legal and safety.</strong> When required by law, legal process, or governmental request, or to protect the rights, property, or safety of Micstura, our users, or the public.</li>
-                                <li className="fz-font-lg neutral-700"><strong>Business transfers.</strong> In connection with a merger, acquisition, financing, or sale of assets, subject to this Policy.</li>
-                                <li className="fz-font-lg neutral-700"><strong>With your direction.</strong> When you ask us to share information or make it available to others through the Service.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Subprocessors.</strong> With the service providers listed in Section 6, who process data on our behalf to deliver the Service, under contracts that require them to protect it.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Legal and safety.</strong> When required by law, legal process, or governmental request, or to protect the rights, property, or safety of Micstura, our users, or the public.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Business transfers.</strong> In connection with a merger, acquisition, financing, or sale of assets, subject to this Policy.</li>
+                                <li className="fz-font-lg neutral-900"><strong>With your direction.</strong> When you ask us to share information or make it available to others through the Service.</li>
                             </ul>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We do not sell personal information, and we do not share it for cross-context behavioral advertising.
                             </p>
 
                             <h2 id="subprocessors" className="mb-20" style={{ scrollMarginTop: 140 }}>6. Subprocessors</h2>
-                            <p className="fz-font-lg neutral-700 mb-20">
+                            <p className="fz-font-lg neutral-900 mb-20">
                                 We rely on the following subprocessors to provide the Service. A current list is maintained on our <Link href="/data-use">Data Use and Processing</Link> page.
                             </p>
                             <div style={{ border: "1px solid var(--at-neutral-100)", borderRadius: 8, overflow: "hidden", margin: "0 0 50px", overflowX: "auto" as const }}>
@@ -173,45 +173,45 @@ export default function PrivacyPolicyPage() {
                             </div>
 
                             <h2 id="cookies-and-analytics" className="mb-20" style={{ scrollMarginTop: 140 }}>7. Cookies and Analytics</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We use cookies and similar technologies that are necessary to operate the Service (for example, to keep you signed in) and, where applicable, to understand usage and improve the Service. You can control cookies through your browser settings, though disabling some may affect functionality.
                             </p>
 
                             <h2 id="data-retention" className="mb-20" style={{ scrollMarginTop: 140 }}>8. Data Retention</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We retain account information for as long as your account is active and as needed to provide the Service. We retain Customer Content until you delete it or your account is closed, after which it is deleted from active systems and removed from backups within a limited period, except where we must retain it to comply with law, resolve disputes, or enforce agreements. Usage and log data are retained for a limited period for security, debugging, and analytics.
                             </p>
 
                             <h2 id="data-security" className="mb-20" style={{ scrollMarginTop: 140 }}>9. Data Security</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We use administrative, technical, and organizational measures designed to protect information, including encryption in transit, access controls and role-based database security, and restricted access to production systems. No method of transmission or storage is completely secure, and we cannot guarantee absolute security. Details are on our <Link href="/data-use">Data Use and Processing</Link> page.
                             </p>
 
                             <h2 id="data-location" className="mb-20" style={{ scrollMarginTop: 140 }}>10. Data Location</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We and our subprocessors store and process information in the United States. If you access the Service from outside the United States, you understand that your information will be processed in the United States, where data protection laws may differ from those in your location.
                             </p>
 
                             <h2 id="your-rights" className="mb-20" style={{ scrollMarginTop: 140 }}>11. Your Choices and Rights</h2>
-                            <p className="fz-font-lg neutral-700 mb-20">
+                            <p className="fz-font-lg neutral-900 mb-20">
                                 Depending on your role and location, you may have rights to access, correct, delete, or obtain a copy of personal information we hold about you, and to object to or restrict certain processing. To exercise these rights, contact us at <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>. We will respond as required by applicable law. If your information appears in a customer&apos;s Customer Content, we will refer your request to that customer.
                             </p>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 <strong>U.S. state privacy rights.</strong> Some U.S. states give residents rights regarding their personal information, including rights to access, delete, correct, and to opt out of the sale or sharing of personal information. We do not sell or share personal information for cross-context behavioral advertising. To make a request, email <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>. We will not discriminate against you for exercising these rights.
                             </p>
 
                             <h2 id="childrens-privacy" className="mb-20" style={{ scrollMarginTop: 140 }}>12. Children&apos;s Privacy</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 The Service is for business use and is not directed to children. We do not knowingly collect personal information from anyone under 18. If you believe a child has provided us personal information, contact us and we will delete it.
                             </p>
 
                             <h2 id="changes-to-policy" className="mb-20" style={{ scrollMarginTop: 140 }}>13. Changes to This Policy</h2>
-                            <p className="fz-font-lg neutral-700 mb-50">
+                            <p className="fz-font-lg neutral-900 mb-50">
                                 We may update this Policy from time to time. If we make material changes, we will update the &quot;Last updated&quot; date and provide reasonable notice. Your continued use of the Service after changes take effect means you accept the updated Policy.
                             </p>
 
                             <h2 id="contact-us" className="mb-20" style={{ scrollMarginTop: 140 }}>14. Contact Us</h2>
-                            <p className="fz-font-lg neutral-700 mb-0">
+                            <p className="fz-font-lg neutral-900 mb-0">
                                 Micstura LLC<br />
                                 2720 S W Temple St<br />
                                 South Salt Lake, UT 84115<br />

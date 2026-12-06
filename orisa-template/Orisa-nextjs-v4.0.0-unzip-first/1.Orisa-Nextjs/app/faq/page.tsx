@@ -188,7 +188,7 @@ export default function FaqPage() {
                                 </div>
                             ))}
 
-                            <p className="fz-font-lg neutral-700 mt-40">
+                            <p className="fz-font-lg neutral-900 mt-40">
                                 Want to see a real study? Read the <Link href="/case-studies">case studies</Link> or browse the <Link href="/learn">Learn</Link> section.
                             </p>
                         </div>

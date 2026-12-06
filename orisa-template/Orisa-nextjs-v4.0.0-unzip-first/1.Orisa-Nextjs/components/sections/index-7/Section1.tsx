@@ -1,15 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import HeroImageRotator from "./HeroImageRotator";
 
 {/* Home 7 Section 1 (Hero - Advancing Startup Innovation) */}
-
-const TAG_ITEMS = [
-    { href: "#proof", label: "Pricing", delay: "0.1" },
-    { href: "#proof", label: "Positioning", delay: "0.2" },
-    { href: "#proof", label: "Concept Testing", delay: "0.4" },
-    { href: "#proof", label: "Launch City", delay: "0.1" },
-    { href: "#proof", label: "Segmentation", delay: "0.3" },
-];
 
 const BRACKET_ITEMS = [
     { text: "[ PRICE ]", delay: "0.1" },
@@ -17,20 +9,6 @@ const BRACKET_ITEMS = [
     { text: "[ CITY ]", delay: "0.3" },
     { text: "[ AUDIENCE ]", delay: "0.4" },
 ];
-
-const TAG_ARROW_SVG = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="9" height="10" viewBox="0 0 9 10" fill="none">
-        <path d="M5.62494 9.99994L0.562517 10L0.5625 8.75003L4.49994 8.74996L4.5 2.39273L2.27828 4.86124L1.48278 3.97739L5.0625 0L8.64225 3.97739L7.84676 4.86124L5.625 2.3927L5.62494 9.99994Z" fill="currentColor" />
-    </svg>
-);
-
-const COORDS_SVG = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="17" viewBox="0 0 27 20" fill="none">
-        <path
-            d="M13.3203 20C5.9637 20 0 15.5228 0 10C0 4.47715 5.9637 0 13.3203 0C20.6769 0 26.6406 4.47715 26.6406 10C26.6406 15.5228 20.6769 20 13.3203 20ZM10.27 17.6674C8.98779 15.6259 8.20174 13.3742 8.02857 11H2.7465C3.27413 14.1765 6.28238 16.7747 10.27 17.6674ZM10.6971 11C10.8975 13.4388 11.8255 15.7297 13.3203 17.752C14.8151 15.7297 15.7431 13.4388 15.9435 11H10.6971ZM23.8941 11H18.6121C18.4389 13.3742 17.6529 15.6259 16.3707 17.6674C20.3582 16.7747 23.3665 14.1765 23.8941 11ZM2.7465 9H8.02857C8.20174 6.62577 8.98779 4.37407 10.27 2.33256C6.28238 3.22533 3.27413 5.8235 2.7465 9ZM10.6971 9H15.9435C15.7431 6.56122 14.8151 4.27025 13.3203 2.24799C11.8255 4.27025 10.8975 6.56122 10.6971 9ZM16.3707 2.33256C17.6529 4.37407 18.4389 6.62577 18.6121 9H23.8941C23.3665 5.8235 20.3582 3.22533 16.3707 2.33256Z"
-            fill="currentColor" />
-    </svg>
-);
 
 const HEADLINE_ARROW_SVG = (
     <svg xmlns="http://www.w3.org/2000/svg" width="70" height="53" viewBox="0 0 69 53" fill="none">
@@ -53,56 +31,16 @@ export default function Section1() {
                 <div className="sec-1-home-7__bg-right"></div>
             </div>
 
-            {/* Decorative 8-point asterisk sitting on the split */}
-            <div className="sec-1-home-7__star d-none d-lg-flex">
-                <img
-                    className="at-scroll-rotate"
-                    data-rotate-duration="18"
-                    data-rotate-sensitivity="0.18"
-                    data-rotate-boost="12"
-                    src="/assets/imgs/pages/home-7/star-asterisk.svg"
-                    alt="decorative star"
-                />
-            </div>
-
             <div className="sec-1-home-7__img-wrap">
                 <div className="anim-zoomin">
-                    <Image
-                        className="sec-1-home-7__img"
-                        src="/assets/imgs/pages/home-7/hero-vr.webp"
-                        alt="Futuristic VR experience"
-                        width={960}
-                        height={1080}
-                    />
+                    <HeroImageRotator />
                 </div>
             </div>
 
             <div className="container-fluid p-relative">
                 <div className="row g-0 align-items-stretch">
-                    {/* LEFT: Hero image + overlays */}
-                    <div className="col-lg-6 p-relative sec-1-home-7__left">
-                        {/* Eyebrow pinned below the header */}
-                        <div className="sec-1-home-7__coords d-flex align-items-center gap-2">
-                            {COORDS_SVG}
-                            <span className="fw-500 text-uppercase text-scramble" data-scramble-text="Consumer intelligence for CPG brands">Consumer intelligence for CPG brands</span>
-                        </div>
-
-                        {/* Tag chips pinned above the image bottom */}
-                        <div className="sec-1-home-7__tags d-flex flex-wrap gap-2">
-                            {TAG_ITEMS.map((tag, i) => (
-                                <Link
-                                    key={i}
-                                    href={tag.href}
-                                    className="sec-1-home-7__tag at_fade_anim"
-                                    data-start="100%"
-                                    data-delay={tag.delay}
-                                >
-                                    <span>{tag.label}</span>
-                                    {TAG_ARROW_SVG}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
+                    {/* LEFT: Hero image, kept clean */}
+                    <div className="col-lg-6 p-relative sec-1-home-7__left"></div>
 
                     {/* RIGHT: Copy + CTA */}
                     <div className="col-lg-6 sec-1-home-7__right">
@@ -124,7 +62,12 @@ export default function Section1() {
                             {/* Headline with diagonal arrow */}
                             <div className="sec-1-home-7__headline-wrap p-relative">
                                 <h1 className="sec-1-home-7__headline text-white text-uppercase fw-700 mb-30 at_fade_anim" data-start="100%" data-delay="0.3">
-                                    Stop guessing <br />your price, your concept <br />or your launch city.
+                                    Stop guessing your:<br />
+                                    Price.<br />
+                                    Your concept.<br />
+                                    Your launch.<br />
+                                    Your customer.<br />
+                                    Your market.
                                 </h1>
                                 <span className="sec-1-home-7__headline-arrow-cover d-none d-md-inline-block">
                                     <span className="sec-1-home-7__headline-arrow at_fade_anim" data-start="100%" data-delay="0.6">

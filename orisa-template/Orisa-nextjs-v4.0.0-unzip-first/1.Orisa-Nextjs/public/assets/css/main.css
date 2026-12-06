@@ -1132,13 +1132,13 @@ li,
   --at-neutral-800: #212121;
   --at-neutral-900: #1D1D1D;
   --at-neutral-950: #0F0F0F;
-  --at-neutral-dark-0: #0C0C0C;
-  --at-neutral-dark-0-rgb: 12, 12, 12;
-  --at-neutral-dark-50: #141414;
-  --at-neutral-dark-50-rgb: 20, 20, 20;
-  --at-neutral-dark-100: #212121;
-  --at-neutral-dark-200: #2D2D2D;
-  --at-neutral-dark-300: #404040;
+  --at-neutral-dark-0: #211D18;
+  --at-neutral-dark-0-rgb: 33, 29, 24;
+  --at-neutral-dark-50: #2D2822;
+  --at-neutral-dark-50-rgb: 45, 40, 34;
+  --at-neutral-dark-100: #3A342C;
+  --at-neutral-dark-200: #453F35;
+  --at-neutral-dark-300: #5C5447;
   --at-neutral-dark-500: #B3B3B3;
   --at-neutral-dark-700: #535353;
   --at-neutral-dark-800: #EAEAEA;
@@ -1268,7 +1268,7 @@ ul {
 
 p {
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 300;
   margin-bottom: 15px;
   letter-spacing: -2%;
   line-height: 1.2;
@@ -20355,6 +20355,10 @@ input.footer-15__form-input:focus {
   .sec-1-home-7__img-wrap {
     height: 420px;
   }
+}
+.sec-1-home-7__img-wrap .anim-zoomin {
+  position: absolute;
+  inset: 0;
 }
 .sec-1-home-7__img {
   width: 100%;
@@ -44664,6 +44668,22 @@ body.at-magic-cursor #magic-cursor {
 .cs-hero__meta {
   color: var(--at-neutral-500);
   font-size: 14px;
+}
+
+/* cs-hero is one of the site's few "most impactful" bands: it stays a
+   fixed dark surface with light text regardless of light/dark theme,
+   instead of inverting with the --at-neutral-* token swap. */
+.cs-hero {
+  background-color: #0F0F0F !important;
+}
+.cs-hero__title {
+  color: #FEFEFE !important;
+}
+.cs-hero__dek {
+  color: #DFDFDF !important;
+}
+.cs-hero__meta {
+  color: #B3B3B3 !important;
 }
 
 .cs-summary__meta {

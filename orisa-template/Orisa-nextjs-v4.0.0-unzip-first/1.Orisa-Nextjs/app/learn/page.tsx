@@ -25,7 +25,7 @@ export default function LearnPage() {
                 <div className="container-2200 px-lg-5 px-3">
                     <div className="row">
                         <div className="col-lg-8 mx-auto text-center">
-                            <p className="fz-font-lg neutral-700">
+                            <p className="fz-font-lg neutral-900">
                                 The first articles are on their way. In the meantime, see the <Link href="/faq">FAQ</Link> or the <Link href="/case-studies">case studies</Link>.
                             </p>
                         </div>
