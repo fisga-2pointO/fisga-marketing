@@ -1,0 +1,108 @@
+import Link from "next/link";
+import RevealText from "@/components/effects/RevealText";
+
+{/* Home 7 Section 11 — FAQ accordion */}
+
+const EYEBROW_ARROW_SVG = (
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="13" viewBox="0 0 14 13" fill="none" aria-hidden="true">
+        <path d="M11.0037 3.41421L2.39712 12.0208L0.98291 10.6066L9.5895 2H2.00373V0H13.0037V11H11.0037V3.41421Z" fill="currentColor" />
+    </svg>
+);
+
+const FAQ_ITEMS = [
+    {
+        id: "Sec11Q1",
+        q: "What is Fisga?",
+        a: "Fisga is a decision intelligence platform for CPG brands. It measures the market for one decision, such as pricing, positioning or a launch, and returns a clear call with the evidence behind it, in minutes.",
+        expanded: true,
+    },
+    {
+        id: "Sec11Q2",
+        q: "How fast is a study?",
+        a: "Minutes.",
+        expanded: false,
+    },
+    {
+        id: "Sec11Q3",
+        q: "How is this different from a survey or a research firm?",
+        a: "A survey asks a few hundred people over weeks. Fisga models the buyers in your market and measures their response in minutes, at a fraction of the cost. It is directional, and it is built for decisions you need to make this week.",
+        expanded: false,
+    },
+    {
+        id: "Sec11Q4",
+        q: "How accurate is it?",
+        a: "Between 70 and 80%, measured against known results. Fisga is built to show direction and risk, not a single exact number.",
+        expanded: false,
+    },
+    {
+        id: "Sec11Q5",
+        q: "Who is it for?",
+        a: "Mid-market CPG brands, the agencies that serve them, and Mexican consumer brands entering the US.",
+        expanded: false,
+    },
+    {
+        id: "Sec11Q6",
+        q: "Do I need my own data?",
+        a: "No. Your own documents sharpen the result, but you can start with the decision alone.",
+        expanded: false,
+    },
+];
+
+export default function Section11() {
+    return (
+        <div id="faq" className="sec-11-home-7 pt-120 pb-120">
+            <div className="container-2200 px-lg-5 px-3">
+                <div className="row align-items-start g-4 g-xl-5">
+                    <div className="col-xl-5 col-lg-6 col-12">
+                        <div className="sec-11-home-7__eyebrow d-inline-flex align-items-center gap-2 mb-4 text-uppercase">
+                            <span className="text-scramble" data-scramble-text="Common Questions">Common Questions</span>
+                            {EYEBROW_ARROW_SVG}
+                        </div>
+                        <h2 className="sec-11-home-7__title mb-0 reveal-text"><RevealText>Questions people ask before they decide.</RevealText></h2>
+                        <Link href="/faq" className="sec-10-home-7__btn-all d-inline-flex align-items-center gap-2 at_fade_anim mt-4">
+                            <span>See all 15 questions &rarr;</span>
+                        </Link>
+                    </div>
+                    <div className="col-xl-6 col-lg-6 ms-lg-auto">
+                        <div className="accordion accordion-flush sec-5-home-7__accordion" id="accordionSec11Home7">
+                            {FAQ_ITEMS.map((item) => (
+                                <div key={item.id} className="accordion-item sec-5-home-7__acc-item">
+                                    <h3 className="accordion-header" id={`heading${item.id}`}>
+                                        <button
+                                            className={`accordion-button sec-5-home-7__acc-btn${item.expanded ? "" : " collapsed"}`}
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target={`#collapse${item.id}`}
+                                            aria-expanded={item.expanded ? "true" : "false"}
+                                            aria-controls={`collapse${item.id}`}
+                                        >
+                                            <span className="sec-5-home-7__acc-title">{item.q}</span>
+                                            <span className="sec-5-home-7__acc-toggle" aria-hidden="true">
+                                                <svg className="sec-5-home-7__acc-plus" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                                    <path d="M6 1V11M1 6H11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    </h3>
+                                    <div
+                                        id={`collapse${item.id}`}
+                                        className={`accordion-collapse collapse${item.expanded ? " show" : ""}`}
+                                        data-bs-parent="#accordionSec11Home7"
+                                    >
+                                        <div className="accordion-body sec-5-home-7__acc-body">
+                                            <p className="sec-5-home-7__acc-text mb-0">
+                                                {item.q === "How accurate is it?" ? (
+                                                    <>Between 70 and 80%, measured against known results. Fisga is built to show direction and risk, not a single exact number. See <Link href="/methodology">how Fisga works and its limits</Link>.</>
+                                                ) : item.a}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}

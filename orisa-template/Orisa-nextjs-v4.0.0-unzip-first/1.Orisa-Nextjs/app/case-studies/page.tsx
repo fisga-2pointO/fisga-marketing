@@ -1,0 +1,53 @@
+import Link from "next/link";
+import Layout from "@/components/layout/Layout";
+import RevealText from "@/components/effects/RevealText";
+import { CASE_STUDIES } from "@/data/case-studies";
+
+export const metadata = {
+    title: "Case Studies | Fisga",
+    description: "Real Fisga decision studies: pricing, concept testing, and go-to-market calls answered in minutes, grounded in federal data.",
+};
+
+export default function CaseStudiesIndex() {
+    return (
+        <Layout headerStyle={7} footerStyle={7}>
+            <div className="cs-hero bg-neutral-950 pt-160 pb-100">
+                <div className="container-2200 px-lg-5 px-3">
+                    <p className="cs-eyebrow text-uppercase mb-4">Real Findings</p>
+                    <h1 className="cs-hero__title mb-0 reveal-text">
+                        <RevealText>What ready looks like.</RevealText>
+                    </h1>
+                </div>
+            </div>
+            <div className="cs-index bg-neutral-0 pt-120 pb-120">
+                <div className="container-2200 px-lg-5 px-3">
+                    <div className="row g-3 sec-10-home-7__grid">
+                        {CASE_STUDIES.map((insight, i) => (
+                            <div key={i} className="col-lg-4 col-md-6 col-12">
+                                <div className="blog-card mb-30" data-category="">
+                                    <Link href={insight.href} className="blog-card__thumb hover-effect-1 d-flex align-items-end" style={{ background: "#0C0C0A", minHeight: 200, padding: 16 }}>
+                                        <span className="text-white fw-600 text-uppercase" style={{ fontSize: 12, letterSpacing: "0.04em" }}>{insight.label}</span>
+                                    </Link>
+                                    <div className="blog-card__content">
+                                        <p className="blog-card__meta mb-2">
+                                            <span className="blog-card__meta-text">{insight.tag}</span>
+                                        </p>
+                                        <h2 className="h6 blog-card__title">
+                                            <Link href={insight.href} className="blog-card__title-link">{insight.title}</Link>
+                                        </h2>
+                                        <p className="blog-card__meta">
+                                            <span className="blog-card__meta-text">{insight.meta}</span>
+                                        </p>
+                                        <p className="blog-card__meta mb-0">
+                                            <span className="blog-card__meta-text">Grounded in federal data</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </Layout>
+    );
+}
