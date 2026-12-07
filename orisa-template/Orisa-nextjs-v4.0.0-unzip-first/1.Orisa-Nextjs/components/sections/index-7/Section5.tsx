@@ -75,7 +75,7 @@ const ACCORDION_ITEMS = [
 
 export default function Section5() {
     return (
-        <div className="sec-5-home-7 bg-neutral-0 overflow-hidden">
+        <div id="types" className="sec-5-home-7 bg-neutral-0 overflow-hidden">
             <div className="container-2200 px-lg-5 px-3 pt-120 pb-80">
                 <div className="row g-4 g-xl-5 align-items-start">
                     <div className="col-xl-4 col-lg-5 col-12">

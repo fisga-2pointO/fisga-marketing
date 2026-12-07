@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { GOOGLE_SHEETS_ENDPOINT } from "@/lib/leadFormEndpoint";
 
-// Early Access lead-capture form, used in both the hero and the closing
-// CTA. UI-only: there is no backend on the live site either, so this just
-// prevents the default submit and swaps in an inline confirmation message.
+// Early Access lead-capture form, used in both the hero and the closing CTA.
 
 const ROLE_OPTIONS = [
     "Independent consultant",
@@ -22,15 +21,47 @@ const ARROW_SVG = (
     </svg>
 );
 
-export default function EarlyAccessForm({ idPrefix }: { idPrefix: string }) {
-    const [submitted, setSubmitted] = useState(false);
+type Status = "idle" | "sending" | "sent" | "error";
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+export default function EarlyAccessForm({ idPrefix }: { idPrefix: string }) {
+    const [status, setStatus] = useState<Status>("idle");
+
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        setSubmitted(true);
+        const form = e.currentTarget;
+        const data = new FormData(form);
+        const name = String(data.get("name") || "");
+        const company = String(data.get("company") || "");
+        const email = String(data.get("email") || "");
+        const role = String(data.get("role") || "");
+
+        if (!GOOGLE_SHEETS_ENDPOINT) {
+            const body = `Company: ${company}\nRole: ${role}`;
+            window.location.href = `mailto:hello@fisga.co?subject=${encodeURIComponent(
+                "Early access request: " + name
+            )}&body=${encodeURIComponent(body)}`;
+            return;
+        }
+
+        setStatus("sending");
+        try {
+            // Apps Script Web Apps don't return CORS headers, so the response
+            // is opaque (mode: "no-cors"). A resolved fetch is the only signal
+            // we get; Apps Script itself logs/report failures on their side.
+            await fetch(GOOGLE_SHEETS_ENDPOINT, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams({ form: "early_access", name, company, email, role }),
+            });
+            setStatus("sent");
+            form.reset();
+        } catch {
+            setStatus("error");
+        }
     }
 
-    if (submitted) {
+    if (status === "sent") {
         return (
             <div
                 className="p-30"
@@ -96,16 +127,21 @@ export default function EarlyAccessForm({ idPrefix }: { idPrefix: string }) {
                     </option>
                 ))}
             </select>
-            <button type="submit" className="at-btn bg-theme-primary common-black justify-content-center mt-2">
+            <button type="submit" disabled={status === "sending"} className="at-btn bg-theme-primary common-black justify-content-center mt-2">
                 <span>
-                    <span className="text-1">Request Early Access</span>
-                    <span className="text-2">Request Early Access</span>
+                    <span className="text-1">{status === "sending" ? "Sending…" : "Request Early Access"}</span>
+                    <span className="text-2">{status === "sending" ? "Sending…" : "Request Early Access"}</span>
                 </span>
                 <i>
                     {ARROW_SVG}
                     {ARROW_SVG}
                 </i>
             </button>
+            {status === "error" && (
+                <p className="fz-font-sm mb-0" style={{ color: "#ff8a8a" }}>
+                    Something went wrong sending that. Try again, or email hello@fisga.co directly.
+                </p>
+            )}
         </form>
     );
 }

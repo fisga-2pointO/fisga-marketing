@@ -99,11 +99,39 @@ export default function EarlyAccessPage() {
                                 national policy and billion-dollar brand decisions. When you cite a number in your
                                 deck, it has a source behind it.
                             </p>
-                            <div className="p-40" style={{ border: "1px dashed var(--at-neutral-900)", borderRadius: 12 }}>
-                                <p className="fz-font-md neutral-500 mb-0">
-                                    Visual needed: a data-layer diagram showing federal data sources flowing into a
-                                    Fisga insight.
-                                </p>
+                            <div className="p-40" style={{ background: "var(--at-neutral-900)", borderRadius: 12 }}>
+                                <svg viewBox="0 0 760 220" width="100%" role="img" aria-label="Federal data sources flowing into a single Fisga insight" style={{ display: "block", margin: "0 auto", maxWidth: 640, height: "auto" }}>
+                                    {[
+                                        { y: 30, label: "Economic indicators" },
+                                        { y: 95, label: "Demographic data" },
+                                        { y: 160, label: "Industry & trade data" },
+                                    ].map((src) => (
+                                        <g key={src.label}>
+                                            <rect x="0" y={src.y} width="190" height="40" rx="8" fill="var(--at-neutral-800)" stroke="var(--at-neutral-500)" strokeWidth="1" />
+                                            <text x="95" y={src.y + 25} textAnchor="middle" fontSize="13" fill="var(--at-neutral-100)">
+                                                {src.label}
+                                            </text>
+                                            <path d={`M190 ${src.y + 20} C 260 ${src.y + 20}, 260 110, 330 110`} fill="none" stroke="var(--at-neutral-500)" strokeWidth="1.5" />
+                                        </g>
+                                    ))}
+                                    <rect x="330" y="80" width="140" height="60" rx="10" fill="var(--at-theme-primary)" />
+                                    <text x="400" y="116" textAnchor="middle" fontSize="15" fontWeight="600" fill="#0a0a0a">
+                                        Fisga
+                                    </text>
+                                    <path d="M470 110 L 560 110" fill="none" stroke="var(--at-neutral-500)" strokeWidth="1.5" markerEnd="url(#arrowhead)" />
+                                    <rect x="560" y="80" width="190" height="60" rx="10" fill="var(--at-neutral-800)" stroke="var(--at-theme-primary)" strokeWidth="1.5" />
+                                    <text x="655" y="105" textAnchor="middle" fontSize="12" fill="var(--at-neutral-100)">
+                                        Sourced insight
+                                    </text>
+                                    <text x="655" y="123" textAnchor="middle" fontSize="12" fill="var(--at-neutral-500)">
+                                        ready for the deck
+                                    </text>
+                                    <defs>
+                                        <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                                            <path d="M0 0 L8 4 L0 8 Z" fill="var(--at-neutral-500)" />
+                                        </marker>
+                                    </defs>
+                                </svg>
                             </div>
                         </div>
                     </div>

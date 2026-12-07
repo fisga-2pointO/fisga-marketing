@@ -7,6 +7,7 @@ const NAV_LINKS = [
     { href: "#proof", label: "Studies" },
     { href: "#faq", label: "FAQ" },
     { href: "/learn", label: "Learn" },
+    { href: "/contact", label: "Contact" },
     { href: "https://koalendar.com/e/meet-with-fisga", label: "Book a demo", external: true },
 ];
 

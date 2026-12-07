@@ -10,7 +10,7 @@ import Image from "next/image";
 // hero's tall crop (each source photo frames its product differently).
 const HERO_IMAGES = [
     { src: "/assets/imgs/pages/home-7/hero-variants/charge-cans.webp", alt: "Floating energy drink cans", width: 1376, height: 768, objectPosition: "25% center" },
-    { src: "/assets/imgs/pages/home-7/hero-variants/snowboard.png", alt: "Floating snowboard", width: 1376, height: 768, objectPosition: "60% center" },
+    { src: "/assets/imgs/pages/home-7/hero-variants/snowboard.png", alt: "Floating snowboard", width: 1376, height: 768, objectPosition: "15% center" },
     { src: "/assets/imgs/pages/home-7/hero-variants/suitcase.png", alt: "Floating color-blocked suitcase", width: 1376, height: 768, objectPosition: "40% center" },
 ];
 

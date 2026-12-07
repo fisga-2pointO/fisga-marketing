@@ -7,7 +7,8 @@ const NAV_LINKS = [
     { label: "Learn", href: "/learn", delay: "0.2" },
     { label: "Case Studies", href: "/case-studies", delay: "0.3" },
     { label: "FAQ", href: "/faq", delay: "0.4" },
-    { label: "Book a demo", href: "https://koalendar.com/e/meet-with-fisga", delay: "0.5" },
+    { label: "Contact", href: "/contact", delay: "0.5" },
+    { label: "Book a demo", href: "https://koalendar.com/e/meet-with-fisga", delay: "0.6" },
 ];
 
 const OUTPUT_TYPES = [
@@ -121,9 +122,12 @@ export default function Footer7() {
                                     <Link href="/faq">FAQ</Link>
                                 </p>
                                 <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.4">
+                                    <Link href="/contact">Contact</Link>
+                                </p>
+                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.5">
                                     <Link href="mailto:hello@fisga.co">hello@fisga.co</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-0 at_fade_anim" data-delay="0.5">
+                                <p className="footer-7__contact-line mb-0 at_fade_anim" data-delay="0.6">
                                     <Link href="https://www.linkedin.com/company/fisga-ai-insights/" target="_blank" rel="noopener">LinkedIn &#8599;</Link>
                                 </p>
                             </div>
