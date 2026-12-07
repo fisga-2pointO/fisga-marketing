@@ -160,8 +160,7 @@ export default function Footer7() {
                 {/* Bottom */}
                 <div className="footer-7__bottom" data-delay="0.1" data-start="100%">
                     <div className="footer-7__bottom-inner d-flex flex-wrap gap-3 align-items-center justify-content-between">
-                        <span className="footer-7__copy">Fisga is a product of Micstura LLC.</span>
-                        <span className="footer-7__copy">Salt Lake City, Utah &middot; Serving US CPG brands, the agencies that serve them, and Mexican brands entering the US</span>
+                        <span className="footer-7__copy">Salt Lake City, Utah &middot; Serving US CPG brands, the agencies that serve them, and international brands entering the US</span>
                     </div>
                 </div>
             </div>

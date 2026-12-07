@@ -87,7 +87,7 @@ export default function DataUsePage() {
 
                             <div className="p-30 mb-50" style={{ background: "var(--at-neutral-50)", borderLeft: "3px solid var(--at-theme-primary)" }}>
                                 <p className="fz-font-lg neutral-900 mb-0">
-                                    <strong>The short version.</strong> Fisga (a product of Micstura LLC) processes customer content only to run the studies you request. Data is stored in the United States. We do not sell data and we do not use your content to train AI models. A Data Processing Addendum is available for contract customers on request.
+                                    <strong>The short version.</strong> Fisga processes customer content only to run the studies you request. Data is stored in the United States. We do not sell data and we do not use your content to train AI models. A Data Processing Addendum is available for contract customers on request.
                                 </p>
                             </div>
 
@@ -104,7 +104,7 @@ export default function DataUsePage() {
 
                             <h2 id="roles" className="mb-20" style={{ scrollMarginTop: 140 }}>1. Roles</h2>
                             <p className="fz-font-lg neutral-900 mb-50">
-                                For the documents, briefs, study configurations, and other materials a customer uploads (&quot;Customer Content&quot;), Micstura LLC acts as a service provider and processor. The customer decides what to upload and for what purpose, and we process that content on the customer&apos;s behalf and per its instructions. For account, billing, and website analytics data, we act as a controller. This split is described in our <Link href="/privacy-policy">Privacy Policy</Link>.
+                                For the documents, briefs, study configurations, and other materials a customer uploads (&quot;Customer Content&quot;), Fisga acts as a service provider and processor. The customer decides what to upload and for what purpose, and we process that content on the customer&apos;s behalf and per its instructions. For account, billing, and website analytics data, we act as a controller. This split is described in our <Link href="/privacy-policy">Privacy Policy</Link>.
                             </p>
 
                             <h2 id="data-we-process" className="mb-20" style={{ scrollMarginTop: 140 }}>2. Data We Process</h2>
@@ -212,7 +212,7 @@ export default function DataUsePage() {
 
                             <h2 id="dpa" className="mb-20" style={{ scrollMarginTop: 140 }}>11. Data Processing Addendum</h2>
                             <p className="fz-font-lg neutral-900 mb-50">
-                                Contract customers that need a Data Processing Addendum (DPA), a subprocessor notification commitment, or a security questionnaire completed can request one at <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>. We are happy to support procurement and vendor-security reviews.
+                                Contract customers that need a Data Processing Addendum (DPA), a subprocessor notification commitment, or a security questionnaire completed can request one at <a href="mailto:hello@fisga.co">hello@fisga.co</a>. We are happy to support procurement and vendor-security reviews.
                             </p>
 
                             <h2 id="changes-and-contact" className="mb-20" style={{ scrollMarginTop: 140 }}>12. Changes and Contact</h2>
@@ -220,12 +220,12 @@ export default function DataUsePage() {
                                 We may update this page as the Service and our infrastructure change. Material changes will be reflected in the &quot;Last updated&quot; date above.
                             </p>
                             <p className="fz-font-lg neutral-900 mb-0">
-                                Micstura LLC<br />
+                                Fisga<br />
                                 2720 S W Temple St<br />
                                 South Salt Lake, UT 84115<br />
                                 United States<br />
-                                Data and privacy: <a href="mailto:fisga@micstura.com">fisga@micstura.com</a><br />
-                                Security: <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>
+                                Data and privacy: <a href="mailto:hello@fisga.co">hello@fisga.co</a><br />
+                                Security: <a href="mailto:hello@fisga.co">hello@fisga.co</a>
                             </p>
                         </div>
                     </div>

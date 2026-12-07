@@ -4,7 +4,7 @@ import RevealText from "@/components/effects/RevealText";
 
 export const metadata = {
     title: "Terms of Service | Fisga",
-    description: "The Terms of Service governing access to and use of the Fisga platform, operated by Micstura LLC.",
+    description: "The Terms of Service governing access to and use of the Fisga platform.",
     robots: { index: false, follow: true },
 };
 
@@ -64,7 +64,7 @@ export default function TermsOfServicePage() {
                     <div className="row">
                         <div className="col-lg-8 mx-auto">
                             <p className="fz-font-lg neutral-900 mb-30">
-                                These Terms of Service govern your access to and use of the Fisga platform and related services operated by Micstura LLC. Please read them carefully. By using the Service, you agree to these Terms.
+                                These Terms of Service govern your access to and use of the Fisga platform and related services. Please read them carefully. By using the Service, you agree to these Terms.
                             </p>
 
                             <div className="p-30 mb-50" style={{ background: "var(--at-neutral-50)", borderLeft: "3px solid var(--at-theme-primary)" }}>
@@ -86,7 +86,7 @@ export default function TermsOfServicePage() {
 
                             <h2 id="agreement-to-terms" className="mb-20" style={{ scrollMarginTop: 140 }}>1. Agreement to Terms</h2>
                             <p className="fz-font-lg neutral-900 mb-20">
-                                These Terms of Service (the &quot;Terms&quot;) are a binding agreement between you and the entity you represent (&quot;you,&quot; &quot;your,&quot; or &quot;Customer&quot;) and Micstura LLC, a Utah limited liability company (&quot;Micstura,&quot; &quot;Fisga,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). They govern your access to and use of the Fisga website at fisga.co, the Fisga application, and any related services, features, and content we provide (together, the &quot;Service&quot;).
+                                These Terms of Service (the &quot;Terms&quot;) are a binding agreement between you and the entity you represent (&quot;you,&quot; &quot;your,&quot; or &quot;Customer&quot;) and Fisga (&quot;Fisga,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). They govern your access to and use of the Fisga website at fisga.co, the Fisga application, and any related services, features, and content we provide (together, the &quot;Service&quot;).
                             </p>
                             <p className="fz-font-lg neutral-900 mb-20">
                                 By accessing or using the Service, creating an account, or clicking to accept these Terms, you agree to be bound by them and by our <Link href="/privacy-policy">Privacy Policy</Link> and <Link href="/data-use">Data Use and Processing</Link> page, which are incorporated by reference. If you do not agree, do not use the Service.
@@ -115,7 +115,7 @@ export default function TermsOfServicePage() {
 
                             <h2 id="accounts-and-security" className="mb-20" style={{ scrollMarginTop: 140 }}>4. Accounts and Security</h2>
                             <p className="fz-font-lg neutral-900 mb-50">
-                                To use most features you must create an account. You agree to provide accurate, current, and complete information and to keep it up to date. You are responsible for all activity that occurs under your account and for maintaining the confidentiality of your credentials. Notify us promptly at <a href="mailto:fisga@micstura.com">fisga@micstura.com</a> if you suspect unauthorized use. We are not liable for losses arising from your failure to safeguard your credentials.
+                                To use most features you must create an account. You agree to provide accurate, current, and complete information and to keep it up to date. You are responsible for all activity that occurs under your account and for maintaining the confidentiality of your credentials. Notify us promptly at <a href="mailto:hello@fisga.co">hello@fisga.co</a> if you suspect unauthorized use. We are not liable for losses arising from your failure to safeguard your credentials.
                             </p>
 
                             <h2 id="plans-fees-and-payment" className="mb-20" style={{ scrollMarginTop: 140 }}>5. Plans, Fees, and Payment</h2>
@@ -187,11 +187,11 @@ export default function TermsOfServicePage() {
                             </p>
                             <h3 style={h3Style}>8.2 Designated Agent</h3>
                             <p className="fz-font-lg neutral-900 mb-20">
-                                DMCA Agent, Micstura LLC<br />
+                                DMCA Agent, Fisga<br />
                                 2720 S W Temple St<br />
                                 South Salt Lake, UT 84115<br />
                                 United States<br />
-                                Email: <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>
+                                Email: <a href="mailto:hello@fisga.co">hello@fisga.co</a>
                             </p>
                             <h3 style={h3Style}>8.3 Counter-notification</h3>
                             <p className="fz-font-lg neutral-900 mb-20">
@@ -214,7 +214,7 @@ export default function TermsOfServicePage() {
 
                             <h2 id="intellectual-property" className="mb-20" style={{ scrollMarginTop: 140 }}>10. Intellectual Property</h2>
                             <p className="fz-font-lg neutral-900 mb-20">
-                                The Service, including its software, models, prompts, user interface, design, text, graphics, and the Fisga and Micstura names and logos, is owned by us or our licensors and is protected by intellectual property laws. Except for the rights expressly granted in these Terms, we reserve all rights in the Service. You may not use our trademarks without our prior written consent.
+                                The Service, including its software, models, prompts, user interface, design, text, graphics, and the Fisga name and logo, is owned by us or our licensors and is protected by intellectual property laws. Except for the rights expressly granted in these Terms, we reserve all rights in the Service. You may not use our trademarks without our prior written consent.
                             </p>
                             <p className="fz-font-lg neutral-900 mb-50">
                                 If you provide feedback or suggestions about the Service, you grant us a perpetual, irrevocable, royalty-free license to use them without restriction or obligation to you.
@@ -248,7 +248,7 @@ export default function TermsOfServicePage() {
 
                             <h2 id="indemnification" className="mb-20" style={{ scrollMarginTop: 140 }}>15. Indemnification</h2>
                             <p className="fz-font-lg neutral-900 mb-50">
-                                You will defend, indemnify, and hold harmless Micstura LLC and its officers, members, employees, and agents from and against any claims, damages, liabilities, costs, and expenses (including reasonable legal fees) arising out of or related to (a) your Customer Content, (b) your use of the Service or Outputs, (c) your violation of these Terms or of any law or third-party right, or (d) your representation of Outputs to third parties.
+                                You will defend, indemnify, and hold harmless Fisga and its officers, members, employees, and agents from and against any claims, damages, liabilities, costs, and expenses (including reasonable legal fees) arising out of or related to (a) your Customer Content, (b) your use of the Service or Outputs, (c) your violation of these Terms or of any law or third-party right, or (d) your representation of Outputs to third parties.
                             </p>
 
                             <h2 id="term-and-termination" className="mb-20" style={{ scrollMarginTop: 140 }}>16. Term and Termination</h2>
@@ -264,7 +264,7 @@ export default function TermsOfServicePage() {
                             </div>
                             <h3 style={h3Style}>17.1 Informal resolution</h3>
                             <p className="fz-font-lg neutral-900 mb-20">
-                                Before starting an arbitration, you agree to first contact us at <a href="mailto:fisga@micstura.com">fisga@micstura.com</a> and give us 30 days to resolve the dispute informally. Most concerns can be resolved this way.
+                                Before starting an arbitration, you agree to first contact us at <a href="mailto:hello@fisga.co">hello@fisga.co</a> and give us 30 days to resolve the dispute informally. Most concerns can be resolved this way.
                             </p>
                             <h3 style={h3Style}>17.2 Binding arbitration</h3>
                             <p className="fz-font-lg neutral-900 mb-20">
@@ -276,7 +276,7 @@ export default function TermsOfServicePage() {
                             </p>
                             <h3 style={h3Style}>17.4 30-day opt-out</h3>
                             <p className="fz-font-lg neutral-900 mb-20">
-                                You may opt out of the arbitration agreement in Sections 17.2 and 17.3 by emailing <a href="mailto:fisga@micstura.com">fisga@micstura.com</a> within 30 days of first accepting these Terms, with your name, account email, and a clear statement that you opt out of arbitration. Opting out does not affect any other part of these Terms.
+                                You may opt out of the arbitration agreement in Sections 17.2 and 17.3 by emailing <a href="mailto:hello@fisga.co">hello@fisga.co</a> within 30 days of first accepting these Terms, with your name, account email, and a clear statement that you opt out of arbitration. Opting out does not affect any other part of these Terms.
                             </p>
                             <h3 style={h3Style}>17.5 Exceptions</h3>
                             <p className="fz-font-lg neutral-900 mb-20">
@@ -303,12 +303,12 @@ export default function TermsOfServicePage() {
 
                             <h2 id="contact" className="mb-20" style={{ scrollMarginTop: 140 }}>20. Contact</h2>
                             <p className="fz-font-lg neutral-900 mb-0">
-                                Micstura LLC<br />
+                                Fisga<br />
                                 2720 S W Temple St<br />
                                 South Salt Lake, UT 84115<br />
                                 United States<br />
-                                General: <a href="mailto:fisga@micstura.com">fisga@micstura.com</a><br />
-                                Copyright/DMCA: <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>
+                                General: <a href="mailto:hello@fisga.co">hello@fisga.co</a><br />
+                                Copyright/DMCA: <a href="mailto:hello@fisga.co">hello@fisga.co</a>
                             </p>
                         </div>
                     </div>

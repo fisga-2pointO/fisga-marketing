@@ -97,7 +97,7 @@ export default function Section1() {
                             {/* Who it's for */}
                             <div className="sec-1-home-7__proof d-flex align-items-center flex-wrap gap-3">
                                 <p className="sec-1-home-7__proof-text text-white fw-700 mb-0 at_fade_anim" data-start="100%" data-delay="0.6">
-                                    Built for mid-market CPG brands, the agencies that serve them, <br className="d-none d-xl-inline" />and Mexican brands entering the US.
+                                    Built for mid-market CPG brands, the agencies that serve them, <br className="d-none d-xl-inline" />and international brands entering the US.
                                 </p>
                             </div>
                         </div>

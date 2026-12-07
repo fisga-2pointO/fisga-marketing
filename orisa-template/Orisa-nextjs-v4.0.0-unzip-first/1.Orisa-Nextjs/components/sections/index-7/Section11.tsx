@@ -37,7 +37,7 @@ const FAQ_ITEMS = [
     {
         id: "Sec11Q5",
         q: "Who is it for?",
-        a: "Mid-market CPG brands, the agencies that serve them, and Mexican consumer brands entering the US.",
+        a: "Mid-market CPG brands, the agencies that serve them, and international consumer brands entering the US.",
         expanded: false,
     },
     {

@@ -48,7 +48,7 @@ export default function ElectroDogCaseStudy() {
                 }
                 paragraphs={[
                     "Vedra Animal Health is a division of Grupo Vedra, a Guadalajara-based company with over 70 years in hydration science. They are the parent company of Vedralit, a top-5 U.S. sports hydration brand with $400M+ in annual U.S. retail sales and a nationwide distribution partnership.",
-                    "ElectroDog® is their move into pet CPG. A ready-to-drink canine electrolyte beverage. 500mL per bottle. Three servings. Four flavors. FDA-compliant. In Mexico, the parent product has sold over 1.8 million units at a 36.8% CAGR from 2021 to 2024.",
+                    "ElectroDog® is their move into pet CPG. A ready-to-drink canine electrolyte beverage. 500mL per bottle. Three servings. Four flavors. FDA-compliant. In its home market, the parent product has sold over 1.8 million units at a 36.8% CAGR from 2021 to 2024.",
                     "The question they brought to Fisga was not whether the product worked. The question was which buyer, which channel, and which price would make a U.S. CPG launch actually work, before a single case shipped.",
                 ]}
                 aside={

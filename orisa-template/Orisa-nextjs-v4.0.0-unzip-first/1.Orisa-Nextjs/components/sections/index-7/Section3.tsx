@@ -4,7 +4,7 @@ const TESTIMONIALS = [
     {
         quote: "We needed to understand the US pet supplement market before committing. Fisga showed us exactly which channels and demographics to target first. We entered with confidence.",
         name: "ElectroDog®",
-        role: "Pet Supplement · US Market Entry from Mexico",
+        role: "Pet Supplement · International Market Entry",
     },
     {
         quote: "We came in with two paths. Fisga didn't pick one for us. It showed us clearly which one had the stronger foundation. That's exactly what we needed.",

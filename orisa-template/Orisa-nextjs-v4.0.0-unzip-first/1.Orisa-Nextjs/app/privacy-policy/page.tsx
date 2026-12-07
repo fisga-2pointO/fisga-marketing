@@ -4,7 +4,7 @@ import RevealText from "@/components/effects/RevealText";
 
 export const metadata = {
     title: "Privacy Policy | Fisga",
-    description: "How Micstura LLC collects, uses, shares, and protects information in connection with the Fisga platform.",
+    description: "How Fisga collects, uses, shares, and protects information in connection with the Fisga platform.",
     robots: { index: false, follow: true },
 };
 
@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
                     <div className="row">
                         <div className="col-lg-8 mx-auto">
                             <p className="fz-font-lg neutral-900 mb-30">
-                                This Privacy Policy explains how Micstura LLC (&quot;Micstura,&quot; &quot;Fisga,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) collects, uses, shares, and protects information in connection with the Fisga platform at fisga.co and related services (the &quot;Service&quot;).
+                                This Privacy Policy explains how Fisga (&quot;Fisga,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) collects, uses, shares, and protects information in connection with the Fisga platform at fisga.co and related services (the &quot;Service&quot;).
                             </p>
 
                             <div className="p-30 mb-50" style={{ background: "var(--at-neutral-50)", borderLeft: "3px solid var(--at-theme-primary)" }}>
@@ -139,7 +139,7 @@ export default function PrivacyPolicyPage() {
                             <p className="fz-font-lg neutral-900 mb-20">We share information only as follows:</p>
                             <ul className="mb-20">
                                 <li className="fz-font-lg neutral-900"><strong>Subprocessors.</strong> With the service providers listed in Section 6, who process data on our behalf to deliver the Service, under contracts that require them to protect it.</li>
-                                <li className="fz-font-lg neutral-900"><strong>Legal and safety.</strong> When required by law, legal process, or governmental request, or to protect the rights, property, or safety of Micstura, our users, or the public.</li>
+                                <li className="fz-font-lg neutral-900"><strong>Legal and safety.</strong> When required by law, legal process, or governmental request, or to protect the rights, property, or safety of Fisga, our users, or the public.</li>
                                 <li className="fz-font-lg neutral-900"><strong>Business transfers.</strong> In connection with a merger, acquisition, financing, or sale of assets, subject to this Policy.</li>
                                 <li className="fz-font-lg neutral-900"><strong>With your direction.</strong> When you ask us to share information or make it available to others through the Service.</li>
                             </ul>
@@ -194,10 +194,10 @@ export default function PrivacyPolicyPage() {
 
                             <h2 id="your-rights" className="mb-20" style={{ scrollMarginTop: 140 }}>11. Your Choices and Rights</h2>
                             <p className="fz-font-lg neutral-900 mb-20">
-                                Depending on your role and location, you may have rights to access, correct, delete, or obtain a copy of personal information we hold about you, and to object to or restrict certain processing. To exercise these rights, contact us at <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>. We will respond as required by applicable law. If your information appears in a customer&apos;s Customer Content, we will refer your request to that customer.
+                                Depending on your role and location, you may have rights to access, correct, delete, or obtain a copy of personal information we hold about you, and to object to or restrict certain processing. To exercise these rights, contact us at <a href="mailto:hello@fisga.co">hello@fisga.co</a>. We will respond as required by applicable law. If your information appears in a customer&apos;s Customer Content, we will refer your request to that customer.
                             </p>
                             <p className="fz-font-lg neutral-900 mb-50">
-                                <strong>U.S. state privacy rights.</strong> Some U.S. states give residents rights regarding their personal information, including rights to access, delete, correct, and to opt out of the sale or sharing of personal information. We do not sell or share personal information for cross-context behavioral advertising. To make a request, email <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>. We will not discriminate against you for exercising these rights.
+                                <strong>U.S. state privacy rights.</strong> Some U.S. states give residents rights regarding their personal information, including rights to access, delete, correct, and to opt out of the sale or sharing of personal information. We do not sell or share personal information for cross-context behavioral advertising. To make a request, email <a href="mailto:hello@fisga.co">hello@fisga.co</a>. We will not discriminate against you for exercising these rights.
                             </p>
 
                             <h2 id="childrens-privacy" className="mb-20" style={{ scrollMarginTop: 140 }}>12. Children&apos;s Privacy</h2>
@@ -212,11 +212,11 @@ export default function PrivacyPolicyPage() {
 
                             <h2 id="contact-us" className="mb-20" style={{ scrollMarginTop: 140 }}>14. Contact Us</h2>
                             <p className="fz-font-lg neutral-900 mb-0">
-                                Micstura LLC<br />
+                                Fisga<br />
                                 2720 S W Temple St<br />
                                 South Salt Lake, UT 84115<br />
                                 United States<br />
-                                Privacy: <a href="mailto:fisga@micstura.com">fisga@micstura.com</a>
+                                Privacy: <a href="mailto:hello@fisga.co">hello@fisga.co</a>
                             </p>
                         </div>
                     </div>

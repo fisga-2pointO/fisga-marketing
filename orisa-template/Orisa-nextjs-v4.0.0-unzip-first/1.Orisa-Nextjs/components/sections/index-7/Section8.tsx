@@ -58,7 +58,7 @@ export default function Section8() {
 
                         <p className="sec-8-home-7__desc mb-40 reveal-text">
                             <RevealText>
-                                Fifteen-plus years in strategy and market research, paired with the bilingual US/LATAM market experience Fisga&apos;s clients are trying to read. Headquartered in Salt Lake City, Utah, with Mexico market roots built into the team from day one.
+                                Fifteen-plus years in strategy and market research, paired with the cross-border market experience Fisga&apos;s clients are trying to read. Headquartered in Salt Lake City, Utah, with international market roots built into the team from day one.
                             </RevealText>
                         </p>
                     </div>
