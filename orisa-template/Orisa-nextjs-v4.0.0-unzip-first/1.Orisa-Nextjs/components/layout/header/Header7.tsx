@@ -28,7 +28,7 @@ export default function Header7({ forceLogo }: { forceLogo?: "white" | "dark" })
                         alt="Fisga"
                         className="fisga-logo-dot"
                         priority
-                        style={{ width: "118px", height: "auto" }}
+                        style={{ width: "148px", height: "auto" }}
                       />
                     )}
                     {forceLogo === "dark" && (
@@ -40,7 +40,7 @@ export default function Header7({ forceLogo }: { forceLogo?: "white" | "dark" })
                           alt="Fisga"
                           className="fisga-logo-dot fisga-logo-dot--desktop-bp"
                           priority
-                          style={{ width: "118px", height: "auto" }}
+                          style={{ width: "148px", height: "auto" }}
                         />
                         <Image
                           width={1384}
@@ -49,7 +49,7 @@ export default function Header7({ forceLogo }: { forceLogo?: "white" | "dark" })
                           alt="Fisga"
                           className="fisga-logo-dot fisga-logo-dot--mobile-bp"
                           priority
-                          style={{ width: "118px", height: "auto" }}
+                          style={{ width: "148px", height: "auto" }}
                         />
                       </>
                     )}
@@ -62,7 +62,7 @@ export default function Header7({ forceLogo }: { forceLogo?: "white" | "dark" })
                           alt="Fisga"
                           className="fisga-logo-dot fisga-logo-dot--light-bg"
                           priority
-                          style={{ width: "118px", height: "auto" }}
+                          style={{ width: "148px", height: "auto" }}
                         />
                         <Image
                           width={1384}
@@ -71,7 +71,7 @@ export default function Header7({ forceLogo }: { forceLogo?: "white" | "dark" })
                           alt="Fisga"
                           className="fisga-logo-dot fisga-logo-dot--dark-bg"
                           priority
-                          style={{ width: "118px", height: "auto" }}
+                          style={{ width: "148px", height: "auto" }}
                         />
                       </>
                     )}

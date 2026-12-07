@@ -50,7 +50,7 @@ export default function SideBarServer() {
                                     src="/assets/imgs/template/logo/fisga-logo-dark-dot.png"
                                     alt="Fisga"
                                     className="fisga-logo-dot fisga-logo-dot--light-bg"
-                                    style={{ width: "118px", height: "auto" }}
+                                    style={{ width: "148px", height: "auto" }}
                                 />
                                 <Image
                                     width={1384}
@@ -58,7 +58,7 @@ export default function SideBarServer() {
                                     src="/assets/imgs/template/logo/fisga-logo-white-dot.png"
                                     alt="Fisga"
                                     className="fisga-logo-dot fisga-logo-dot--dark-bg"
-                                    style={{ width: "118px", height: "auto" }}
+                                    style={{ width: "148px", height: "auto" }}
                                 />
                             </Link>
                         </div>
@@ -113,7 +113,7 @@ export default function SideBarServer() {
                                     src="/assets/imgs/template/logo/fisga-logo-white-dot.png"
                                     alt="Fisga"
                                     className="fisga-logo-dot"
-                                    style={{ width: "118px", height: "auto" }}
+                                    style={{ width: "148px", height: "auto" }}
                                 />
                             </Link>
                             <span className="hamburger-close-btn close-sidebar" role="button" tabIndex={0} aria-label="Close">
