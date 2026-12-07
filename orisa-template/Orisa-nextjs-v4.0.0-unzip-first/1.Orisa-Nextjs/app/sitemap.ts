@@ -5,11 +5,11 @@ export const dynamic = "force-static";
 const BASE_URL = "https://fisga.co";
 
 // Ed's bio is still placeholder copy (robots: noindex on the page itself)
-// so it's left out of the sitemap until approved.
+// so it's left out of the sitemap until approved. Early Access is being
+// redesigned and currently just redirects to /contact, so it's left out too.
 const ROUTES = [
     "",
     "/contact",
-    "/early-access",
     "/learn",
     "/faq",
     "/methodology",
