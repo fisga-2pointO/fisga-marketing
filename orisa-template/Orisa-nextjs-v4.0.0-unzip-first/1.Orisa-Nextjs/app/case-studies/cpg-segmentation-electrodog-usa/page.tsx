@@ -26,7 +26,7 @@ export default function ElectroDogCaseStudy() {
                 image={{
                     src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.png",
                     alt: "ElectroDog hydration brand consumer segmentation study",
-                    width: 1200,
+                    width: 780,
                     height: 896,
                 }}
             />
