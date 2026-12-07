@@ -33,7 +33,29 @@ function SocialGrid() {
     );
 }
 
-export default function SideBarServer() {
+type Locale = "en" | "es";
+
+const COPY: Record<Locale, { eyebrow: string; desc: string; getInTouch: string; bookDemo: string; followUs: string; close: string }> = {
+    en: {
+        eyebrow: "Decision intelligence",
+        desc: "Market research built for the speed mid-market CPG brands and the agencies that serve them actually move at.",
+        getInTouch: "Get in touch",
+        bookDemo: "Book a demo",
+        followUs: "Follow Us",
+        close: "Close",
+    },
+    es: {
+        eyebrow: "Inteligencia de decisión",
+        desc: "Investigación de mercado hecha a la velocidad a la que realmente se mueven las marcas medianas de consumo masivo y las agencias que las representan.",
+        getInTouch: "Contáctanos",
+        bookDemo: "Reserva una demo",
+        followUs: "Síguenos",
+        close: "Cerrar",
+    },
+};
+
+export default function SideBarServer({ locale = "en" }: { locale?: Locale }) {
+    const t = COPY[locale];
     return (
         <OffcanvasMenuMount>
             {/* at-offcanvas-area */}
@@ -63,15 +85,15 @@ export default function SideBarServer() {
                             </Link>
                         </div>
                         <div className="at-offcanvas-close-btn">
-                            <button type="button" className="close-btn close-sidebar" aria-label="Close">
+                            <button type="button" className="close-btn close-sidebar" aria-label={t.close}>
                                 <CloseIconSvg />
                             </button>
                         </div>
                     </div>
                     <div className="at-offcanvas-content d-none d-xl-block">
-                        <h3 className="at-offcanvas-title">Decision intelligence</h3>
+                        <h3 className="at-offcanvas-title">{t.eyebrow}</h3>
                         <p className="fz-font-lg">
-                            Market research built for the speed mid-market CPG brands and the agencies that serve them actually move at.
+                            {t.desc}
                         </p>
                     </div>
                     <div className="at-offcanvas-menu pb-50">
@@ -79,20 +101,20 @@ export default function SideBarServer() {
                         <MenuClone />
                     </div>
                     <div className="at-offcanvas-contact">
-                        <h5 className="at-offcanvas-title sm">Get in touch</h5>
+                        <h5 className="at-offcanvas-title sm">{t.getInTouch}</h5>
                         <ul>
                             <li>
                                 <a className="fz-font-lg" href="mailto:hello@fisga.co">hello@fisga.co</a>
                             </li>
                             <li>
                                 <a className="fz-font-lg" href="https://koalendar.com/e/meet-with-fisga" target="_blank" rel="noopener">
-                                    Book a demo
+                                    {t.bookDemo}
                                 </a>
                             </li>
                         </ul>
                     </div>
                     <div className="at-offcanvas-social">
-                        <h3 className="at-offcanvas-title sm">Follow Us</h3>
+                        <h3 className="at-offcanvas-title sm">{t.followUs}</h3>
                         <SocialGrid />
                     </div>
                 </div>
@@ -116,7 +138,7 @@ export default function SideBarServer() {
                                     style={{ width: "148px", height: "auto" }}
                                 />
                             </Link>
-                            <span className="hamburger-close-btn close-sidebar" role="button" tabIndex={0} aria-label="Close">
+                            <span className="hamburger-close-btn close-sidebar" role="button" tabIndex={0} aria-label={t.close}>
                                 <CloseIconSvg />
                             </span>
                         </div>
@@ -126,8 +148,8 @@ export default function SideBarServer() {
                         <div className="at-offcanvas-social">
                             <SocialGrid />
                         </div>
-                        <span className="hamburger-close-btn hamburger-mobile-close-btn close-sidebar d-md-none" role="button" tabIndex={0} aria-label="Close">
-                            CLOSE
+                        <span className="hamburger-close-btn hamburger-mobile-close-btn close-sidebar d-md-none" role="button" tabIndex={0} aria-label={t.close}>
+                            {locale === "es" ? "CERRAR" : "CLOSE"}
                         </span>
                     </div>
                 </div>

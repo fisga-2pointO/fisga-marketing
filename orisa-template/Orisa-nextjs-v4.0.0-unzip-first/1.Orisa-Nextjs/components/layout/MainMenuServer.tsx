@@ -1,15 +1,30 @@
 import Link from "next/link";
 import { MainMenuRootList } from "@/components/layout/MobileMenuCloneContext";
 
-const NAV_LINKS = [
-    { href: "/", label: "Home" },
-    { href: "/#what", label: "How It Works" },
-    { href: "/#proof", label: "Studies" },
-    { href: "/#faq", label: "FAQ" },
-    { href: "/learn", label: "Learn" },
-    { href: "/contact", label: "Contact" },
-    { href: "https://koalendar.com/e/meet-with-fisga", label: "Book a demo", external: true },
-];
+export type Locale = "en" | "es";
+
+type NavLink = { href: string; label: string; external?: boolean };
+
+const NAV_LINKS: Record<Locale, NavLink[]> = {
+    en: [
+        { href: "/", label: "Home" },
+        { href: "/#what", label: "How It Works" },
+        { href: "/#proof", label: "Studies" },
+        { href: "/#faq", label: "FAQ" },
+        { href: "/learn", label: "Learn" },
+        { href: "/contact", label: "Contact" },
+        { href: "https://koalendar.com/e/meet-with-fisga", label: "Book a demo", external: true },
+    ],
+    es: [
+        { href: "/es", label: "Inicio" },
+        { href: "/es/#what", label: "Cómo Funciona" },
+        { href: "/es/#proof", label: "Estudios" },
+        { href: "/es/#faq", label: "Preguntas Frecuentes" },
+        { href: "/es/learn", label: "Aprende" },
+        { href: "/es/contact", label: "Contacto" },
+        { href: "https://koalendar.com/e/meet-with-fisga", label: "Reserva una demo", external: true },
+    ],
+};
 
 function LinkSwap({ label }: { label: string }) {
     return (
@@ -20,10 +35,21 @@ function LinkSwap({ label }: { label: string }) {
     );
 }
 
-export default function MainMenuServer() {
+export default function MainMenuServer({
+    locale = "en",
+    altHref,
+}: {
+    locale?: Locale;
+    altHref?: string;
+}) {
+    const links = NAV_LINKS[locale];
+    const switchLabel = locale === "en" ? "ES" : "EN";
+    const switchHref = altHref ?? (locale === "en" ? "/es" : "/");
+    const switchTargetLocale: Locale = locale === "en" ? "es" : "en";
+
     return (
         <MainMenuRootList>
-            {NAV_LINKS.map((link) => (
+            {links.map((link) => (
                 <li key={link.label}>
                     <Link
                         href={link.href}
@@ -34,6 +60,11 @@ export default function MainMenuServer() {
                     </Link>
                 </li>
             ))}
+            <li key="lang-switch" className="at-lang-switch">
+                <Link href={switchHref} hrefLang={switchTargetLocale} lang={switchTargetLocale}>
+                    <LinkSwap label={switchLabel} />
+                </Link>
+            </li>
         </MainMenuRootList>
     );
 }

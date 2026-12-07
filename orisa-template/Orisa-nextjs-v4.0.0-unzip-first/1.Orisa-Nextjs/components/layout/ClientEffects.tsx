@@ -29,6 +29,7 @@ import Home12Sec2StackEffect from "@/components/effects/Home12Sec2StackEffect";
 import Home15Sec6FlipEffect from "@/components/effects/Home15Sec6FlipEffect";
 import MagnificPopupEffect from "@/components/effects/MagnificPopupEffect";
 import ThemeRouteSync from "@/components/effects/ThemeRouteSync";
+import HtmlLangSync from "@/components/effects/HtmlLangSync";
 
 export default function ClientEffects() {
     useDataBackground();
@@ -63,6 +64,7 @@ export default function ClientEffects() {
             <Home15Sec6FlipEffect />
             <MagnificPopupEffect />
             <ThemeRouteSync />
+            <HtmlLangSync />
         </>
     );
 }

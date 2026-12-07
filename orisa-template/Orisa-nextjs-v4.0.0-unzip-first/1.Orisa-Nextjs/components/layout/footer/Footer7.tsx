@@ -2,23 +2,70 @@ import Link from "next/link";
 
 // Footer 7 (Home 7) - Fisga footer: nav row, output types, resources, contact, legal, bottom bar
 
-const NAV_LINKS = [
-    { label: "Home", href: "/", delay: "0.1" },
-    { label: "Learn", href: "/learn", delay: "0.2" },
-    { label: "Case Studies", href: "/case-studies", delay: "0.3" },
-    { label: "FAQ", href: "/faq", delay: "0.4" },
-    { label: "Contact", href: "/contact", delay: "0.5" },
-    { label: "Book a demo", href: "https://koalendar.com/e/meet-with-fisga", delay: "0.6" },
-];
+type Locale = "en" | "es";
 
-const OUTPUT_TYPES = [
-    { label: "Market Readiness", href: "#types" },
-    { label: "Pricing Intelligence", href: "#types" },
-    { label: "Audience Map", href: "#types" },
-    { label: "Concept Clarity", href: "#types" },
-    { label: "Story Fit", href: "#types" },
-    { label: "Growth Map", href: "#types" },
-];
+const NAV_LINKS: Record<Locale, Array<{ label: string; href: string; delay: string }>> = {
+    en: [
+        { label: "Home", href: "/", delay: "0.1" },
+        { label: "Learn", href: "/learn", delay: "0.2" },
+        { label: "Case Studies", href: "/case-studies", delay: "0.3" },
+        { label: "FAQ", href: "/faq", delay: "0.4" },
+        { label: "Contact", href: "/contact", delay: "0.5" },
+        { label: "Book a demo", href: "https://koalendar.com/e/meet-with-fisga", delay: "0.6" },
+    ],
+    es: [
+        { label: "Inicio", href: "/es", delay: "0.1" },
+        { label: "Aprende", href: "/es/learn", delay: "0.2" },
+        { label: "Casos de Estudio", href: "/es/case-studies", delay: "0.3" },
+        { label: "Preguntas Frecuentes", href: "/es/faq", delay: "0.4" },
+        { label: "Contacto", href: "/es/contact", delay: "0.5" },
+        { label: "Reserva una demo", href: "https://koalendar.com/e/meet-with-fisga", delay: "0.6" },
+    ],
+};
+
+const OUTPUT_TYPES: Record<Locale, string[]> = {
+    en: ["Market Readiness", "Pricing Intelligence", "Audience Map", "Concept Clarity", "Story Fit", "Growth Map"],
+    es: ["Preparación del Mercado", "Inteligencia de Precios", "Mapa de Audiencia", "Claridad del Concepto", "Ajuste del Mensaje", "Mapa de Crecimiento"],
+};
+
+const RESOURCES_LABEL: Record<Locale, string> = { en: "Output Types", es: "Tipos de Entregables" };
+
+const RESOURCE_LINKS: Record<Locale, Array<{ label: string; href: string }>> = {
+    en: [
+        { label: "Learn", href: "/learn" },
+        { label: "Case Studies", href: "/case-studies" },
+        { label: "FAQ", href: "/faq" },
+        { label: "Methodology", href: "/methodology" },
+        { label: "Contact", href: "/contact" },
+    ],
+    es: [
+        { label: "Aprende", href: "/es/learn" },
+        { label: "Casos de Estudio", href: "/es/case-studies" },
+        { label: "Preguntas Frecuentes", href: "/es/faq" },
+        { label: "Metodología", href: "/es/methodology" },
+        { label: "Contacto", href: "/es/contact" },
+    ],
+};
+
+const LEGAL_LINKS: Record<Locale, Array<{ label: string; href: string }>> = {
+    en: [
+        { label: "Terms of Service", href: "/terms-of-service" },
+        { label: "Privacy Policy", href: "/privacy-policy" },
+        { label: "Data Use & Processing", href: "/data-use" },
+    ],
+    es: [
+        { label: "Términos de Servicio", href: "/es/terms-of-service" },
+        { label: "Política de Privacidad", href: "/es/privacy-policy" },
+        { label: "Uso y Procesamiento de Datos", href: "/es/data-use" },
+    ],
+};
+
+const BOTTOM_TEXT: Record<Locale, string> = {
+    en: "Salt Lake City, Utah · Serving US CPG brands, the agencies that serve them, and international brands entering the US",
+    es: "Salt Lake City, Utah · Al servicio de marcas de consumo masivo en EE. UU., las agencias que las representan, y marcas internacionales que ingresan al mercado estadounidense",
+};
+
+const LANG_SWITCH_LABEL: Record<Locale, string> = { en: "Español", es: "English" };
 
 const NAV_ARROW_SVG = (
     <svg className="footer-7__nav-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="13" viewBox="0 0 14 13" fill="none" aria-hidden="true">
@@ -50,14 +97,21 @@ const DECO_SVG_3 = (
     </svg>
 );
 
-export default function Footer7() {
+export default function Footer7({ locale = "en", altHref }: { locale?: Locale; altHref?: string }) {
+    const navLinks = NAV_LINKS[locale];
+    const outputTypes = OUTPUT_TYPES[locale];
+    const resourceLinks = RESOURCE_LINKS[locale];
+    const legalLinks = LEGAL_LINKS[locale];
+    const switchHref = altHref ?? (locale === "en" ? "/es" : "/");
+    const switchTargetLocale: Locale = locale === "en" ? "es" : "en";
+
     return (
         <footer className="footer-7 overflow-hidden">
             <div className="container-2200 px-lg-5 px-3">
                 {/* Top navigation */}
                 <div className="footer-7__top">
                     <nav className="footer-7__nav" aria-label="Footer navigation">
-                        {NAV_LINKS.map((link) => (
+                        {navLinks.map((link) => (
                             <Link
                                 key={link.label}
                                 className="footer-7__nav-link at_fade_anim"
@@ -78,13 +132,13 @@ export default function Footer7() {
                         {/* Output Types */}
                         <div className="col-xxl-3 col-lg-4 col-md-6">
                             <div className="alt-footer-social-item">
-                                <p className="footer-7__contact-line neutral-0 mb-3 at_fade_anim" data-delay="0.1">Output Types</p>
+                                <p className="footer-7__contact-line neutral-0 mb-3 at_fade_anim" data-delay="0.1">{RESOURCES_LABEL[locale]}</p>
                                 <ul className="list-unstyled mb-0">
-                                    {OUTPUT_TYPES.map((item, i) => (
-                                        <li key={item.label} className="at_fade_anim" data-delay={`0.${i + 1}`}>
-                                            <Link href={item.href}>
+                                    {outputTypes.map((label, i) => (
+                                        <li key={label} className="at_fade_anim" data-delay={`0.${i + 1}`}>
+                                            <Link href="#types">
                                                 <div className="d-flex align-items-center gap-2">
-                                                    {item.label}
+                                                    {label}
                                                 </div>
                                                 {SOCIAL_ARROW_SVG}
                                             </Link>
@@ -112,26 +166,23 @@ export default function Footer7() {
                         {/* Resources + Contact */}
                         <div className="col-xxl-3 col-lg-4 col-md-6">
                             <div className="footer-7__contact">
-                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.1">
-                                    <Link href="/learn">Learn</Link>
-                                </p>
-                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.2">
-                                    <Link href="/case-studies">Case Studies</Link>
-                                </p>
-                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.3">
-                                    <Link href="/faq">FAQ</Link>
-                                </p>
-                                <p className="footer-7__contact-line neutral-0 mb-3 at_fade_anim" data-delay="0.4">
-                                    <Link href="/methodology">Methodology</Link>
-                                </p>
+                                {resourceLinks.map((link, i) => (
+                                    <p
+                                        key={link.label}
+                                        className={`footer-7__contact-line neutral-0 ${i === resourceLinks.length - 1 ? "mb-3" : "mb-1"} at_fade_anim`}
+                                        data-delay={`0.${i + 1}`}
+                                    >
+                                        <Link href={link.href}>{link.label}</Link>
+                                    </p>
+                                ))}
                                 <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.5">
-                                    <Link href="/contact">Contact</Link>
-                                </p>
-                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.6">
                                     <Link href="mailto:hello@fisga.co">hello@fisga.co</Link>
                                 </p>
-                                <p className="footer-7__contact-line neutral-0 mb-0 at_fade_anim" data-delay="0.7">
+                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.6">
                                     <Link href="https://www.linkedin.com/company/fisga-ai-insights/" target="_blank" rel="noopener">LinkedIn &#8599;</Link>
+                                </p>
+                                <p className="footer-7__contact-line neutral-0 mb-0 at_fade_anim" data-delay="0.7">
+                                    <Link href={switchHref} hrefLang={switchTargetLocale} lang={switchTargetLocale}>{LANG_SWITCH_LABEL[locale]}</Link>
                                 </p>
                             </div>
                         </div>
@@ -139,15 +190,15 @@ export default function Footer7() {
                         {/* Legal */}
                         <div className="col-xxl-3 col-lg-4 col-md-6 ms-xxl-auto">
                             <div className="footer-7__contact">
-                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.1">
-                                    <Link href="/terms-of-service">Terms of Service</Link>
-                                </p>
-                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.2">
-                                    <Link href="/privacy-policy">Privacy Policy</Link>
-                                </p>
-                                <p className="footer-7__contact-line neutral-0 mb-0 at_fade_anim" data-delay="0.3">
-                                    <Link href="/data-use">Data Use &amp; Processing</Link>
-                                </p>
+                                {legalLinks.map((link, i) => (
+                                    <p
+                                        key={link.label}
+                                        className={`footer-7__contact-line neutral-0 ${i === legalLinks.length - 1 ? "mb-0" : "mb-1"} at_fade_anim`}
+                                        data-delay={`0.${i + 1}`}
+                                    >
+                                        <Link href={link.href}>{link.label}</Link>
+                                    </p>
+                                ))}
                             </div>
                         </div>
                     </div>
@@ -163,7 +214,7 @@ export default function Footer7() {
                 {/* Bottom */}
                 <div className="footer-7__bottom" data-delay="0.1" data-start="100%">
                     <div className="footer-7__bottom-inner d-flex flex-wrap gap-3 align-items-center justify-content-between">
-                        <span className="footer-7__copy">Salt Lake City, Utah &middot; Serving US CPG brands, the agencies that serve them, and international brands entering the US</span>
+                        <span className="footer-7__copy">{BOTTOM_TEXT[locale]}</span>
                     </div>
                 </div>
             </div>

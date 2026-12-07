@@ -34,6 +34,8 @@ import ServerEffects from "@/components/layout/ServerEffects";
 interface HeaderProps {
     style?: string;
     forceLogo?: "white" | "dark";
+    locale?: "en" | "es";
+    altHref?: string;
 }
 
 const HEADER_COMPONENTS: Record<number, React.ComponentType<HeaderProps>> = {
@@ -80,12 +82,12 @@ function Header({ style, headerProps }: { style?: number; headerProps?: HeaderPr
     return HeaderComponent ? <HeaderComponent {...(headerProps ?? {})} /> : <Header1 {...(headerProps ?? {})} />;
 }
 
-function Footer({ style }: { style?: number }) {
+function Footer({ style, locale, altHref }: { style?: number; locale?: "en" | "es"; altHref?: string }) {
     if (!style) {
         return <Footer1 />;
     }
     const FooterComponent = FOOTER_COMPONENTS[style as keyof typeof FOOTER_COMPONENTS];
-    return FooterComponent ? <FooterComponent /> : <Footer1 />;
+    return FooterComponent ? <FooterComponent locale={locale} altHref={altHref} /> : <Footer1 />;
 }
 
 interface LayoutProps {
@@ -95,6 +97,8 @@ interface LayoutProps {
     mainClass?: string;
     noFooter?: boolean;
     headerProps?: HeaderProps;
+    locale?: "en" | "es";
+    altHref?: string;
 }
 
 export default function Layout({
@@ -104,12 +108,15 @@ export default function Layout({
     mainClass = "bg-neutral-0",
     noFooter = false,
     headerProps,
+    locale,
+    altHref,
 }: LayoutProps) {
+    const resolvedHeaderProps = locale ? { ...headerProps, locale, altHref } : headerProps;
     return (
         <MobileMenuCloneProvider>
             <ServerEffects />
             <div id="top" />
-            <Header style={headerStyle} headerProps={headerProps} />
+            <Header style={headerStyle} headerProps={resolvedHeaderProps} />
             <div id="smooth-wrapper">
                 <div id="smooth-content" className="z-index-3">
                     <main className={mainClass}>{children}</main>
@@ -117,11 +124,11 @@ export default function Layout({
                         <div className="footer-placeholder" aria-hidden="true" />
                     )}
                     {!noFooter && footerStyle !== 2 && (
-                        <Footer style={footerStyle} />
+                        <Footer style={footerStyle} locale={locale} altHref={altHref} />
                     )}
                 </div>
                 {!noFooter && footerStyle === 2 && (
-                    <Footer style={footerStyle} />
+                    <Footer style={footerStyle} locale={locale} altHref={altHref} />
                 )}
             </div>
             <ParallaxSceneEffect />

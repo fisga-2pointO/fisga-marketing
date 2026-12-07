@@ -13,10 +13,20 @@ import Section9 from "@/components/sections/index-7/Section9";
 import Section10 from "@/components/sections/index-7/Section10";
 import Section11 from "@/components/sections/index-7/Section11";
 
+export const metadata = {
+    alternates: {
+        canonical: "https://fisga.co/",
+        languages: {
+            en: "https://fisga.co/",
+            es: "https://fisga.co/es",
+        },
+    },
+};
+
 export default function Home() {
     return (
         <>
-            <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "dark" }}>
+            <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "dark" }} locale="en" altHref="/es">
                 <Section1 />
                 <Section2 />
                 <Section6 />

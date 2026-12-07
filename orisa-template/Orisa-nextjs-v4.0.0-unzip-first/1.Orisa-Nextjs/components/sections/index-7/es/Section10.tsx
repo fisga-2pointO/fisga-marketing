@@ -1,0 +1,81 @@
+import Image from "next/image";
+import Link from "next/link";
+import RevealText from "@/components/effects/RevealText";
+import { CASE_STUDIES_ES } from "@/data/case-studies";
+
+{/* Home 7 Section 10 — Proof: real case study findings — Spanish */}
+
+const EYEBROW_ARROW_SVG = (
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="13" viewBox="0 0 14 13" fill="none">
+        <path d="M11.0037 3.41421L2.39712 12.0208L0.98291 10.6066L9.5895 2H2.00373V0H13.0037V11H11.0037V3.41421Z" fill="currentColor" />
+    </svg>
+);
+
+const ALL_INSIGHTS_ARROW_SVG = (
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="13" viewBox="0 0 14 13" fill="none" aria-hidden="true">
+        <path d="M11.0037 3.41421L2.39712 12.0208L0.98291 10.6066L9.5895 2H2.00373V0H13.0037V11H11.0037V3.41421Z" fill="currentColor" />
+    </svg>
+);
+
+const INSIGHTS = CASE_STUDIES_ES;
+
+export default function Section10() {
+    return (
+        <div id="proof" className="sec-10-home-7 bg-neutral-0 pt-120 pb-120">
+            <div className="container-2200 px-lg-5 px-3">
+                <div className="row align-items-end mb-50">
+                    <div className="col-xl-4 col-lg-4 col-12">
+                        <div className="sec-10-home-7__eyebrow d-inline-flex align-items-center gap-2 mb-4 text-uppercase">
+                            <span className="text-scramble" data-scramble-text="Hallazgos Reales">Hallazgos Reales</span>
+                            {EYEBROW_ARROW_SVG}
+                        </div>
+                        <h2 className="sec-10-home-7__title mb-0 reveal-text">
+                            <RevealText>As&iacute; se ve estar listo.</RevealText>
+                        </h2>
+                    </div>
+                    <div className="col-xl-3 col-lg-12 mt-4 mt-lg-4 mt-xl-0 ms-xl-auto text-xl-end">
+                        <Link href="/es/case-studies" className="sec-10-home-7__btn-all d-inline-flex align-items-center gap-2 at_fade_anim">
+                            <span>Ver todos los casos de estudio</span>
+                            {ALL_INSIGHTS_ARROW_SVG}
+                        </Link>
+                    </div>
+                </div>
+
+                <div className="row g-3 sec-10-home-7__grid">
+                    {INSIGHTS.map((insight, i) => (
+                        <div key={i} className="col-lg-3 col-md-6 col-12">
+                            <div className="blog-card mb-30" data-category="">
+                                <Link href={insight.href} className="blog-card__thumb hover-effect-1 d-flex align-items-end" style={{ minHeight: 200, padding: 16 }}>
+                                    <Image
+                                        className="blog-card__img"
+                                        src={insight.image.src}
+                                        alt={insight.image.alt}
+                                        width={insight.image.width}
+                                        height={insight.image.height}
+                                        style={{ position: "absolute", inset: 0 }}
+                                    />
+                                    <div className="blog-card__thumb-overlay" aria-hidden="true" />
+                                    <span className="text-white fw-600 text-uppercase" style={{ fontSize: 12, letterSpacing: "0.04em", position: "relative", zIndex: 2 }}>{insight.label}</span>
+                                </Link>
+                                <div className="blog-card__content">
+                                    <p className="blog-card__meta mb-2">
+                                        <span className="blog-card__meta-text">{insight.tag}</span>
+                                    </p>
+                                    <h2 className="h6 blog-card__title">
+                                        <Link href={insight.href} className="blog-card__title-link">{insight.title}</Link>
+                                    </h2>
+                                    <p className="blog-card__meta">
+                                        <span className="blog-card__meta-text">{insight.meta}</span>
+                                    </p>
+                                    <p className="blog-card__meta mb-0">
+                                        <span className="blog-card__meta-text">Basado en datos federales</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+}

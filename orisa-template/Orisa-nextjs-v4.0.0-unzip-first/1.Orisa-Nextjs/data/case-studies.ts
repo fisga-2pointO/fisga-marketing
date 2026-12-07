@@ -107,3 +107,99 @@ export const CASE_STUDIES: CaseStudySummary[] = [
         },
     },
 ];
+
+// Spanish counterparts; kept alongside CASE_STUDIES so the homepage and the
+// case studies index (EN and ES) stay in sync from one source per locale.
+export const CASE_STUDIES_ES: CaseStudySummary[] = [
+    {
+        href: "/es/case-studies/concept-testing-cookie-launch-denver-boise",
+        label: "Alimentos Empacados · Denver + Boise",
+        tag: "Prueba de Concepto · Alimentos Empacados",
+        title: "A la gente le encantó la idea de entrega de galletas. Eligieron el paquete de supermercado.",
+        meta: "El 72% eligió el paquete de supermercado en lugar de galletas calientes entregadas a domicilio.",
+        image: {
+            src: "/assets/imgs/pages/case-studies/cookie-launch-denver-boise/hero.jpg",
+            alt: "Un paquete de galletas de supermercado y una caja de entrega de galletas sobre una encimera de cocina",
+            width: 1344,
+            height: 768,
+        },
+    },
+    {
+        href: "/es/case-studies/concept-testing-telehealth-membership-houston-nashville",
+        label: "Membresía de Salud · Houston + Nashville",
+        tag: "Prueba de Concepto · Membresía de Salud",
+        title: "A los padres les gustaron ambos planes de telesalud. La mayoría solo pagaría por uno.",
+        meta: "Al 90% le gustó el plan para una persona. Solo el 13% pagaría por él.",
+        image: {
+            src: "/assets/imgs/pages/case-studies/telehealth-membership-houston-nashville/hero.jpg",
+            alt: "Un padre de noche sosteniendo un teléfono con un niño dormido a su lado",
+            width: 1344,
+            height: 768,
+        },
+    },
+    {
+        href: "/es/case-studies/go-to-market-pricing-porsche-912",
+        label: "Automotriz Premium",
+        tag: "Estudio de Viabilidad: Automotriz",
+        title: "“El canal correcto. El precio correcto. Solo minutos.”",
+        meta: "Einstieg llegó a Fisga con un producto perfecto y una decisión de salida al mercado que no podían darse el lujo de equivocar.",
+        image: {
+            src: "/assets/imgs/pages/case-studies/porsche-912/hero.png",
+            alt: "El auto restaurado de Einstieg, estudio de viabilidad de salida al mercado",
+            width: 1200,
+            height: 896,
+        },
+    },
+    {
+        href: "/es/case-studies/plant-based-verdant-foods-launch",
+        label: "A Base de Plantas · Viabilidad de Consumo Masivo",
+        tag: "Estudio de Viabilidad: Decisión de Lanzamiento",
+        title: "“La categoría está estancada. La oportunidad es real. El riesgo de sabor es existencial.”",
+        meta: "Fieldstone Foods necesitaba un go/no-go sobre un producto refrigerado a base de plantas. Fisga encontró el segmento y el precio correctos.",
+        image: {
+            src: "/assets/imgs/pages/case-studies/plant-based-verdant-foods/hero.png",
+            alt: "Producto a base de plantas de Fieldstone Foods, estudio de lanzamiento refrigerado",
+            width: 1200,
+            height: 896,
+        },
+    },
+    {
+        href: "/es/case-studies/concept-testing-nhmu-traveling-exhibition",
+        label: "Institución Cultural",
+        tag: "Prueba de Concepto: Institución Cultural",
+        title: "“La exhibición correcta hace crecer la asistencia. La incorrecta solo despierta interés cortés.”",
+        meta: "Meridian Science Center tenía que elegir una exhibición itinerante destacada para las familias de su comunidad.",
+        image: {
+            src: "/assets/imgs/pages/case-studies/nhmu-traveling-exhibition/hero.jpg",
+            alt: "Estudio de concepto de exhibición itinerante de Meridian Science Center",
+            width: 1200,
+            height: 896,
+        },
+    },
+    {
+        href: "/es/case-studies/cpg-segmentation-electrodog-usa",
+        label: "Consumo Masivo para Mascotas · Entrada al Sur de California",
+        tag: "Segmentación de Consumidores: Lanzamiento de Consumo Masivo",
+        title: "“92% de atractivo. 10% de credibilidad. Ese era el único problema.”",
+        meta: "Vedra Animal Health, la marca detrás de ElectroDog®, necesitaba saber qué comprador, canal y precio usar antes de su lanzamiento en EE. UU.",
+        image: {
+            src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.png",
+            alt: "Estudio de segmentación de consumidores de la marca de hidratación ElectroDog",
+            width: 780,
+            height: 896,
+        },
+    },
+    {
+        href: "/es/case-studies/concept-testing-card-dial-rewards",
+        label: "Fintech · Recompensas",
+        tag: "Prueba de Concepto: Fintech",
+        title: "“Les encantó la idea. Solo cuatro de cada diez la creyeron.”",
+        meta: "Card Dial estaba listo para lanzar con configuración manual. El panel de Fisga mostró que 9 de cada 10 lo recibieron bien, pero la confianza quedó muy por detrás.",
+        image: {
+            src: "/assets/imgs/pages/case-studies/card-dial-rewards/hero.jpg",
+            alt: "Estudio de concepto del optimizador de recompensas de Card Dial",
+            width: 1200,
+            height: 896,
+        },
+    },
+];

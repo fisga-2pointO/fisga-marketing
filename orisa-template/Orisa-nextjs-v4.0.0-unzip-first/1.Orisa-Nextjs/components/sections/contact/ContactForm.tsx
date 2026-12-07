@@ -13,9 +13,46 @@ const ARROW_SVG = (
 );
 
 type Status = "idle" | "sending" | "sent" | "error";
+type Locale = "en" | "es";
 
-export default function ContactForm({ idPrefix }: { idPrefix: string }) {
+const COPY: Record<Locale, {
+    namePlaceholder: string;
+    emailPlaceholder: string;
+    companyPlaceholder: string;
+    messagePlaceholder: string;
+    sending: string;
+    send: string;
+    receivedTitle: string;
+    receivedBody: string;
+    error: string;
+}> = {
+    en: {
+        namePlaceholder: "Your name",
+        emailPlaceholder: "Your email",
+        companyPlaceholder: "Company (optional)",
+        messagePlaceholder: "What are you trying to figure out?",
+        sending: "Sending…",
+        send: "Send message",
+        receivedTitle: "Message received",
+        receivedBody: "Thanks, we’ll get back to you shortly. If it’s urgent, book a time below instead.",
+        error: "Something went wrong sending that. Try again, or email hello@fisga.co directly.",
+    },
+    es: {
+        namePlaceholder: "Tu nombre",
+        emailPlaceholder: "Tu correo electrónico",
+        companyPlaceholder: "Empresa (opcional)",
+        messagePlaceholder: "¿Qué estás tratando de resolver?",
+        sending: "Enviando…",
+        send: "Enviar mensaje",
+        receivedTitle: "Mensaje recibido",
+        receivedBody: "Gracias, te responderemos en breve. Si es urgente, reserva un horario abajo.",
+        error: "Algo salió mal al enviarlo. Intenta de nuevo, o escribe directamente a hello@fisga.co.",
+    },
+};
+
+export default function ContactForm({ idPrefix, locale = "en" }: { idPrefix: string; locale?: Locale }) {
     const [status, setStatus] = useState<Status>("idle");
+    const t = COPY[locale];
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -69,10 +106,10 @@ export default function ContactForm({ idPrefix }: { idPrefix: string }) {
                 role="status"
             >
                 <p className="fz-font-lg fw-600 mb-2" style={{ color: "var(--at-theme-primary)" }}>
-                    Message received
+                    {t.receivedTitle}
                 </p>
                 <p className="fz-font-md neutral-100 mb-0">
-                    Thanks, we&apos;ll get back to you shortly. If it&apos;s urgent, book a time below instead.
+                    {t.receivedBody}
                 </p>
             </div>
         );
@@ -92,45 +129,45 @@ export default function ContactForm({ idPrefix }: { idPrefix: string }) {
                 type="text"
                 name="name"
                 id={`${idPrefix}-name`}
-                placeholder="Your name"
+                placeholder={t.namePlaceholder}
                 required
                 autoComplete="name"
-                aria-label="Your name"
+                aria-label={t.namePlaceholder}
                 className="bg-neutral-900 neutral-0 px-4 border-0 rounded-3 w-100"
             />
             <input
                 type="email"
                 name="email"
                 id={`${idPrefix}-email`}
-                placeholder="Your email"
+                placeholder={t.emailPlaceholder}
                 required
                 autoComplete="email"
-                aria-label="Your email"
+                aria-label={t.emailPlaceholder}
                 className="bg-neutral-900 neutral-0 px-4 border-0 rounded-3 w-100"
             />
             <input
                 type="text"
                 name="company"
                 id={`${idPrefix}-company`}
-                placeholder="Company (optional)"
+                placeholder={t.companyPlaceholder}
                 autoComplete="organization"
-                aria-label="Company"
+                aria-label={t.companyPlaceholder}
                 className="bg-neutral-900 neutral-0 px-4 border-0 rounded-3 w-100"
             />
             <textarea
                 name="message"
                 id={`${idPrefix}-message`}
-                placeholder="What are you trying to figure out?"
+                placeholder={t.messagePlaceholder}
                 required
                 rows={4}
-                aria-label="Your message"
+                aria-label={t.messagePlaceholder}
                 className="bg-neutral-900 neutral-0 px-4 py-3 border-0 rounded-3 w-100"
                 style={{ resize: "vertical" }}
             />
             <button type="submit" disabled={status === "sending"} className="at-btn bg-theme-primary common-black justify-content-center mt-2">
                 <span>
-                    <span className="text-1">{status === "sending" ? "Sending…" : "Send message"}</span>
-                    <span className="text-2">{status === "sending" ? "Sending…" : "Send message"}</span>
+                    <span className="text-1">{status === "sending" ? t.sending : t.send}</span>
+                    <span className="text-2">{status === "sending" ? t.sending : t.send}</span>
                 </span>
                 <i>
                     {ARROW_SVG}
@@ -139,7 +176,7 @@ export default function ContactForm({ idPrefix }: { idPrefix: string }) {
             </button>
             {status === "error" && (
                 <p className="fz-font-sm mb-0" style={{ color: "#ff8a8a" }}>
-                    Something went wrong sending that. Try again, or email hello@fisga.co directly.
+                    {t.error}
                 </p>
             )}
         </form>
