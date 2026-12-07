@@ -10,22 +10,10 @@ export default function ThemeRouteSync() {
 
     useEffect(() => {
         const html = document.documentElement;
-        if (isDarkPath(pathname)) {
-            html.setAttribute("data-bs-theme", "dark");
-            return;
-        }
-        let theme: string | null = null;
-        try {
-            theme = localStorage.getItem("theme");
-        } catch {
-            /* ignore */
-        }
-        if (theme === "dark" || theme === "light") {
-            html.setAttribute("data-bs-theme", theme);
-        } else {
-            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-            html.setAttribute("data-bs-theme", prefersDark ? "dark" : "light");
-        }
+        // Mirrors theme-init.js: the header's toggle is gone, so with no way
+        // to switch back out of dark mode the theme is fixed to light on
+        // every route change too, ignoring any stored value or OS preference.
+        html.setAttribute("data-bs-theme", isDarkPath(pathname) ? "dark" : "light");
     }, [pathname]);
 
     return null;
