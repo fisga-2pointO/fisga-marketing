@@ -3,9 +3,9 @@ import { MainMenuRootList } from "@/components/layout/MobileMenuCloneContext";
 
 const NAV_LINKS = [
     { href: "/", label: "Home" },
-    { href: "#what", label: "How It Works" },
-    { href: "#proof", label: "Studies" },
-    { href: "#faq", label: "FAQ" },
+    { href: "/#what", label: "How It Works" },
+    { href: "/#proof", label: "Studies" },
+    { href: "/#faq", label: "FAQ" },
     { href: "/learn", label: "Learn" },
     { href: "/contact", label: "Contact" },
     { href: "https://koalendar.com/e/meet-with-fisga", label: "Book a demo", external: true },

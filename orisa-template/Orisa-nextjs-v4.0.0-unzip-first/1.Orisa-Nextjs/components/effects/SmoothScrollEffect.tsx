@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-type ScrollSmootherInstance = { kill?: () => void };
+type ScrollSmootherInstance = { kill?: () => void; scrollTo?: (target: string | Element, smooth?: boolean, position?: string) => void };
 type TimelineInstance = { kill?: () => void };
 
 /**
@@ -116,6 +116,28 @@ export default function SmoothScrollEffect() {
             0
           );
         footerTimelineRef.current = tl;
+      }
+
+      // 4) Scroll to the URL hash. ScrollSmoother virtualizes scroll (the
+      // wrapper is overflow:hidden and #smooth-content is transformed), so
+      // the browser's native hash jump never moves anything — it has to go
+      // through ScrollSmoother's own scrollTo. Deferred a tick so the fade/
+      // reveal sections below the fold have settled their final height
+      // before ScrollTrigger measures the page.
+      if (mounted && window.location.hash) {
+        const id = window.location.hash.slice(1);
+        const target = document.getElementById(id);
+        if (target) {
+          requestAnimationFrame(() => {
+            if (!mounted) return;
+            ScrollTrigger.refresh();
+            if (scrollSmootherRef.current?.scrollTo) {
+              scrollSmootherRef.current.scrollTo(target, true, "top top");
+            } else {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        }
       }
 
       if (mounted) {
