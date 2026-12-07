@@ -5,7 +5,6 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "Privacy Policy | Fisga",
     description: "How Fisga collects, uses, shares, and protects information in connection with the Fisga platform.",
-    robots: { index: false, follow: true },
 };
 
 const thStyle = {

@@ -5,7 +5,6 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "Terms of Service | Fisga",
     description: "The Terms of Service governing access to and use of the Fisga platform.",
-    robots: { index: false, follow: true },
 };
 
 const h3Style = {

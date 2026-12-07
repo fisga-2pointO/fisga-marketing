@@ -5,7 +5,6 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "Data Use and Processing | Fisga",
     description: "What data the Fisga platform processes, who processes it, where it lives, how it is protected, and customer responsibilities.",
-    robots: { index: false, follow: true },
 };
 
 const thStyle = {

@@ -78,7 +78,7 @@ export default function Footer7() {
                         {/* Output Types */}
                         <div className="col-xxl-3 col-lg-4 col-md-6">
                             <div className="alt-footer-social-item">
-                                <p className="footer-7__contact-line mb-3 at_fade_anim" data-delay="0.1">Output Types</p>
+                                <p className="footer-7__contact-line neutral-0 mb-3 at_fade_anim" data-delay="0.1">Output Types</p>
                                 <ul className="list-unstyled mb-0">
                                     {OUTPUT_TYPES.map((item, i) => (
                                         <li key={item.label} className="at_fade_anim" data-delay={`0.${i + 1}`}>
@@ -112,25 +112,25 @@ export default function Footer7() {
                         {/* Resources + Contact */}
                         <div className="col-xxl-3 col-lg-4 col-md-6">
                             <div className="footer-7__contact">
-                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.1">
+                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.1">
                                     <Link href="/learn">Learn</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.2">
+                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.2">
                                     <Link href="/case-studies">Case Studies</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.3">
+                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.3">
                                     <Link href="/faq">FAQ</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-3 at_fade_anim" data-delay="0.4">
+                                <p className="footer-7__contact-line neutral-0 mb-3 at_fade_anim" data-delay="0.4">
                                     <Link href="/methodology">Methodology</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.5">
+                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.5">
                                     <Link href="/contact">Contact</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.6">
+                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.6">
                                     <Link href="mailto:hello@fisga.co">hello@fisga.co</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-0 at_fade_anim" data-delay="0.7">
+                                <p className="footer-7__contact-line neutral-0 mb-0 at_fade_anim" data-delay="0.7">
                                     <Link href="https://www.linkedin.com/company/fisga-ai-insights/" target="_blank" rel="noopener">LinkedIn &#8599;</Link>
                                 </p>
                             </div>
@@ -139,13 +139,13 @@ export default function Footer7() {
                         {/* Legal */}
                         <div className="col-xxl-3 col-lg-4 col-md-6 ms-xxl-auto">
                             <div className="footer-7__contact">
-                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.1">
+                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.1">
                                     <Link href="/terms-of-service">Terms of Service</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.2">
+                                <p className="footer-7__contact-line neutral-0 mb-1 at_fade_anim" data-delay="0.2">
                                     <Link href="/privacy-policy">Privacy Policy</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-0 at_fade_anim" data-delay="0.3">
+                                <p className="footer-7__contact-line neutral-0 mb-0 at_fade_anim" data-delay="0.3">
                                     <Link href="/data-use">Data Use &amp; Processing</Link>
                                 </p>
                             </div>

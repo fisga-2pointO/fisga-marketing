@@ -1,0 +1,34 @@
+# Fisga
+
+> Fisga is a decision intelligence platform for CPG brands, the agencies that serve them, and international brands entering the US. It answers pricing, positioning, feasibility, concept testing and segmentation questions in minutes, grounded in federal data. Fisga is based in Salt Lake City, Utah.
+
+Every Fisga finding traces to federal data on demographics, household spending and the broader economy, not a live survey. Findings are reported as ranges, not single point estimates. Studies run in minutes, not months. Contact: hello@fisga.co.
+
+## Start here
+
+- [Fisga home](https://fisga.co/): What Fisga is, how it works, the study types, real findings, and the most common buyer questions.
+- [Methodology](https://fisga.co/methodology): How a Fisga study goes from question to answer: the data behind every study, how buyer segments are built, and how findings are scored and reported as confidence ranges.
+- [Case studies](https://fisga.co/case-studies): Real Fisga studies: pricing and go-to-market decisions, concept tests, and segmentation calls, each from brief to recommendation.
+- [Frequently asked questions](https://fisga.co/faq): Common questions about pricing, feasibility, segmentation, positioning and concept testing, and how Fisga answers them.
+
+## Case studies
+
+- [The right channel. The right price. Just minutes.](https://fisga.co/case-studies/go-to-market-pricing-porsche-912): Einstieg, which restores Porsche 912s, used Fisga to settle a go-to-market and pricing decision it could not afford to get wrong.
+- [The category is flat. The opportunity is real. The taste risk is existential.](https://fisga.co/case-studies/plant-based-verdant-foods-launch): Fieldstone Foods needed a go/no-go on a refrigerated plant-based launch. Fisga found the right segment and price.
+- [The right exhibit grows attendance. The wrong one earns polite interest.](https://fisga.co/case-studies/concept-testing-nhmu-traveling-exhibition): Meridian Science Center used Fisga to pick the one marquee traveling exhibition to book for its local families.
+- [92% appeal. 10% believability. That was the only problem.](https://fisga.co/case-studies/cpg-segmentation-electrodog-usa): Vedra Animal Health, the brand behind ElectroDog®, used Fisga to find the right buyer, channel and price before a U.S. rollout.
+- [They loved the idea. Only four in ten believed it.](https://fisga.co/case-studies/concept-testing-card-dial-rewards): Card Dial was ready to launch its rewards app on manual setup. Fisga's panel showed 9 in 10 liked it, but trust lagged far behind.
+- [People loved the cookie delivery idea. They chose the grocery pack.](https://fisga.co/case-studies/concept-testing-cookie-launch-denver-boise): A Fisga concept test in Denver and Boise found 72% chose a grocery pack of cookies over a cookie delivery box.
+- [Parents liked both telehealth plans. Most would only pay for one.](https://fisga.co/case-studies/concept-testing-telehealth-membership-houston-nashville): A Fisga concept test in Houston and Nashville found 90% liked a one-person telehealth plan, but only 13% would pay for it.
+
+## Learn
+
+- [Learn](https://fisga.co/learn): Articles that answer one buyer question each about pricing, positioning, segmentation, feasibility and concept testing.
+
+## Optional
+
+- [Request early access](https://fisga.co/early-access): Request early access to Fisga, the decision intelligence platform that answers pricing, positioning and market entry questions in minutes, grounded in federal data.
+- [Contact](https://fisga.co/contact): Reach the Fisga team directly, or book a meeting.
+- [Privacy Policy](https://fisga.co/privacy-policy)
+- [Terms of Service](https://fisga.co/terms-of-service)
+- [Data Use and Processing](https://fisga.co/data-use)
