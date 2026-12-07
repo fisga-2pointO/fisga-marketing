@@ -21458,6 +21458,140 @@ input.footer-15__form-input:focus {
 }
 
 /*----------------------------------------*/
+/*  sec-do-home-7 (Decision Outlook — the four-call output format)
+/*  Fisga-specific, follows sec-6-home-7 in the homepage flow.
+/*----------------------------------------*/
+.sec-do-home-7__dots {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 280px;
+  height: 280px;
+  background-image: radial-gradient(var(--at-theme-primary, #EBFC72) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.45) 0%, transparent 72%);
+          mask-image: radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.45) 0%, transparent 72%);
+  pointer-events: none;
+}
+.sec-do-home-7__eyebrow {
+  color: var(--at-theme-primary, #EBFC72);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.sec-do-home-7__eyebrow svg {
+  transition: transform 0.35s ease;
+}
+.sec-do-home-7__eyebrow:hover svg {
+  transform: translate(2px, -2px);
+}
+.sec-do-home-7__title {
+  font-family: var(--at-heading-font);
+  color: var(--at-neutral-0, #FEFEFE);
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.sec-do-home-7__desc {
+  max-width: 420px;
+  color: var(--at-neutral-300, #B7B7B7);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.05em;
+}
+@media only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
+  .sec-do-home-7__desc {
+    font-size: 16px;
+    max-width: 100%;
+  }
+}
+.sec-do-home-7__list {
+  max-width: 640px;
+}
+.sec-do-home-7__item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(254, 254, 254, 0.1);
+}
+.sec-do-home-7__item:first-child {
+  padding-top: 0;
+}
+.sec-do-home-7__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.sec-do-home-7__badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid var(--at-neutral-500, #585959);
+  color: var(--at-neutral-0, #FEFEFE);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.sec-do-home-7__item--accent .sec-do-home-7__badge {
+  border-color: var(--at-theme-primary, #EBFC72);
+  color: var(--at-theme-primary, #EBFC72);
+  box-shadow: 0 0 20px rgba(235, 252, 114, 0.3);
+}
+.sec-do-home-7__label {
+  font-family: var(--at-heading-font);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--at-neutral-0, #FEFEFE);
+  letter-spacing: -0.02em;
+  min-width: 168px;
+}
+.sec-do-home-7__item--accent .sec-do-home-7__label {
+  color: var(--at-theme-primary, #EBFC72);
+}
+.sec-do-home-7__outcome {
+  color: var(--at-neutral-300, #B7B7B7);
+  font-size: 16px;
+  line-height: 1.5;
+}
+@media (max-width: 574.98px) {
+  .sec-do-home-7__item {
+    gap: 16px;
+  }
+  .sec-do-home-7__badge {
+    width: 44px;
+    height: 44px;
+  }
+  .sec-do-home-7__badge svg {
+    width: 18px;
+    height: 18px;
+  }
+  .sec-do-home-7__label {
+    min-width: 0;
+    font-size: 17px;
+  }
+  .sec-do-home-7__item {
+    flex-wrap: wrap;
+  }
+  .sec-do-home-7__outcome {
+    flex-basis: 100%;
+    margin-left: 68px;
+    margin-top: -4px;
+  }
+}
+.sec-do-home-7__tagline {
+  font-family: var(--at-heading-font);
+  color: var(--at-neutral-0, #FEFEFE);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/*----------------------------------------*/
 /*  sec-7-home-7 (CTA — Ready to Build the Future?)
 /*----------------------------------------*/
 .sec-7-home-7 {
