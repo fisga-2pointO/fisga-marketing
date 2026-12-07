@@ -34,7 +34,7 @@ export default function ElectroDogCaseStudy() {
             <SummaryBar
                 date="June 6, 2026"
                 category="Consumer Segmentation &middot; Pet CPG"
-                text="PiSA Salud Animal asked Fisga which buyer, channel and price should lead the U.S. launch of ElectroDog&reg;, a ready-to-drink canine electrolyte beverage. Across 2,000 Southern California consumer profiles, 92.2% found ElectroDog&reg; appealing but only 10.4% found it believable. Fisga identified two launch segments, urban pet parents in specialty stores and working dog owners at farm and feed retailers, with an optimal launch price of $3.99."
+                text="Vedra Animal Health asked Fisga which buyer, channel and price should lead the U.S. launch of ElectroDog&reg;, a ready-to-drink canine electrolyte beverage. Across 2,000 Southern California consumer profiles, 92.2% found ElectroDog&reg; appealing but only 10.4% found it believable. Fisga identified two launch segments, urban pet parents in specialty stores and working dog owners at farm and feed retailers, with an optimal launch price of $3.99."
             />
 
             <TwoColSection
@@ -47,7 +47,7 @@ export default function ElectroDogCaseStudy() {
                     </>
                 }
                 paragraphs={[
-                    "PiSA Salud Animal is a division of Grupo PiSA, a Guadalajara-based company with over 70 years in hydration science. They are the parent company of Electrolit, a top-5 U.S. sports hydration brand with $400M+ in annual U.S. retail sales and a nationwide distribution partnership.",
+                    "Vedra Animal Health is a division of Grupo Vedra, a Guadalajara-based company with over 70 years in hydration science. They are the parent company of Vedralit, a top-5 U.S. sports hydration brand with $400M+ in annual U.S. retail sales and a nationwide distribution partnership.",
                     "ElectroDog® is their move into pet CPG. A ready-to-drink canine electrolyte beverage. 500mL per bottle. Three servings. Four flavors. FDA-compliant. In Mexico, the parent product has sold over 1.8 million units at a 36.8% CAGR from 2021 to 2024.",
                     "The question they brought to Fisga was not whether the product worked. The question was which buyer, which channel, and which price would make a U.S. CPG launch actually work, before a single case shipped.",
                 ]}
@@ -58,7 +58,7 @@ export default function ElectroDogCaseStudy() {
                                 {
                                     label: "The Decision",
                                     title: "Regional pet specialty and farm/feed, or national mass retail through existing channels?",
-                                    body: "PiSA had two plausible paths. Go wide immediately through existing distribution infrastructure, or build credibility through curated specialty retail first. The data would decide which path had the better conversion economics.",
+                                    body: "Vedra Animal Health had two plausible paths. Go wide immediately through existing distribution infrastructure, or build credibility through curated specialty retail first. The data would decide which path had the better conversion economics.",
                                 },
                                 {
                                     label: "What Was at Stake",
@@ -68,7 +68,7 @@ export default function ElectroDogCaseStudy() {
                             ]}
                         />
                         <div className="mt-4">
-                            <VerbatimQuote quote="The brand that taught America to rehydrate after a night out wants to do the same for America's dogs after a hot day." source="PiSA Salud Animal, launch brief" />
+                            <VerbatimQuote quote="The brand that taught America to rehydrate after a night out wants to do the same for America's dogs after a hot day." source="Vedra Animal Health, launch brief" />
                         </div>
                     </>
                 }
@@ -159,7 +159,7 @@ export default function ElectroDogCaseStudy() {
                                 <div className="cs-box__label text-uppercase">Segment 01 &middot; Urban Pet Parent</div>
                                 <h3 className="cs-box__title">A buyer profile, 34, West LA / Santa Monica</h3>
                                 <p className="cs-box__body">
-                                    Shops at specialty pet retailers. Optimal price $3.99. Channel fit score 9/10. Already buys Electrolit for herself, so the brand story lands before the shelf tag; premium specialty placement provides the curation signal she uses to filter premium pet products.
+                                    Shops at specialty pet retailers. Optimal price $3.99. Channel fit score 9/10. Already buys Vedralit for herself, so the brand story lands before the shelf tag; premium specialty placement provides the curation signal she uses to filter premium pet products.
                                 </p>
                                 <p className="cs-box__body">
                                     What converts her: label trust in 10 seconds and specialty placement, electrolyte numbers visible on the front of the pack, a named veterinary nutritionist credential, and a brand story she already trusts.
@@ -309,7 +309,7 @@ export default function ElectroDogCaseStudy() {
                     </>
                 }
                 paragraphs={[
-                    "The study answered the question PiSA came in with. But the most important finding was not a number: it was a condition. The believability gap is not a barrier to this product's success. It is a checklist. Close it before the first account conversation, and the launch has a real foundation.",
+                    "The study answered the question Vedra Animal Health came in with. But the most important finding was not a number: it was a condition. The believability gap is not a barrier to this product's success. It is a checklist. Close it before the first account conversation, and the launch has a real foundation.",
                     "National mass distribution via the parent brand is the wrong first move, not permanently, but for this moment. Credibility is built on curated shelves, not scaled ones. The scale opportunity is still there. It just needs to come second.",
                 ]}
                 verdicts={[
