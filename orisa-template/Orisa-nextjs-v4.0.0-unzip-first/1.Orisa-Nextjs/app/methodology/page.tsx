@@ -5,11 +5,15 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "How Fisga Works: Methodology and Data Sources | Fisga",
     description: "How Fisga turns a business question into a grounded answer: the data behind each study, how buyer segments are built and scored, and how confidence ranges are reported.",
+    alternates: {
+        canonical: "https://fisga.co/methodology",
+        languages: { en: "https://fisga.co/methodology", es: "https://fisga.co/es/methodology" },
+    },
 };
 
 export default function MethodologyPage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/methodology">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Methodology</p>

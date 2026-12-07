@@ -10,9 +10,19 @@ import ContentStudioPreview from "@/components/sections/case-study/ContentStudio
 import AnswerBand from "@/components/sections/case-study/AnswerBand";
 import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
+export const metadata = {
+    alternates: {
+        canonical: "https://fisga.co/case-studies/cpg-segmentation-electrodog-usa",
+        languages: {
+            en: "https://fisga.co/case-studies/cpg-segmentation-electrodog-usa",
+            es: "https://fisga.co/es/case-studies/cpg-segmentation-electrodog-usa",
+        },
+    },
+};
+
 export default function ElectroDogCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/cpg-segmentation-electrodog-usa">
             <CaseStudyHero
                 category="Consumer Segmentation &middot; Pet CPG"
                 date="June 6, 2026"

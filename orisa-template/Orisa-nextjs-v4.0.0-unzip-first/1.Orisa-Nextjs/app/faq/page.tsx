@@ -5,6 +5,10 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "Fisga FAQ: Pricing, Positioning and Market Research Questions, Answered",
     description: "Answers to 15 common questions about pricing, feasibility, segmentation, positioning and concept testing, and how Fisga answers them in minutes with federal data.",
+    alternates: {
+        canonical: "https://fisga.co/faq",
+        languages: { en: "https://fisga.co/faq", es: "https://fisga.co/es/faq" },
+    },
 };
 
 interface FaqItem {
@@ -134,7 +138,7 @@ const CATEGORIES: FaqCategory[] = [
 
 export default function FaqPage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/faq">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Common Questions</p>

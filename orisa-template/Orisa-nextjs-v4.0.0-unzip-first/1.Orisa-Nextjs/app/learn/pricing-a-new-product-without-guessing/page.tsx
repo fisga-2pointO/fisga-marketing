@@ -5,11 +5,15 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "How to Price a New Product Without Guessing | Fisga",
     description: "Why cost-plus and copying the category leader both skip the one variable that actually sets your price: what this buyer will pay for this product.",
+    alternates: {
+        canonical: "https://fisga.co/learn/pricing-a-new-product-without-guessing",
+        languages: { en: "https://fisga.co/learn/pricing-a-new-product-without-guessing", es: "https://fisga.co/es/learn/pricing-a-new-product-without-guessing" },
+    },
 };
 
 export default function PricingArticlePage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/learn/pricing-a-new-product-without-guessing">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Learn &middot; Pricing</p>

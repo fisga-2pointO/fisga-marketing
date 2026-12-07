@@ -5,11 +5,15 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "What a Go/No-Go Call Should Actually Be Based On | Fisga",
     description: "Most go/no-go calls get made on conviction and a deadline. What the decision looks like when it's made on evidence instead.",
+    alternates: {
+        canonical: "https://fisga.co/learn/what-a-go-no-go-call-should-be-based-on",
+        languages: { en: "https://fisga.co/learn/what-a-go-no-go-call-should-be-based-on", es: "https://fisga.co/es/learn/what-a-go-no-go-call-should-be-based-on" },
+    },
 };
 
 export default function GoNoGoArticlePage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/learn/what-a-go-no-go-call-should-be-based-on">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Learn &middot; Feasibility</p>

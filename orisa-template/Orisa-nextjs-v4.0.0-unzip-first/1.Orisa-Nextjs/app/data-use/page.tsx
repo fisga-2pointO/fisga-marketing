@@ -5,6 +5,10 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "Data Use and Processing | Fisga",
     description: "What data the Fisga platform processes, who processes it, where it lives, how it is protected, and customer responsibilities.",
+    alternates: {
+        canonical: "https://fisga.co/data-use",
+        languages: { en: "https://fisga.co/data-use", es: "https://fisga.co/es/data-use" },
+    },
 };
 
 const thStyle = {
@@ -64,7 +68,7 @@ const SUBPROCESSORS = [
 
 export default function DataUsePage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/data-use">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Legal</p>

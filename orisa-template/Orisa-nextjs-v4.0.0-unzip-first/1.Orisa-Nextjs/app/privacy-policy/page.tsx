@@ -5,6 +5,10 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "Privacy Policy | Fisga",
     description: "How Fisga collects, uses, shares, and protects information in connection with the Fisga platform.",
+    alternates: {
+        canonical: "https://fisga.co/privacy-policy",
+        languages: { en: "https://fisga.co/privacy-policy", es: "https://fisga.co/es/privacy-policy" },
+    },
 };
 
 const thStyle = {
@@ -57,7 +61,7 @@ const SUBPROCESSORS = [
 
 export default function PrivacyPolicyPage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/privacy-policy">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Legal</p>

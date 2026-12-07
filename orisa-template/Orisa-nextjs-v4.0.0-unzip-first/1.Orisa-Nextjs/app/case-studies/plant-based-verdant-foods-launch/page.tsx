@@ -10,9 +10,19 @@ import ContentStudioPreview from "@/components/sections/case-study/ContentStudio
 import AnswerBand from "@/components/sections/case-study/AnswerBand";
 import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
+export const metadata = {
+    alternates: {
+        canonical: "https://fisga.co/case-studies/plant-based-verdant-foods-launch",
+        languages: {
+            en: "https://fisga.co/case-studies/plant-based-verdant-foods-launch",
+            es: "https://fisga.co/es/case-studies/plant-based-verdant-foods-launch",
+        },
+    },
+};
+
 export default function FieldstoneFoodsCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/plant-based-verdant-foods-launch">
             <CaseStudyHero
                 category="Feasibility Study &middot; Plant-Based Launch"
                 date="June 6, 2026"

@@ -10,13 +10,14 @@ interface Props {
     heading: React.ReactNode;
     paragraphs: string[];
     verdicts: VerdictBox[];
+    locale?: "en" | "es";
 }
 
-export default function AnswerBand({ heading, paragraphs, verdicts }: Props) {
+export default function AnswerBand({ heading, paragraphs, verdicts, locale = "en" }: Props) {
     return (
         <div className="cs-answer pt-140 pb-140">
             <div className="container-2200 px-lg-5 px-3">
-                <p className="cs-eyebrow cs-eyebrow--on-accent text-uppercase mb-4">The Answer</p>
+                <p className="cs-eyebrow cs-eyebrow--on-accent text-uppercase mb-4">{locale === "es" ? "La Respuesta" : "The Answer"}</p>
                 <h2 className="cs-section__heading cs-section__heading--on-accent mb-32 reveal-text" style={{ maxWidth: 800 }}>
                     <RevealText>{heading}</RevealText>
                 </h2>

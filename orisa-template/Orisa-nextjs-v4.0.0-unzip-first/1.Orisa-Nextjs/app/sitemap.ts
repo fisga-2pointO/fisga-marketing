@@ -31,8 +31,13 @@ const ROUTES = [
     "/data-use",
 ];
 
+// Spanish counterpart of every indexable route above, under /es. Same
+// exclusions apply: Ed's bio (noindex placeholder) and Early Access
+// (redirects to /es/contact) are left out of both language sitemaps.
+const ROUTES_ES = ROUTES.map((route) => `/es${route}`);
+
 export default function sitemap(): MetadataRoute.Sitemap {
-    return ROUTES.map((route) => ({
+    return [...ROUTES, ...ROUTES_ES].map((route) => ({
         url: `${BASE_URL}${route}`,
         lastModified: new Date(),
     }));

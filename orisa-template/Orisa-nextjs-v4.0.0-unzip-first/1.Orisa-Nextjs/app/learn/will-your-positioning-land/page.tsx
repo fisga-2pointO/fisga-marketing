@@ -5,11 +5,15 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "How to Know If Your Positioning Will Land | Fisga",
     description: "A tagline the team loves and a tagline the buyer responds to are two different things. How to find out which one you have before you spend on creative.",
+    alternates: {
+        canonical: "https://fisga.co/learn/will-your-positioning-land",
+        languages: { en: "https://fisga.co/learn/will-your-positioning-land", es: "https://fisga.co/es/learn/will-your-positioning-land" },
+    },
 };
 
 export default function PositioningArticlePage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/learn/will-your-positioning-land">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Learn &middot; Positioning</p>

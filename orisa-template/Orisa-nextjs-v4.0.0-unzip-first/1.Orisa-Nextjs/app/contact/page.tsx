@@ -5,11 +5,15 @@ import ContactForm from "@/components/sections/contact/ContactForm";
 export const metadata = {
     title: "Contact Fisga",
     description: "Send Fisga a message or book a time directly, without leaving the page.",
+    alternates: {
+        canonical: "https://fisga.co/contact",
+        languages: { en: "https://fisga.co/contact", es: "https://fisga.co/es/contact" },
+    },
 };
 
 export default function ContactPage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/contact">
             {/* SECTION 1 — Hero with the contact form */}
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">

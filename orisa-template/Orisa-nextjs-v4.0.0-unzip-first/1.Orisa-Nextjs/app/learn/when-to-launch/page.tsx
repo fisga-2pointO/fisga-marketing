@@ -5,11 +5,15 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "When to Launch: Timing a Launch Without Missing the Window | Fisga",
     description: "A launch window is a question about demand and readiness, not a date on a calendar. What to check before you commit to one.",
+    alternates: {
+        canonical: "https://fisga.co/learn/when-to-launch",
+        languages: { en: "https://fisga.co/learn/when-to-launch", es: "https://fisga.co/es/learn/when-to-launch" },
+    },
 };
 
 export default function LaunchTimingArticlePage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/learn/when-to-launch">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Learn &middot; Launch Timing</p>

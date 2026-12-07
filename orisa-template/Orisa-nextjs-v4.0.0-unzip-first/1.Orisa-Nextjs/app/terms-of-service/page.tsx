@@ -5,6 +5,10 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "Terms of Service | Fisga",
     description: "The Terms of Service governing access to and use of the Fisga platform.",
+    alternates: {
+        canonical: "https://fisga.co/terms-of-service",
+        languages: { en: "https://fisga.co/terms-of-service", es: "https://fisga.co/es/terms-of-service" },
+    },
 };
 
 const h3Style = {
@@ -46,7 +50,7 @@ const tocItems = [
 
 export default function TermsOfServicePage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/terms-of-service">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Legal</p>

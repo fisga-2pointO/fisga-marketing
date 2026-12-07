@@ -10,9 +10,19 @@ import ContentStudioPreview from "@/components/sections/case-study/ContentStudio
 import AnswerBand from "@/components/sections/case-study/AnswerBand";
 import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
+export const metadata = {
+    alternates: {
+        canonical: "https://fisga.co/case-studies/go-to-market-pricing-porsche-912",
+        languages: {
+            en: "https://fisga.co/case-studies/go-to-market-pricing-porsche-912",
+            es: "https://fisga.co/es/case-studies/go-to-market-pricing-porsche-912",
+        },
+    },
+};
+
 export default function EinstiegCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/go-to-market-pricing-porsche-912">
             <CaseStudyHero
                 category="Decision Intelligence &middot; Feasibility Study &middot; Automotive"
                 date="June 6, 2026"

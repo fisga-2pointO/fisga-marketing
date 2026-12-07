@@ -7,11 +7,18 @@ import { CASE_STUDIES } from "@/data/case-studies";
 export const metadata = {
     title: "Case Studies | Fisga",
     description: "Real Fisga decision studies: pricing, concept testing, and go-to-market calls answered in minutes, grounded in federal data.",
+    alternates: {
+        canonical: "https://fisga.co/case-studies",
+        languages: {
+            en: "https://fisga.co/case-studies",
+            es: "https://fisga.co/es/case-studies",
+        },
+    },
 };
 
 export default function CaseStudiesIndex() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Real Findings</p>

@@ -5,11 +5,15 @@ import RevealText from "@/components/effects/RevealText";
 export const metadata = {
     title: "How to Choose Which Market to Enter First | Fisga",
     description: "Expanding into the biggest market isn't the same as expanding into the market most ready for you. What to weigh before you pick.",
+    alternates: {
+        canonical: "https://fisga.co/learn/choosing-a-market-to-enter-first",
+        languages: { en: "https://fisga.co/learn/choosing-a-market-to-enter-first", es: "https://fisga.co/es/learn/choosing-a-market-to-enter-first" },
+    },
 };
 
 export default function MarketEntryArticlePage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/learn/choosing-a-market-to-enter-first">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Learn &middot; Market Entry</p>

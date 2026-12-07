@@ -6,11 +6,15 @@ import { LEARN_ARTICLES } from "@/data/learn-articles";
 export const metadata = {
     title: "Learn: Pricing, Positioning and Market Research Questions, Answered | Fisga",
     description: "Plain-language answers to the questions CPG brands and operators ask before a pricing, positioning, launch or market entry decision.",
+    alternates: {
+        canonical: "https://fisga.co/learn",
+        languages: { en: "https://fisga.co/learn", es: "https://fisga.co/es/learn" },
+    },
 };
 
 export default function LearnPage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/learn">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Learn</p>

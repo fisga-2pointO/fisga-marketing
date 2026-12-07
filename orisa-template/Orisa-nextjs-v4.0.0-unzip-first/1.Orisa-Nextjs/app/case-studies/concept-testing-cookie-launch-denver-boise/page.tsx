@@ -10,9 +10,19 @@ import AnswerBand from "@/components/sections/case-study/AnswerBand";
 import MoreStudies from "@/components/sections/case-study/MoreStudies";
 import ConceptPhotos from "@/components/sections/case-study/ConceptPhotos";
 
+export const metadata = {
+    alternates: {
+        canonical: "https://fisga.co/case-studies/concept-testing-cookie-launch-denver-boise",
+        languages: {
+            en: "https://fisga.co/case-studies/concept-testing-cookie-launch-denver-boise",
+            es: "https://fisga.co/es/case-studies/concept-testing-cookie-launch-denver-boise",
+        },
+    },
+};
+
 export default function CookieLaunchCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/concept-testing-cookie-launch-denver-boise">
             <CaseStudyHero
                 category="Concept Testing &middot; Packaged Food"
                 date="October 19, 2026"

@@ -9,9 +9,19 @@ import AnswerBand from "@/components/sections/case-study/AnswerBand";
 import MoreStudies from "@/components/sections/case-study/MoreStudies";
 import ConceptPhotos from "@/components/sections/case-study/ConceptPhotos";
 
+export const metadata = {
+    alternates: {
+        canonical: "https://fisga.co/case-studies/concept-testing-telehealth-membership-houston-nashville",
+        languages: {
+            en: "https://fisga.co/case-studies/concept-testing-telehealth-membership-houston-nashville",
+            es: "https://fisga.co/es/case-studies/concept-testing-telehealth-membership-houston-nashville",
+        },
+    },
+};
+
 export default function TelehealthMembershipCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/concept-testing-telehealth-membership-houston-nashville">
             <CaseStudyHero
                 category="Concept Testing &middot; Health Membership"
                 date="October 19, 2026"

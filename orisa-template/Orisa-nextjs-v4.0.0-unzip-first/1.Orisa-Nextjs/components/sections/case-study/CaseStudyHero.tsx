@@ -14,9 +14,10 @@ interface Props {
     dek: string;
     date: string;
     image?: HeroImage;
+    locale?: "en" | "es";
 }
 
-export default function CaseStudyHero({ category, headline, dek, date, image }: Props) {
+export default function CaseStudyHero({ category, headline, dek, date, image, locale = "en" }: Props) {
     return (
         <div className={`cs-hero bg-neutral-950 pt-160 pb-100${image ? " cs-hero--photo" : ""}`}>
             {image && (
@@ -38,7 +39,7 @@ export default function CaseStudyHero({ category, headline, dek, date, image }: 
                     <RevealText>{headline}</RevealText>
                 </h1>
                 <p className="cs-hero__dek mb-3">{dek}</p>
-                <p className="cs-hero__meta mb-0">Published {date}</p>
+                <p className="cs-hero__meta mb-0">{locale === "es" ? "Publicado" : "Published"} {date}</p>
             </div>
         </div>
     );

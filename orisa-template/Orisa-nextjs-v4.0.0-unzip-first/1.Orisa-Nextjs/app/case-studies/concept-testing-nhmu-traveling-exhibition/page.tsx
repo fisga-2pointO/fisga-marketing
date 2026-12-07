@@ -10,9 +10,19 @@ import ContentStudioPreview from "@/components/sections/case-study/ContentStudio
 import AnswerBand from "@/components/sections/case-study/AnswerBand";
 import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
+export const metadata = {
+    alternates: {
+        canonical: "https://fisga.co/case-studies/concept-testing-nhmu-traveling-exhibition",
+        languages: {
+            en: "https://fisga.co/case-studies/concept-testing-nhmu-traveling-exhibition",
+            es: "https://fisga.co/es/case-studies/concept-testing-nhmu-traveling-exhibition",
+        },
+    },
+};
+
 export default function MeridianScienceCenterCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/concept-testing-nhmu-traveling-exhibition">
             <CaseStudyHero
                 category="Concept Testing &middot; Cultural Institution"
                 date="June 6, 2026"

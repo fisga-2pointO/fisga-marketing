@@ -11,6 +11,10 @@ export const metadata = {
     title: "Eduardo Henriques, Founder and CEO of Fisga",
     description: "Eduardo Henriques is the founder and CEO of Fisga, a decision intelligence platform based in Salt Lake City, Utah. Before Fisga he ran Micstura, a strategy and market research practice, for more than fifteen years.",
     robots: { index: false, follow: true },
+    alternates: {
+        canonical: "https://fisga.co/about/ed-henriques",
+        languages: { en: "https://fisga.co/about/ed-henriques", es: "https://fisga.co/es/about/ed-henriques" },
+    },
 };
 
 const FACTS: Array<[string, string]> = [
@@ -24,7 +28,7 @@ const FACTS: Array<[string, string]> = [
 
 export default function EdHenriquesPage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }}>
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/about/ed-henriques">
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">About the Founder</p>
