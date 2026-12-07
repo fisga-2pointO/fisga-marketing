@@ -7,6 +7,7 @@ import InfoBoxes from "@/components/sections/case-study/InfoBoxes";
 import BarList from "@/components/sections/case-study/BarList";
 import AnswerBand from "@/components/sections/case-study/AnswerBand";
 import MoreStudies from "@/components/sections/case-study/MoreStudies";
+import ConceptPhotos from "@/components/sections/case-study/ConceptPhotos";
 
 export default function TelehealthMembershipCaseStudy() {
     return (
@@ -21,6 +22,12 @@ export default function TelehealthMembershipCaseStudy() {
                     </>
                 }
                 dek="Two monthly telehealth plans, tested with parents in two cities. Both plans got good reactions. But when we asked who would actually pay, the answer was clear."
+                image={{
+                    src: "/assets/imgs/pages/case-studies/telehealth-membership-houston-nashville/hero.jpg",
+                    alt: "A parent at night holding a phone with a child asleep beside them",
+                    width: 1344,
+                    height: 768,
+                }}
             />
 
             <SummaryBar
@@ -53,6 +60,12 @@ export default function TelehealthMembershipCaseStudy() {
                             ]}
                         />
                         <div className="mt-4">
+                            <ConceptPhotos
+                                items={[
+                                    { src: "/assets/imgs/pages/case-studies/telehealth-membership-houston-nashville/family-unlimited.jpg", alt: "Family Unlimited: a parent using a telehealth app with children nearby", width: 1184, height: 864, label: "Idea A · Family Unlimited" },
+                                    { src: "/assets/imgs/pages/case-studies/telehealth-membership-houston-nashville/solo-clinic.jpg", alt: "Solo + Clinic: an in-person clinic visit", width: 1184, height: 864, label: "Idea B · Solo + Clinic" },
+                                ]}
+                            />
                             <InfoBoxes
                                 layout="row"
                                 boxes={[

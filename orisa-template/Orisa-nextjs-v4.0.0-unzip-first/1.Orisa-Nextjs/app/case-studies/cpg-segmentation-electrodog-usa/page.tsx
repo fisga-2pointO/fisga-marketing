@@ -23,6 +23,12 @@ export default function ElectroDogCaseStudy() {
                     </>
                 }
                 dek="A 70-year hydration brand asked Fisga one question before committing to a U.S. rollout. The answer changed who they were targeting, what to charge, and which shelf they needed to be on first."
+                image={{
+                    src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.png",
+                    alt: "ElectroDog hydration brand consumer segmentation study",
+                    width: 1200,
+                    height: 896,
+                }}
             />
 
             <SummaryBar

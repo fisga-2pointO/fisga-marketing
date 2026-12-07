@@ -24,6 +24,12 @@ export default function CardDialCaseStudy() {
                     </>
                 }
                 dek="A fintech founder came to Fisga ready to ship a rewards-optimizer app on the promise that manual setup was enough. Minutes later, the panel showed exactly where that breaks."
+                image={{
+                    src: "/assets/imgs/pages/case-studies/card-dial-rewards/hero.jpg",
+                    alt: "Card Dial rewards-optimizer concept study",
+                    width: 1200,
+                    height: 896,
+                }}
             />
 
             <SummaryBar

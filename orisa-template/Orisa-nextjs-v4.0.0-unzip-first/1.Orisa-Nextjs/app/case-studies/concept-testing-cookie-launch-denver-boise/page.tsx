@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Layout from "@/components/layout/Layout";
 import CaseStudyHero from "@/components/sections/case-study/CaseStudyHero";
 import SummaryBar from "@/components/sections/case-study/SummaryBar";
@@ -7,6 +8,7 @@ import InfoBoxes from "@/components/sections/case-study/InfoBoxes";
 import BarList from "@/components/sections/case-study/BarList";
 import AnswerBand from "@/components/sections/case-study/AnswerBand";
 import MoreStudies from "@/components/sections/case-study/MoreStudies";
+import ConceptPhotos from "@/components/sections/case-study/ConceptPhotos";
 
 export default function CookieLaunchCaseStudy() {
     return (
@@ -21,6 +23,12 @@ export default function CookieLaunchCaseStudy() {
                     </>
                 }
                 dek="Fisga tested two cookie concepts with the same shoppers in Denver and Boise to decide where the launch budget goes first: a 30-minute delivery box, or a grocery-shelf protein pack."
+                image={{
+                    src: "/assets/imgs/pages/case-studies/cookie-launch-denver-boise/hero.jpg",
+                    alt: "A grocery pack of cookies and a cookie delivery box on a kitchen counter",
+                    width: 1344,
+                    height: 768,
+                }}
             />
 
             <SummaryBar
@@ -58,6 +66,12 @@ export default function CookieLaunchCaseStudy() {
             <div className="bg-neutral-0 pt-120 pb-120">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">The Concepts</p>
+                    <ConceptPhotos
+                        items={[
+                            { src: "/assets/imgs/pages/case-studies/cookie-launch-denver-boise/warm-box.jpg", alt: "Warm Box: cookies delivered in a box", width: 1184, height: 864, label: "Idea A · Warm Box" },
+                            { src: "/assets/imgs/pages/case-studies/cookie-launch-denver-boise/better-batch.jpg", alt: "Better Batch: protein cookies in a grocery pack", width: 1184, height: 864, label: "Idea B · Better Batch" },
+                        ]}
+                    />
                     <InfoBoxes
                         layout="row"
                         boxes={[
@@ -162,13 +176,24 @@ export default function CookieLaunchCaseStudy() {
                     "So the launch should lead with taste, then nutrition. Free samples and a clear taste promise on the pack will do more than another health claim.",
                 ]}
                 aside={
-                    <div className="cs-box">
-                        <div className="cs-box__label text-uppercase">Must Prove</div>
-                        <h3 className="cs-box__title">Still tastes like a real cookie.</h3>
-                        <p className="cs-box__body mb-0">
-                            Free samples and a clear taste promise on the pack will do more to overcome the protein-cookie taste assumption than another health claim.
-                        </p>
-                    </div>
+                    <>
+                        <div className="cs-photo cs-photo--11">
+                            <Image
+                                className="cs-photo__img"
+                                src="/assets/imgs/pages/case-studies/cookie-launch-denver-boise/taste.jpg"
+                                alt="A soft baked cookie broken in half"
+                                width={864}
+                                height={864}
+                            />
+                        </div>
+                        <div className="cs-box">
+                            <div className="cs-box__label text-uppercase">Must Prove</div>
+                            <h3 className="cs-box__title">Still tastes like a real cookie.</h3>
+                            <p className="cs-box__body mb-0">
+                                Free samples and a clear taste promise on the pack will do more to overcome the protein-cookie taste assumption than another health claim.
+                            </p>
+                        </div>
+                    </>
                 }
             />
 

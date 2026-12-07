@@ -23,6 +23,12 @@ export default function MeridianScienceCenterCaseStudy() {
                     </>
                 }
                 dek="Meridian Science Center had one marquee traveling exhibition slot to fill for its 2030 spring and summer season. The booking sets family attendance for half a year."
+                image={{
+                    src: "/assets/imgs/pages/case-studies/nhmu-traveling-exhibition/hero.jpg",
+                    alt: "Meridian Science Center traveling exhibition concept study",
+                    width: 1200,
+                    height: 896,
+                }}
             />
 
             <SummaryBar

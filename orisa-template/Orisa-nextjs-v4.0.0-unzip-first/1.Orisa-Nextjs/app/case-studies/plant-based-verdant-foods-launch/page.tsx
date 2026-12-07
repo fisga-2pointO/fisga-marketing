@@ -24,6 +24,12 @@ export default function FieldstoneFoodsCaseStudy() {
                     </>
                 }
                 dek="Fieldstone Foods needed a go/no-go on a refrigerated plant-based launch. Fisga's study of 1,000 consumer profiles found a clear answer, and the risk that could still kill it."
+                image={{
+                    src: "/assets/imgs/pages/case-studies/plant-based-verdant-foods/hero.png",
+                    alt: "Fieldstone Foods plant-based product, refrigerated launch study",
+                    width: 1200,
+                    height: 896,
+                }}
             />
 
             <SummaryBar

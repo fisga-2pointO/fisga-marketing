@@ -23,6 +23,12 @@ export default function EinstiegCaseStudy() {
                     </>
                 }
                 dek="A founder came to Fisga with a perfect car and a go-to-market decision he could not afford to get wrong. Minutes later, Fisga had the answer."
+                image={{
+                    src: "/assets/imgs/pages/case-studies/porsche-912/hero.png",
+                    alt: "Einstieg's restored car, go-to-market feasibility study",
+                    width: 1200,
+                    height: 896,
+                }}
             />
 
             <SummaryBar
