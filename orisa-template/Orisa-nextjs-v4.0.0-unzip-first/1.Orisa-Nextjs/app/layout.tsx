@@ -10,7 +10,7 @@ import "@/public/assets/css/vendors/spacing.css";
 import "@/public/assets/css/main.css";
 import "@/public/assets/css/sticky-cards.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 
 const robotoBody = Roboto({
@@ -32,6 +32,10 @@ export const metadata: Metadata = {
     description: "Decision intelligence for CPG brands, grounded in federal data.",
 };
 
+export const viewport: Viewport = {
+    colorScheme: "light",
+};
+
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -40,6 +44,10 @@ export default function RootLayout({
     return (
         <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
             <head>
+                {/* Tells Chrome's auto dark-mode-for-web-contents and the Dark
+                    Reader extension that this site is already themed, so
+                    neither force-repaints it dark after the initial render. */}
+                <meta name="darkreader-lock" />
                 {/* Vendor bundle path; matches original HTML template */}
                 {/* eslint-disable-next-line @next/next/no-css-tags */}
                 <link
