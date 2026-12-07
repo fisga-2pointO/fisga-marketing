@@ -44729,6 +44729,15 @@ body.at-magic-cursor #magic-cursor {
 .cs-hero {
   background-color: #0F0F0F !important;
 }
+/* The header's logo/icon row sits 44px lower than this utility class's
+   own breakpoint was tuned for, so below 1400px cs-hero's pt-160 override
+   (100px) crowds the eyebrow under the header; restore clearance here
+   instead of touching the shared pt-160 utility other pages still rely on. */
+@media (max-width: 1399.98px) {
+  .cs-hero.pt-160 {
+    padding-top: 144px;
+  }
+}
 .cs-hero__title {
   color: #FEFEFE !important;
 }

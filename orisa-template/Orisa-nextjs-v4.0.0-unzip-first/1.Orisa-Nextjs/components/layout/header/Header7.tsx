@@ -10,7 +10,7 @@ export default function Header7({ forceLogo }: { forceLogo?: "white" | "dark" })
       <header className="header-7">
         <div className="at-header-area at-header-spacing header-transparent">
           <div className="container">
-            <div className="row align-items-center">
+            <div className="row align-items-center" style={{ paddingTop: "44px" }}>
               <div className="col-xl-2 col-6">
                 <div className="at-header-logo">
                   <Link href="/" className="d-inline-flex align-items-center gap-2 text-decoration-none">
