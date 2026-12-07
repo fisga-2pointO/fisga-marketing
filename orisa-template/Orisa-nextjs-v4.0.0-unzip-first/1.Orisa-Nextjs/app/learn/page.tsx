@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Layout from "@/components/layout/Layout";
 import RevealText from "@/components/effects/RevealText";
+import { LEARN_ARTICLES } from "@/data/learn-articles";
 
 export const metadata = {
     title: "Learn: Pricing, Positioning and Market Research Questions, Answered | Fisga",
@@ -24,9 +25,28 @@ export default function LearnPage() {
             <div className="bg-neutral-0 pt-120 pb-120">
                 <div className="container-2200 px-lg-5 px-3">
                     <div className="row">
-                        <div className="col-lg-8 mx-auto text-center">
-                            <p className="fz-font-lg neutral-900">
-                                The first articles are on their way. In the meantime, see the <Link href="/faq">FAQ</Link> or the <Link href="/case-studies">case studies</Link>.
+                        <div className="col-lg-8 mx-auto">
+                            {LEARN_ARTICLES.map((article, i) => (
+                                <div
+                                    key={article.href}
+                                    className="pt-40 pb-40"
+                                    style={i > 0 ? { borderTop: "1px solid var(--at-neutral-100)" } : undefined}
+                                >
+                                    <p className="fz-font-sm text-uppercase fw-600 mb-2" style={{ color: "var(--at-neutral-500)", letterSpacing: "0.04em" }}>
+                                        {article.category}
+                                    </p>
+                                    <h2 className="h4 mb-3">
+                                        <Link href={article.href} className="neutral-900">{article.title}</Link>
+                                    </h2>
+                                    <p className="fz-font-lg neutral-900 mb-3">{article.dek}</p>
+                                    <Link href={article.href} className="fw-600" style={{ color: "var(--at-theme-primary-dark, var(--at-theme-primary))" }}>
+                                        Read the full breakdown &rarr;
+                                    </Link>
+                                </div>
+                            ))}
+
+                            <p className="fz-font-lg neutral-900 mt-40">
+                                More questions? See the <Link href="/faq">FAQ</Link> or the <Link href="/case-studies">case studies</Link>.
                             </p>
                         </div>
                     </div>
