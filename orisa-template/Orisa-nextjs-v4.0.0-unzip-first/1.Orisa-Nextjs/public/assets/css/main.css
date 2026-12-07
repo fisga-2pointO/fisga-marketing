@@ -21529,12 +21529,16 @@ input.footer-15__form-input:focus {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   border: 1.5px solid var(--at-neutral-500, #585959);
   color: var(--at-neutral-0, #FEFEFE);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.sec-do-home-7__badge svg {
+  width: 36px;
+  height: 36px;
 }
 .sec-do-home-7__item--accent .sec-do-home-7__badge {
   border-color: var(--at-theme-primary, #EBFC72);
@@ -21562,12 +21566,12 @@ input.footer-15__form-input:focus {
     gap: 16px;
   }
   .sec-do-home-7__badge {
-    width: 44px;
-    height: 44px;
+    width: 66px;
+    height: 66px;
   }
   .sec-do-home-7__badge svg {
-    width: 18px;
-    height: 18px;
+    width: 27px;
+    height: 27px;
   }
   .sec-do-home-7__label {
     min-width: 0;
@@ -21578,7 +21582,7 @@ input.footer-15__form-input:focus {
   }
   .sec-do-home-7__outcome {
     flex-basis: 100%;
-    margin-left: 68px;
+    margin-left: 90px;
     margin-top: -4px;
   }
 }
