@@ -74,7 +74,7 @@ export default function SideBarServer() {
                             Market research built for the speed mid-market CPG brands and the agencies that serve them actually move at.
                         </p>
                     </div>
-                    <div className="at-offcanvas-menu d-xl-none pb-50">
+                    <div className="at-offcanvas-menu pb-50">
                         <nav />
                         <MenuClone />
                     </div>
