@@ -4207,6 +4207,16 @@ input[type=color] {
   transform: scale(1);
   position: fixed;
 }
+/* Fisga: the MENU pill replaces the header's separate hamburger + grid
+   icon buttons as the single persistent menu control, so it must render
+   visible from first paint instead of only once scroll past 20px adds
+   .header-sticky. */
+.hamburger-sticky-menu--always {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  position: fixed;
+}
 
 /*----------------------------------------*/
 /*  4.2 Mobile Menu
