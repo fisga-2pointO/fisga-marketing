@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Layout from "@/components/layout/Layout";
 import RevealText from "@/components/effects/RevealText";
@@ -25,8 +26,17 @@ export default function CaseStudiesIndex() {
                         {CASE_STUDIES.map((insight, i) => (
                             <div key={i} className="col-lg-4 col-md-6 col-12">
                                 <div className="blog-card mb-30" data-category="">
-                                    <Link href={insight.href} className="blog-card__thumb hover-effect-1 d-flex align-items-end" style={{ background: "#0C0C0A", minHeight: 200, padding: 16 }}>
-                                        <span className="text-white fw-600 text-uppercase" style={{ fontSize: 12, letterSpacing: "0.04em" }}>{insight.label}</span>
+                                    <Link href={insight.href} className="blog-card__thumb hover-effect-1 d-flex align-items-end" style={{ minHeight: 200, padding: 16 }}>
+                                        <Image
+                                            className="blog-card__img"
+                                            src={insight.image.src}
+                                            alt={insight.image.alt}
+                                            width={insight.image.width}
+                                            height={insight.image.height}
+                                            style={{ position: "absolute", inset: 0 }}
+                                        />
+                                        <div className="blog-card__thumb-overlay" aria-hidden="true" />
+                                        <span className="text-white fw-600 text-uppercase" style={{ fontSize: 12, letterSpacing: "0.04em", position: "relative", zIndex: 2 }}>{insight.label}</span>
                                     </Link>
                                     <div className="blog-card__content">
                                         <p className="blog-card__meta mb-2">

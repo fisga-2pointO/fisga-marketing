@@ -21995,6 +21995,12 @@ input.footer-15__form-input:focus {
      object-fit: cover;
   display: block;
 }
+.sec-10-home-7__grid .blog-card__thumb-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(12, 12, 10, 0.85) 0%, rgba(12, 12, 10, 0.15) 55%, rgba(12, 12, 10, 0) 100%);
+}
 @media (min-width: 992px) {
   .sec-10-home-7__grid > div:nth-child(1) .blog-card__thumb {
     height: 360px;
