@@ -44827,6 +44827,14 @@ body.at-magic-cursor #magic-cursor {
 .cs-bar__label { color: var(--at-neutral-700); }
 .cs-bar__value { font-weight: 600; color: var(--at-neutral-950); }
 .cs-bar__track { height: 8px; border-radius: 4px; background: var(--at-neutral-100); overflow: hidden; }
+/* BarList sits directly on the section background (no card of its own),
+   so on cs-section--dark its text needs the same light-on-dark swap that
+   cs-section__heading/cs-body-text already get, or the value (near-black)
+   disappears against the near-black section. */
+.cs-section--dark .cs-barlist__title,
+.cs-section--dark .cs-bar__label { color: var(--at-neutral-300); }
+.cs-section--dark .cs-bar__value { color: var(--at-neutral-0); }
+.cs-section--dark .cs-bar__track { background: rgba(255, 255, 255, 0.12); }
 .cs-bar__fill { height: 100%; border-radius: 4px; }
 .cs-bar__fill--accent { background: var(--at-theme-primary); }
 .cs-bar__fill--neutral { background: var(--at-neutral-500); }
