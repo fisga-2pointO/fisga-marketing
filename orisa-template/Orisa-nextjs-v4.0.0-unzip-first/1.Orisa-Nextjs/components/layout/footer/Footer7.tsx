@@ -118,16 +118,19 @@ export default function Footer7() {
                                 <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.2">
                                     <Link href="/case-studies">Case Studies</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-3 at_fade_anim" data-delay="0.3">
+                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.3">
                                     <Link href="/faq">FAQ</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.4">
-                                    <Link href="/contact">Contact</Link>
+                                <p className="footer-7__contact-line mb-3 at_fade_anim" data-delay="0.4">
+                                    <Link href="/methodology">Methodology</Link>
                                 </p>
                                 <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.5">
+                                    <Link href="/contact">Contact</Link>
+                                </p>
+                                <p className="footer-7__contact-line mb-1 at_fade_anim" data-delay="0.6">
                                     <Link href="mailto:hello@fisga.co">hello@fisga.co</Link>
                                 </p>
-                                <p className="footer-7__contact-line mb-0 at_fade_anim" data-delay="0.6">
+                                <p className="footer-7__contact-line mb-0 at_fade_anim" data-delay="0.7">
                                     <Link href="https://www.linkedin.com/company/fisga-ai-insights/" target="_blank" rel="noopener">LinkedIn &#8599;</Link>
                                 </p>
                             </div>

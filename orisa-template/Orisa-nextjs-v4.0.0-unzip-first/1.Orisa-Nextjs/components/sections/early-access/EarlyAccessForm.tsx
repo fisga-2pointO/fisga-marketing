@@ -12,6 +12,25 @@ const ROLE_OPTIONS = [
     "Investor or advisor",
 ];
 
+// Placeholder and disposable-inbox domains, blocked so early-access requests
+// come from a real work email. Free providers (Gmail, Yahoo, etc.) are
+// allowed, since plenty of legitimate consultants use personal email.
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+    "example.com", "example.org", "example.net", "test.com", "test.org",
+    "mailinator.com", "guerrillamail.com", "guerrillamail.info", "10minutemail.com",
+    "10minutemail.net", "tempmail.com", "temp-mail.org", "throwawaymail.com",
+    "yopmail.com", "trashmail.com", "getnada.com", "dispostable.com",
+    "fakeinbox.com", "sharklasers.com", "maildrop.cc", "mintemail.com",
+    "mailnesia.com", "spamgourmet.com", "mohmal.com", "mytemp.email",
+    "emailondeck.com", "moakt.com", "inboxkitten.com", "burnermail.io",
+    "discard.email", "spambog.com",
+]);
+
+function isDisposableEmail(email: string): boolean {
+    const domain = email.split("@")[1]?.toLowerCase().trim();
+    return !!domain && DISPOSABLE_EMAIL_DOMAINS.has(domain);
+}
+
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <path
@@ -25,6 +44,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 export default function EarlyAccessForm({ idPrefix }: { idPrefix: string }) {
     const [status, setStatus] = useState<Status>("idle");
+    const [emailError, setEmailError] = useState<string | null>(null);
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -34,6 +54,21 @@ export default function EarlyAccessForm({ idPrefix }: { idPrefix: string }) {
         const company = String(data.get("company") || "");
         const email = String(data.get("email") || "");
         const role = String(data.get("role") || "");
+
+        // Honeypot: real visitors never see or fill this field; a bot that
+        // auto-fills every input will. Pretend success so it doesn't learn
+        // it was caught, without actually sending anything anywhere.
+        if (data.get("website")) {
+            setStatus("sent");
+            form.reset();
+            return;
+        }
+
+        if (isDisposableEmail(email)) {
+            setEmailError("Please use a real work email, not a disposable or placeholder address.");
+            return;
+        }
+        setEmailError(null);
 
         if (!GOOGLE_SHEETS_ENDPOINT) {
             const body = `Company: ${company}\nRole: ${role}`;
@@ -82,6 +117,14 @@ export default function EarlyAccessForm({ idPrefix }: { idPrefix: string }) {
         <form onSubmit={handleSubmit} noValidate className="d-flex flex-column gap-3">
             <input
                 type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
+            />
+            <input
+                type="text"
                 name="name"
                 id={`${idPrefix}-name`}
                 placeholder="Your name"
@@ -108,8 +151,15 @@ export default function EarlyAccessForm({ idPrefix }: { idPrefix: string }) {
                 required
                 autoComplete="email"
                 aria-label="Your work email"
+                aria-invalid={emailError ? true : undefined}
+                onChange={() => emailError && setEmailError(null)}
                 className="bg-neutral-900 neutral-0 px-4 border-0 rounded-3 w-100"
             />
+            {emailError && (
+                <p className="fz-font-sm mb-0" style={{ color: "#ff8a8a" }}>
+                    {emailError}
+                </p>
+            )}
             <select
                 name="role"
                 id={`${idPrefix}-role`}

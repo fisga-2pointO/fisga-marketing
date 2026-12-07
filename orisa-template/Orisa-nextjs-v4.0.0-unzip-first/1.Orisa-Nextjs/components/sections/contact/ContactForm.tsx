@@ -26,6 +26,15 @@ export default function ContactForm({ idPrefix }: { idPrefix: string }) {
         const company = String(data.get("company") || "");
         const message = String(data.get("message") || "");
 
+        // Honeypot: real visitors never see or fill this field; a bot that
+        // auto-fills every input will. Pretend success so it doesn't learn
+        // it was caught, without actually sending anything anywhere.
+        if (data.get("website")) {
+            setStatus("sent");
+            form.reset();
+            return;
+        }
+
         if (!GOOGLE_SHEETS_ENDPOINT) {
             const body = `Name: ${name}\nCompany: ${company}\n\n${message}`;
             window.location.href = `mailto:hello@fisga.co?subject=${encodeURIComponent(
@@ -71,6 +80,14 @@ export default function ContactForm({ idPrefix }: { idPrefix: string }) {
 
     return (
         <form onSubmit={handleSubmit} noValidate className="d-flex flex-column gap-3">
+            <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
+            />
             <input
                 type="text"
                 name="name"

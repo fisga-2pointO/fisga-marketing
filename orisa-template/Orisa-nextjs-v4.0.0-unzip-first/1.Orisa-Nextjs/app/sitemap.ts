@@ -4,14 +4,15 @@ export const dynamic = "force-static";
 
 const BASE_URL = "https://fisga.co";
 
-// Methodology and Ed's bio are still placeholder copy (robots: noindex on
-// those pages themselves) so they're left out of the sitemap until approved.
+// Ed's bio is still placeholder copy (robots: noindex on the page itself)
+// so it's left out of the sitemap until approved.
 const ROUTES = [
     "",
     "/contact",
     "/early-access",
     "/learn",
     "/faq",
+    "/methodology",
     "/case-studies",
     "/case-studies/plant-based-verdant-foods-launch",
     "/case-studies/concept-testing-card-dial-rewards",

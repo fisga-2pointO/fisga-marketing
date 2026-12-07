@@ -1,22 +1,6 @@
 {
  "history": [
   {
-   "at": "2026-12-07T05:00:40.569Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-07T05:07:08.763Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": false
-  },
-  {
    "at": "2026-12-07T05:48:38.566Z",
    "mode": "hook",
    "host": "claude",
@@ -154,6 +138,22 @@
   },
   {
    "at": "2026-12-07T17:16:38.254Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T17:24:23.007Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T17:25:04.108Z",
    "mode": "hook",
    "host": "claude",
    "decision": "allow",
