@@ -10,9 +10,11 @@ export default function ThemeRouteSync() {
 
     useEffect(() => {
         const html = document.documentElement;
-        // Mirrors theme-init.js: the header's toggle is gone, so with no way
-        // to switch back out of dark mode the theme is fixed to light on
-        // every route change too, ignoring any stored value or OS preference.
+        // The header's toggle is gone, so with no way to switch back out of
+        // dark mode the theme is fixed to light on every route change,
+        // ignoring any stored value or OS preference. The initial page load
+        // gets this same value for free via the static data-bs-theme
+        // attribute on <html> in layout.tsx.
         html.setAttribute("data-bs-theme", isDarkPath(pathname) ? "dark" : "light");
     }, [pathname]);
 

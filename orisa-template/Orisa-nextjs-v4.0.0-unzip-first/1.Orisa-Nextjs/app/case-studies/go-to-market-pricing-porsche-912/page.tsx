@@ -13,10 +13,10 @@ import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
 export const metadata = {
     alternates: {
-        canonical: "https://fisga.co/case-studies/go-to-market-pricing-porsche-912",
+        canonical: "https://www.fisga.co/case-studies/go-to-market-pricing-porsche-912",
         languages: {
-            en: "https://fisga.co/case-studies/go-to-market-pricing-porsche-912",
-            es: "https://fisga.co/es/case-studies/go-to-market-pricing-porsche-912",
+            en: "https://www.fisga.co/case-studies/go-to-market-pricing-porsche-912",
+            es: "https://www.fisga.co/es/case-studies/go-to-market-pricing-porsche-912",
         },
     },
 };
@@ -35,7 +35,7 @@ export default function EinstiegCaseStudy() {
                 }
                 dek="A founder came to Fisga with a perfect car and a go-to-market decision he could not afford to get wrong. Minutes later, Fisga had the answer."
                 image={{
-                    src: "/assets/imgs/pages/case-studies/porsche-912/hero.png",
+                    src: "/assets/imgs/pages/case-studies/porsche-912/hero.webp",
                     alt: "Einstieg's restored car, go-to-market feasibility study",
                     width: 1200,
                     height: 896,

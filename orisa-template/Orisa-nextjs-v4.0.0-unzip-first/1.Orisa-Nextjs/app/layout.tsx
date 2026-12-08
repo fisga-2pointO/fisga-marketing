@@ -32,13 +32,24 @@ const SITE_DESCRIPTION = "Decision intelligence for CPG brands, grounded in fede
 const OG_IMAGE = "/assets/imgs/og/fisga-og-image.png";
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://fisga.co"),
+    metadataBase: new URL("https://www.fisga.co"),
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+        },
+    },
     openGraph: {
         title: SITE_TITLE,
         description: SITE_DESCRIPTION,
-        url: "https://fisga.co",
+        url: "https://www.fisga.co",
         siteName: "Fisga",
         type: "website",
         locale: "en_US",
@@ -56,8 +67,8 @@ const ORGANIZATION_SCHEMA = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Fisga",
-    url: "https://fisga.co",
-    logo: "https://fisga.co/assets/imgs/template/logo/fisga-logo-dark-dot.png",
+    url: "https://www.fisga.co",
+    logo: "https://www.fisga.co/assets/imgs/template/logo/fisga-logo-dark-dot.png",
     description: "Decision intelligence platform for CPG brands, grounded in federal data.",
     sameAs: ["https://www.linkedin.com/company/fisga-ai-insights/"],
 };
@@ -66,7 +77,7 @@ const WEBSITE_SCHEMA = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Fisga",
-    url: "https://fisga.co",
+    url: "https://www.fisga.co",
     description: SITE_DESCRIPTION,
     publisher: { "@type": "Organization", name: "Fisga" },
     inLanguage: ["en", "es"],
@@ -82,7 +93,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+        <html lang="en" data-bs-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
             <head>
                 {/* Tells Chrome's auto dark-mode-for-web-contents and the Dark
                     Reader extension that this site is already themed, so
@@ -94,9 +105,6 @@ export default function RootLayout({
                     href="/assets/css/vendors/font-awesome-pro.css"
                     rel="stylesheet"
                 />
-                {/* Blocking theme init before paint; App Router has no pages/_document for beforeInteractive Script */}
-                {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-                <script src="/scripts/theme-init.js" />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}

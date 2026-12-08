@@ -15,10 +15,10 @@ import Section11 from "@/components/sections/index-7/Section11";
 
 export const metadata = {
     alternates: {
-        canonical: "https://fisga.co/",
+        canonical: "https://www.fisga.co/",
         languages: {
-            en: "https://fisga.co/",
-            es: "https://fisga.co/es",
+            en: "https://www.fisga.co/",
+            es: "https://www.fisga.co/es",
         },
     },
 };

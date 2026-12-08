@@ -8,10 +8,10 @@ export const metadata = {
     title: "Casos de Estudio | Fisga",
     description: "Estudios de decisión reales de Fisga: precios, pruebas de concepto y decisiones de salida al mercado respondidas en minutos, con base en datos federales.",
     alternates: {
-        canonical: "https://fisga.co/es/case-studies",
+        canonical: "https://www.fisga.co/es/case-studies",
         languages: {
-            en: "https://fisga.co/case-studies",
-            es: "https://fisga.co/es/case-studies",
+            en: "https://www.fisga.co/case-studies",
+            es: "https://www.fisga.co/es/case-studies",
         },
     },
 };

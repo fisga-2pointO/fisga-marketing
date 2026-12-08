@@ -12,8 +12,8 @@ export const metadata = {
     description: "Eduardo Henriques es el fundador y CEO de Fisga, una plataforma de inteligencia de decisión con sede en Salt Lake City, Utah. Antes de Fisga dirigió Micstura, una consultora de estrategia e investigación de mercados, por más de quince años.",
     robots: { index: false, follow: true },
     alternates: {
-        canonical: "https://fisga.co/es/about/ed-henriques",
-        languages: { en: "https://fisga.co/about/ed-henriques", es: "https://fisga.co/es/about/ed-henriques" },
+        canonical: "https://www.fisga.co/es/about/ed-henriques",
+        languages: { en: "https://www.fisga.co/about/ed-henriques", es: "https://www.fisga.co/es/about/ed-henriques" },
     },
 };
 

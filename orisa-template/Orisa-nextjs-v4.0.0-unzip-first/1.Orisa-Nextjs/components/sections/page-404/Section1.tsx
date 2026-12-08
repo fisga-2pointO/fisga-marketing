@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import RevealText from "@/components/effects/RevealText";
 
-// 404 Section 1 - Headline, search form and back-home link
+// 404 Section 1 - Headline, quick links and back-home link
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -13,17 +12,12 @@ const ARROW_SVG = (
     </svg>
 );
 
-const SEARCH_ARROW_SVG = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 14 12" fill="none">
-        <path
-            d="M8.33333 1L13 5.66667M13 5.66667L8.33333 10.3333M13 5.66667H1"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-        />
-    </svg>
-);
+const QUICK_LINKS = [
+    { label: "Case Studies", href: "/case-studies" },
+    { label: "Learn", href: "/learn" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
+];
 
 const ARROW_UP_LEFT_SVG = (
     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
@@ -39,7 +33,7 @@ export default function Section1() {
         <div className="sec-1-404 overflow-hidden pt-150">
             <div className="container">
                 <div className="row">
-                    <div className="col-lg-7 pe-lg-5">
+                    <div className="col-lg-9">
                         <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
                                 <span className="text-1">404 error</span>
@@ -54,25 +48,21 @@ export default function Section1() {
                             <RevealText>Oops! That page can’t be found.</RevealText>
                         </h1>
                         <p className="fw-400 fz-font-3xl neutral-900 mb-40 w-75 lh-sm">
-                            It looks like nothing was found at this location. Maybe try one of the
-                            links below or a search?
+                            It looks like nothing was found at this location. Try one of the pages
+                            below instead.
                         </p>
-                        <form action="#" className="w-75 pt-50 pb-60">
-                            <div className="at-search-form-input opacity-100">
-                                <input type="text" placeholder="Search..." required />
-                                <span className="at-search-focus-border" />
-                                <button className="at-search-form-btn at-btn" type="submit">
-                                    <span>
-                                        <span className="text-1">Search</span>
-                                        <span className="text-2">Search</span>
-                                    </span>
-                                    <i className="icon-arrow-right">
-                                        {SEARCH_ARROW_SVG}
-                                        {SEARCH_ARROW_SVG}
-                                    </i>
-                                </button>
-                            </div>
-                        </form>
+                        <ul className="list-unstyled d-flex flex-wrap gap-4 mb-50">
+                            {QUICK_LINKS.map((link) => (
+                                <li key={link.label}>
+                                    <Link href={link.href} className="at-btn common-black text-uppercase bg-transparent rounded-0 p-0 border-bottom-900 pb-2">
+                                        <span className="text-uppercase">
+                                            <span className="text-1">{link.label}</span>
+                                            <span className="text-2">{link.label}</span>
+                                        </span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                         <Link
                             href="/"
                             className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0 border-bottom-900 pb-2"
@@ -86,18 +76,6 @@ export default function Section1() {
                                 <span className="text-2">Back to home</span>
                             </span>
                         </Link>
-                    </div>
-                    <div className="col-lg-5 pt-lg-0 pt-100 d-none d-lg-block">
-                        <div className="card_case__studies-avatar fix anim-zoomin">
-                            <Image
-                                data-speed=".8"
-                                className="img-cover"
-                                src="/assets/imgs/pages/img-168.webp"
-                                alt="Amelia Courtney"
-                                width={738}
-                                height={750}
-                            />
-                        </div>
                     </div>
                 </div>
             </div>

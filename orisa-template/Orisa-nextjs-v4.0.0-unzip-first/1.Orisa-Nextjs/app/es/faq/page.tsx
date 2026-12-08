@@ -6,8 +6,8 @@ export const metadata = {
     title: "Preguntas Frecuentes de Fisga: Precio, Posicionamiento e Investigación de Mercado, Respondidas",
     description: "Respuestas a 15 preguntas comunes sobre precio, viabilidad, segmentación, posicionamiento y prueba de concepto, y cómo Fisga las responde en minutos con datos federales.",
     alternates: {
-        canonical: "https://fisga.co/es/faq",
-        languages: { en: "https://fisga.co/faq", es: "https://fisga.co/es/faq" },
+        canonical: "https://www.fisga.co/es/faq",
+        languages: { en: "https://www.fisga.co/faq", es: "https://www.fisga.co/es/faq" },
     },
 };
 
@@ -137,7 +137,7 @@ const CATEGORIES: FaqCategory[] = [
 ];
 
 const FAQ_PLAIN_TEXT_OVERRIDES: Record<string, string> = {
-    a3: "Las firmas tradicionales de investigación de mercado típicamente toman de seis a ocho semanas y cuestan entre $30,000 y $80,000 por estudio. Fisga entrega una visión del consumidor comparable en minutos usando datos fundamentados en fuentes federales. Sin reclutamiento de paneles, sin trabajo de campo, sin esperar. Mira cómo funciona Fisga y sus límites en https://fisga.co/es/methodology.",
+    a3: "Las firmas tradicionales de investigación de mercado típicamente toman de seis a ocho semanas y cuestan entre $30,000 y $80,000 por estudio. Fisga entrega una visión del consumidor comparable en minutos usando datos fundamentados en fuentes federales. Sin reclutamiento de paneles, sin trabajo de campo, sin esperar. Mira cómo funciona Fisga y sus límites en https://www.fisga.co/es/methodology.",
 };
 
 const FAQ_PAGE_SCHEMA = {

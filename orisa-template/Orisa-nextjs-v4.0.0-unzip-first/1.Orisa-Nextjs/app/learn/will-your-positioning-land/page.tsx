@@ -7,8 +7,8 @@ export const metadata = {
     title: "How to Know If Your Positioning Will Land | Fisga",
     description: "A tagline the team loves and a tagline the buyer responds to are two different things. How to find out which one you have before you spend on creative.",
     alternates: {
-        canonical: "https://fisga.co/learn/will-your-positioning-land",
-        languages: { en: "https://fisga.co/learn/will-your-positioning-land", es: "https://fisga.co/es/learn/will-your-positioning-land" },
+        canonical: "https://www.fisga.co/learn/will-your-positioning-land",
+        languages: { en: "https://www.fisga.co/learn/will-your-positioning-land", es: "https://www.fisga.co/es/learn/will-your-positioning-land" },
     },
 };
 

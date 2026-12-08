@@ -7,8 +7,8 @@ export const metadata = {
     title: "Cuándo Lanzar: Cómo Cronometrar un Lanzamiento sin Perder la Ventana | Fisga",
     description: "Una ventana de lanzamiento es una pregunta sobre demanda y preparación, no una fecha en el calendario. Esto es lo que hay que revisar antes de comprometerte con una.",
     alternates: {
-        canonical: "https://fisga.co/es/learn/when-to-launch",
-        languages: { en: "https://fisga.co/learn/when-to-launch", es: "https://fisga.co/es/learn/when-to-launch" },
+        canonical: "https://www.fisga.co/es/learn/when-to-launch",
+        languages: { en: "https://www.fisga.co/learn/when-to-launch", es: "https://www.fisga.co/es/learn/when-to-launch" },
     },
 };
 

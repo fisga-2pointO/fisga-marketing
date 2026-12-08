@@ -7,8 +7,8 @@ export const metadata = {
     title: "Cómo Fijar el Precio de un Producto Nuevo sin Adivinar | Fisga",
     description: "Por qué tanto “costo más margen” como “igualar al líder de la categoría” se saltan la única variable que realmente determina tu precio: cuánto pagará este comprador por este producto.",
     alternates: {
-        canonical: "https://fisga.co/es/learn/pricing-a-new-product-without-guessing",
-        languages: { en: "https://fisga.co/learn/pricing-a-new-product-without-guessing", es: "https://fisga.co/es/learn/pricing-a-new-product-without-guessing" },
+        canonical: "https://www.fisga.co/es/learn/pricing-a-new-product-without-guessing",
+        languages: { en: "https://www.fisga.co/learn/pricing-a-new-product-without-guessing", es: "https://www.fisga.co/es/learn/pricing-a-new-product-without-guessing" },
     },
 };
 

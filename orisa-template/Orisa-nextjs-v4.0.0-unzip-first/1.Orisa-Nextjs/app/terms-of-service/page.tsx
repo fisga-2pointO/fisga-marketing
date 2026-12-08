@@ -6,8 +6,8 @@ export const metadata = {
     title: "Terms of Service | Fisga",
     description: "The Terms of Service governing access to and use of the Fisga platform.",
     alternates: {
-        canonical: "https://fisga.co/terms-of-service",
-        languages: { en: "https://fisga.co/terms-of-service", es: "https://fisga.co/es/terms-of-service" },
+        canonical: "https://www.fisga.co/terms-of-service",
+        languages: { en: "https://www.fisga.co/terms-of-service", es: "https://www.fisga.co/es/terms-of-service" },
     },
 };
 

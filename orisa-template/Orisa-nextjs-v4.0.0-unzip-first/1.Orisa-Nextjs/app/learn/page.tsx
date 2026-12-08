@@ -7,8 +7,8 @@ export const metadata = {
     title: "Learn: Pricing, Positioning and Market Research Questions, Answered | Fisga",
     description: "Plain-language answers to the questions CPG brands and operators ask before a pricing, positioning, launch or market entry decision.",
     alternates: {
-        canonical: "https://fisga.co/learn",
-        languages: { en: "https://fisga.co/learn", es: "https://fisga.co/es/learn" },
+        canonical: "https://www.fisga.co/learn",
+        languages: { en: "https://www.fisga.co/learn", es: "https://www.fisga.co/es/learn" },
     },
 };
 

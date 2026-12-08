@@ -13,10 +13,10 @@ import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
 export const metadata = {
     alternates: {
-        canonical: "https://fisga.co/case-studies/concept-testing-nhmu-traveling-exhibition",
+        canonical: "https://www.fisga.co/case-studies/concept-testing-nhmu-traveling-exhibition",
         languages: {
-            en: "https://fisga.co/case-studies/concept-testing-nhmu-traveling-exhibition",
-            es: "https://fisga.co/es/case-studies/concept-testing-nhmu-traveling-exhibition",
+            en: "https://www.fisga.co/case-studies/concept-testing-nhmu-traveling-exhibition",
+            es: "https://www.fisga.co/es/case-studies/concept-testing-nhmu-traveling-exhibition",
         },
     },
 };

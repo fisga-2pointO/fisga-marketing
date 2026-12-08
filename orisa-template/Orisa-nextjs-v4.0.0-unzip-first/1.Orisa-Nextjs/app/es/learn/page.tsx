@@ -7,8 +7,8 @@ export const metadata = {
     title: "Aprende: Preguntas de Precio, Posicionamiento e Investigación de Mercado, Respondidas | Fisga",
     description: "Respuestas en lenguaje claro a las preguntas que las marcas de consumo masivo y los operadores hacen antes de una decisión de precio, posicionamiento, lanzamiento o entrada a mercado.",
     alternates: {
-        canonical: "https://fisga.co/es/learn",
-        languages: { en: "https://fisga.co/learn", es: "https://fisga.co/es/learn" },
+        canonical: "https://www.fisga.co/es/learn",
+        languages: { en: "https://www.fisga.co/learn", es: "https://www.fisga.co/es/learn" },
     },
 };
 

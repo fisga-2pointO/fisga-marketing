@@ -1,18 +1,11 @@
 import Link from "next/link";
 
-const POPULAR_SEARCHES = [
-    "UI / UX Design",
-    "Photography",
-    "Digital Marketing",
-    "Creative",
-    "Innovative",
-    "Visionary",
-    "Disruptive",
-    "Adaptive",
-    "Reliable",
-    "Scalable",
-    "Impactful",
-    "Dynamic",
+const QUICK_LINKS = [
+    { label: "Case Studies", href: "/case-studies" },
+    { label: "Learn", href: "/learn" },
+    { label: "Methodology", href: "/methodology" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
 ];
 
 interface PopupSearchProps {
@@ -43,10 +36,9 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img
                                             data-width="30"
-                                            src="/assets/imgs/template/logo/favicon.svg"
-                                            alt="Orisa"
+                                            src="/assets/imgs/template/logo/fisga-logo-dark-dot.png"
+                                            alt="Fisga"
                                         />
-                                        <h6 className="fw-700 fz-24 mb-0">Orisa</h6>
                                     </Link>
                                 </div>
                                 <button
@@ -61,66 +53,14 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
                         </div>
                     </div>
                     <div className="row justify-content-center">
-                        <div className="col-lg-12">
-                            <div className="at-search-form">
-                                <form action="#">
-                                    <div className="at-search-form-input">
-                                        <input
-                                            type="text"
-                                            placeholder="Find what you need…"
-                                            required
-                                        />
-                                        <span className="at-search-focus-border" />
-                                        <button className="at-search-form-btn at-btn" type="submit">
-                                            <span>
-                                                <span className="text-1">Search</span>
-                                                <span className="text-2">Search</span>
-                                            </span>
-                                            <i className="icon-arrow-right">
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="14"
-                                                    height="12"
-                                                    viewBox="0 0 14 12"
-                                                    fill="none"
-                                                >
-                                                    <path
-                                                        d="M8.33333 1L13 5.66667M13 5.66667L8.33333 10.3333M13 5.66667H1"
-                                                        stroke="currentColor"
-                                                        strokeWidth="2"
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                    />
-                                                </svg>
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="14"
-                                                    height="12"
-                                                    viewBox="0 0 14 12"
-                                                    fill="none"
-                                                >
-                                                    <path
-                                                        d="M8.33333 1L13 5.66667M13 5.66667L8.33333 10.3333M13 5.66667H1"
-                                                        stroke="currentColor"
-                                                        strokeWidth="2"
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                    />
-                                                </svg>
-                                            </i>
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
                         <div className="col-12">
                             <div className="at-categories">
-                                <h3 className="at-categories-title">Popular searches</h3>
+                                <h3 className="at-categories-title">Where would you like to go?</h3>
                                 <ul className="at-categories-list">
-                                    {POPULAR_SEARCHES.map((label) => (
-                                        <li key={label}>
-                                            <Link href="#" className="at-categories-item">
-                                                {label}
+                                    {QUICK_LINKS.map((link) => (
+                                        <li key={link.label}>
+                                            <Link href={link.href} className="at-categories-item" onClick={onClose}>
+                                                {link.label}
                                             </Link>
                                         </li>
                                     ))}

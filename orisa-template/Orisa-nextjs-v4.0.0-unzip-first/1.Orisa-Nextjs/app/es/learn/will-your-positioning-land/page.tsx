@@ -7,8 +7,8 @@ export const metadata = {
     title: "Cómo Saber si tu Posicionamiento Va a Funcionar | Fisga",
     description: "Un eslogán que el equipo ama y un eslogán al que el comprador responde son dos cosas distintas. Cómo averiguar cuál tienes antes de invertir en creatividad.",
     alternates: {
-        canonical: "https://fisga.co/es/learn/will-your-positioning-land",
-        languages: { en: "https://fisga.co/learn/will-your-positioning-land", es: "https://fisga.co/es/learn/will-your-positioning-land" },
+        canonical: "https://www.fisga.co/es/learn/will-your-positioning-land",
+        languages: { en: "https://www.fisga.co/learn/will-your-positioning-land", es: "https://www.fisga.co/es/learn/will-your-positioning-land" },
     },
 };
 

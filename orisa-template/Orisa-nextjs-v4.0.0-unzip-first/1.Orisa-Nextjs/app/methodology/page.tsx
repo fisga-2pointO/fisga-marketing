@@ -6,8 +6,8 @@ export const metadata = {
     title: "How Fisga Works: Methodology and Data Sources | Fisga",
     description: "How Fisga turns a business question into a grounded answer: the data behind each study, how buyer segments are built and scored, and how confidence ranges are reported.",
     alternates: {
-        canonical: "https://fisga.co/methodology",
-        languages: { en: "https://fisga.co/methodology", es: "https://fisga.co/es/methodology" },
+        canonical: "https://www.fisga.co/methodology",
+        languages: { en: "https://www.fisga.co/methodology", es: "https://www.fisga.co/es/methodology" },
     },
 };
 

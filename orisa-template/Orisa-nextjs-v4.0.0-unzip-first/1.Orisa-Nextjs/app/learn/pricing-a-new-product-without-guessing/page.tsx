@@ -7,8 +7,8 @@ export const metadata = {
     title: "How to Price a New Product Without Guessing | Fisga",
     description: "Why cost-plus and copying the category leader both skip the one variable that actually sets your price: what this buyer will pay for this product.",
     alternates: {
-        canonical: "https://fisga.co/learn/pricing-a-new-product-without-guessing",
-        languages: { en: "https://fisga.co/learn/pricing-a-new-product-without-guessing", es: "https://fisga.co/es/learn/pricing-a-new-product-without-guessing" },
+        canonical: "https://www.fisga.co/learn/pricing-a-new-product-without-guessing",
+        languages: { en: "https://www.fisga.co/learn/pricing-a-new-product-without-guessing", es: "https://www.fisga.co/es/learn/pricing-a-new-product-without-guessing" },
     },
 };
 

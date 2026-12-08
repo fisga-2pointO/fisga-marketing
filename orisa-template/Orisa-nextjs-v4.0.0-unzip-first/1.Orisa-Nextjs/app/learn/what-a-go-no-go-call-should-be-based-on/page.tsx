@@ -7,8 +7,8 @@ export const metadata = {
     title: "What a Go/No-Go Call Should Actually Be Based On | Fisga",
     description: "Most go/no-go calls get made on conviction and a deadline. What the decision looks like when it's made on evidence instead.",
     alternates: {
-        canonical: "https://fisga.co/learn/what-a-go-no-go-call-should-be-based-on",
-        languages: { en: "https://fisga.co/learn/what-a-go-no-go-call-should-be-based-on", es: "https://fisga.co/es/learn/what-a-go-no-go-call-should-be-based-on" },
+        canonical: "https://www.fisga.co/learn/what-a-go-no-go-call-should-be-based-on",
+        languages: { en: "https://www.fisga.co/learn/what-a-go-no-go-call-should-be-based-on", es: "https://www.fisga.co/es/learn/what-a-go-no-go-call-should-be-based-on" },
     },
 };
 

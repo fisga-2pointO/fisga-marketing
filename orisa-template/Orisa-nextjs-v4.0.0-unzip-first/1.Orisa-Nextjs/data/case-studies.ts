@@ -59,7 +59,7 @@ export const CASE_STUDIES: CaseStudySummary[] = [
         title: "“The right channel. The right price. Just minutes.”",
         meta: "Einstieg came to Fisga with a perfect product and a go-to-market decision they could not afford to get wrong.",
         image: {
-            src: "/assets/imgs/pages/case-studies/porsche-912/hero.png",
+            src: "/assets/imgs/pages/case-studies/porsche-912/hero.webp",
             alt: "Einstieg's restored car, go-to-market feasibility study",
             width: 1200,
             height: 896,
@@ -72,7 +72,7 @@ export const CASE_STUDIES: CaseStudySummary[] = [
         title: "“The category is flat. The opportunity is real. The taste risk is existential.”",
         meta: "Fieldstone Foods needed a go/no-go on refrigerated plant-based. Fisga found the right segment and price.",
         image: {
-            src: "/assets/imgs/pages/case-studies/plant-based-verdant-foods/hero.png",
+            src: "/assets/imgs/pages/case-studies/plant-based-verdant-foods/hero.webp",
             alt: "Fieldstone Foods plant-based product, refrigerated launch study",
             width: 1200,
             height: 896,
@@ -98,7 +98,7 @@ export const CASE_STUDIES: CaseStudySummary[] = [
         title: "“92% appeal. 10% believability. That was the only problem.”",
         meta: "Vedra Animal Health, the brand behind ElectroDog®, needed to know which buyer, channel and price before a U.S. rollout.",
         image: {
-            src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.png",
+            src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.webp",
             alt: "ElectroDog hydration brand consumer segmentation study",
             width: 780,
             height: 896,
@@ -155,7 +155,7 @@ export const CASE_STUDIES_ES: CaseStudySummary[] = [
         title: "“El canal correcto. El precio correcto. Solo minutos.”",
         meta: "Einstieg llegó a Fisga con un producto perfecto y una decisión de salida al mercado que no podían darse el lujo de equivocar.",
         image: {
-            src: "/assets/imgs/pages/case-studies/porsche-912/hero.png",
+            src: "/assets/imgs/pages/case-studies/porsche-912/hero.webp",
             alt: "El auto restaurado de Einstieg, estudio de viabilidad de salida al mercado",
             width: 1200,
             height: 896,
@@ -168,7 +168,7 @@ export const CASE_STUDIES_ES: CaseStudySummary[] = [
         title: "“La categoría está estancada. La oportunidad es real. El riesgo de sabor es existencial.”",
         meta: "Fieldstone Foods necesitaba un go/no-go sobre un producto refrigerado a base de plantas. Fisga encontró el segmento y el precio correctos.",
         image: {
-            src: "/assets/imgs/pages/case-studies/plant-based-verdant-foods/hero.png",
+            src: "/assets/imgs/pages/case-studies/plant-based-verdant-foods/hero.webp",
             alt: "Producto a base de plantas de Fieldstone Foods, estudio de lanzamiento refrigerado",
             width: 1200,
             height: 896,
@@ -194,7 +194,7 @@ export const CASE_STUDIES_ES: CaseStudySummary[] = [
         title: "“92% de atractivo. 10% de credibilidad. Ese era el único problema.”",
         meta: "Vedra Animal Health, la marca detrás de ElectroDog®, necesitaba saber qué comprador, canal y precio usar antes de su lanzamiento en EE. UU.",
         image: {
-            src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.png",
+            src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.webp",
             alt: "Estudio de segmentación de consumidores de la marca de hidratación ElectroDog",
             width: 780,
             height: 896,

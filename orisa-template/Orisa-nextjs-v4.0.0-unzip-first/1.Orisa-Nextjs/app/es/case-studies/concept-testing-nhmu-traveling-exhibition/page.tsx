@@ -15,10 +15,10 @@ export const metadata = {
     title: "La exhibición correcta hace crecer la asistencia. La incorrecta solo despierta interés cortés. | Fisga",
     description: "Meridian Science Center tenía que elegir una exhibición itinerante destacada para las familias de su comunidad.",
     alternates: {
-        canonical: "https://fisga.co/es/case-studies/concept-testing-nhmu-traveling-exhibition",
+        canonical: "https://www.fisga.co/es/case-studies/concept-testing-nhmu-traveling-exhibition",
         languages: {
-            en: "https://fisga.co/case-studies/concept-testing-nhmu-traveling-exhibition",
-            es: "https://fisga.co/es/case-studies/concept-testing-nhmu-traveling-exhibition",
+            en: "https://www.fisga.co/case-studies/concept-testing-nhmu-traveling-exhibition",
+            es: "https://www.fisga.co/es/case-studies/concept-testing-nhmu-traveling-exhibition",
         },
     },
 };

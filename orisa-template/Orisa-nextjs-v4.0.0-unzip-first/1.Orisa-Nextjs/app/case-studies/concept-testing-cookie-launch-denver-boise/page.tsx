@@ -13,10 +13,10 @@ import ConceptPhotos from "@/components/sections/case-study/ConceptPhotos";
 
 export const metadata = {
     alternates: {
-        canonical: "https://fisga.co/case-studies/concept-testing-cookie-launch-denver-boise",
+        canonical: "https://www.fisga.co/case-studies/concept-testing-cookie-launch-denver-boise",
         languages: {
-            en: "https://fisga.co/case-studies/concept-testing-cookie-launch-denver-boise",
-            es: "https://fisga.co/es/case-studies/concept-testing-cookie-launch-denver-boise",
+            en: "https://www.fisga.co/case-studies/concept-testing-cookie-launch-denver-boise",
+            es: "https://www.fisga.co/es/case-studies/concept-testing-cookie-launch-denver-boise",
         },
     },
 };

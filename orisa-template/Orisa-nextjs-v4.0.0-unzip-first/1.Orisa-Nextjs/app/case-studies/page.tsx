@@ -8,10 +8,10 @@ export const metadata = {
     title: "Case Studies | Fisga",
     description: "Real Fisga decision studies: pricing, concept testing, and go-to-market calls answered in minutes, grounded in federal data.",
     alternates: {
-        canonical: "https://fisga.co/case-studies",
+        canonical: "https://www.fisga.co/case-studies",
         languages: {
-            en: "https://fisga.co/case-studies",
-            es: "https://fisga.co/es/case-studies",
+            en: "https://www.fisga.co/case-studies",
+            es: "https://www.fisga.co/es/case-studies",
         },
     },
 };

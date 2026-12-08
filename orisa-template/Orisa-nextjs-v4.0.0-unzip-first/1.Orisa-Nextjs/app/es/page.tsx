@@ -17,10 +17,10 @@ export const metadata = {
     title: "Fisga: Precio, Posicionamiento e Investigación de Mercado en Minutos",
     description: "Inteligencia de decisión para marcas de consumo masivo, basada en datos federales.",
     alternates: {
-        canonical: "https://fisga.co/es",
+        canonical: "https://www.fisga.co/es",
         languages: {
-            en: "https://fisga.co/",
-            es: "https://fisga.co/es",
+            en: "https://www.fisga.co/",
+            es: "https://www.fisga.co/es",
         },
     },
 };

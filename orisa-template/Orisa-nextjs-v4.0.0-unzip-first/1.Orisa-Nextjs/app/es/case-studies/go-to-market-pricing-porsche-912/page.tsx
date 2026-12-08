@@ -15,10 +15,10 @@ export const metadata = {
     title: "El canal correcto. El precio correcto. Solo minutos. | Fisga",
     description: "Einstieg llegó a Fisga con un producto perfecto y una decisión de salida al mercado que no podían darse el lujo de equivocar.",
     alternates: {
-        canonical: "https://fisga.co/es/case-studies/go-to-market-pricing-porsche-912",
+        canonical: "https://www.fisga.co/es/case-studies/go-to-market-pricing-porsche-912",
         languages: {
-            en: "https://fisga.co/case-studies/go-to-market-pricing-porsche-912",
-            es: "https://fisga.co/es/case-studies/go-to-market-pricing-porsche-912",
+            en: "https://www.fisga.co/case-studies/go-to-market-pricing-porsche-912",
+            es: "https://www.fisga.co/es/case-studies/go-to-market-pricing-porsche-912",
         },
     },
 };
@@ -38,7 +38,7 @@ export default function EinstiegCaseStudyEs() {
                 }
                 dek="Un fundador llegó a Fisga con un auto perfecto y una decisión de salida al mercado que no podía darse el lujo de equivocar. Minutos después, Fisga tenía la respuesta."
                 image={{
-                    src: "/assets/imgs/pages/case-studies/porsche-912/hero.png",
+                    src: "/assets/imgs/pages/case-studies/porsche-912/hero.webp",
                     alt: "El auto restaurado de Einstieg, estudio de viabilidad de salida al mercado",
                     width: 1200,
                     height: 896,

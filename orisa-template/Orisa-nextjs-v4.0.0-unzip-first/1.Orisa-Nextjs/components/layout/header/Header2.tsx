@@ -16,14 +16,13 @@ export default function Header2() {
                                 <div className="at-header-logo">
                                     <Link href="/">
                                         <Image
-                                            width={28}
-                                            height={30}
-                                            src="/assets/imgs/template/logo/favicon.svg"
-                                            alt="Orisa"
+                                            width={2506}
+                                            height={852}
+                                            src="/assets/imgs/template/logo/fisga-logo-dark-dot.png"
+                                            alt="Fisga"
                                             priority
-                                            style={{ width: "auto", height: "auto" }}
+                                            style={{ width: "148px", height: "auto" }}
                                         />
-                                        <h6 className="fw-700 fz-24 mb-0">Orisa</h6>
                                     </Link>
                                 </div>
                             </div>

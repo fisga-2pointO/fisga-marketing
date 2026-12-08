@@ -13,10 +13,10 @@ import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
 export const metadata = {
     alternates: {
-        canonical: "https://fisga.co/case-studies/concept-testing-card-dial-rewards",
+        canonical: "https://www.fisga.co/case-studies/concept-testing-card-dial-rewards",
         languages: {
-            en: "https://fisga.co/case-studies/concept-testing-card-dial-rewards",
-            es: "https://fisga.co/es/case-studies/concept-testing-card-dial-rewards",
+            en: "https://www.fisga.co/case-studies/concept-testing-card-dial-rewards",
+            es: "https://www.fisga.co/es/case-studies/concept-testing-card-dial-rewards",
         },
     },
 };

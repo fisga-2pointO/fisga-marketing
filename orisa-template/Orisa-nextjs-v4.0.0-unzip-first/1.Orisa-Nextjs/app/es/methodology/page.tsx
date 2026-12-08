@@ -6,8 +6,8 @@ export const metadata = {
     title: "Cómo Funciona Fisga: Metodología y Fuentes de Datos | Fisga",
     description: "Cómo Fisga convierte una pregunta de negocio en una respuesta fundamentada: los datos detrás de cada estudio, cómo se construyen y califican los segmentos de comprador, y cómo se reportan los rangos de confianza.",
     alternates: {
-        canonical: "https://fisga.co/es/methodology",
-        languages: { en: "https://fisga.co/methodology", es: "https://fisga.co/es/methodology" },
+        canonical: "https://www.fisga.co/es/methodology",
+        languages: { en: "https://www.fisga.co/methodology", es: "https://www.fisga.co/es/methodology" },
     },
 };
 

@@ -7,8 +7,8 @@ export const metadata = {
     title: "When to Launch: Timing a Launch Without Missing the Window | Fisga",
     description: "A launch window is a question about demand and readiness, not a date on a calendar. What to check before you commit to one.",
     alternates: {
-        canonical: "https://fisga.co/learn/when-to-launch",
-        languages: { en: "https://fisga.co/learn/when-to-launch", es: "https://fisga.co/es/learn/when-to-launch" },
+        canonical: "https://www.fisga.co/learn/when-to-launch",
+        languages: { en: "https://www.fisga.co/learn/when-to-launch", es: "https://www.fisga.co/es/learn/when-to-launch" },
     },
 };
 

@@ -7,8 +7,8 @@ export const metadata = {
     title: "How to Choose Which Market to Enter First | Fisga",
     description: "Expanding into the biggest market isn't the same as expanding into the market most ready for you. What to weigh before you pick.",
     alternates: {
-        canonical: "https://fisga.co/learn/choosing-a-market-to-enter-first",
-        languages: { en: "https://fisga.co/learn/choosing-a-market-to-enter-first", es: "https://fisga.co/es/learn/choosing-a-market-to-enter-first" },
+        canonical: "https://www.fisga.co/learn/choosing-a-market-to-enter-first",
+        languages: { en: "https://www.fisga.co/learn/choosing-a-market-to-enter-first", es: "https://www.fisga.co/es/learn/choosing-a-market-to-enter-first" },
     },
 };
 

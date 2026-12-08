@@ -14,10 +14,10 @@ export const metadata = {
     title: "A los padres les gustaron ambos planes de telesalud. La mayoría solo pagaría por uno. | Fisga",
     description: "Al 90% le gustó el plan para una persona. Solo el 13% pagaría por él.",
     alternates: {
-        canonical: "https://fisga.co/es/case-studies/concept-testing-telehealth-membership-houston-nashville",
+        canonical: "https://www.fisga.co/es/case-studies/concept-testing-telehealth-membership-houston-nashville",
         languages: {
-            en: "https://fisga.co/case-studies/concept-testing-telehealth-membership-houston-nashville",
-            es: "https://fisga.co/es/case-studies/concept-testing-telehealth-membership-houston-nashville",
+            en: "https://www.fisga.co/case-studies/concept-testing-telehealth-membership-houston-nashville",
+            es: "https://www.fisga.co/es/case-studies/concept-testing-telehealth-membership-houston-nashville",
         },
     },
 };

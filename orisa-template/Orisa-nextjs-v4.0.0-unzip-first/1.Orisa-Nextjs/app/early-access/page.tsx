@@ -18,7 +18,7 @@ export default function EarlyAccessPage() {
 
     return (
         <>
-            <link rel="canonical" href="https://fisga.co/contact" />
+            <link rel="canonical" href="https://www.fisga.co/contact" />
             <p style={{ padding: 60, textAlign: "center" }}>
                 Redirecting to <Link href="/contact">Contact</Link>&hellip;
             </p>

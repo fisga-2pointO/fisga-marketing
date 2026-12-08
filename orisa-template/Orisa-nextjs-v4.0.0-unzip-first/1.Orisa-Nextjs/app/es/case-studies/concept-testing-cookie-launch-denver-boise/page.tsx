@@ -15,10 +15,10 @@ export const metadata = {
     title: "A la gente le encantó la idea de entrega de galletas. Eligieron el paquete de supermercado. | Fisga",
     description: "El 72% eligió el paquete de supermercado en lugar de galletas calientes entregadas a domicilio.",
     alternates: {
-        canonical: "https://fisga.co/es/case-studies/concept-testing-cookie-launch-denver-boise",
+        canonical: "https://www.fisga.co/es/case-studies/concept-testing-cookie-launch-denver-boise",
         languages: {
-            en: "https://fisga.co/case-studies/concept-testing-cookie-launch-denver-boise",
-            es: "https://fisga.co/es/case-studies/concept-testing-cookie-launch-denver-boise",
+            en: "https://www.fisga.co/case-studies/concept-testing-cookie-launch-denver-boise",
+            es: "https://www.fisga.co/es/case-studies/concept-testing-cookie-launch-denver-boise",
         },
     },
 };

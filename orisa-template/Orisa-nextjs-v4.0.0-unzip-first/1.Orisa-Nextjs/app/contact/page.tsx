@@ -6,8 +6,8 @@ export const metadata = {
     title: "Contact Fisga",
     description: "Send Fisga a message or book a time directly, without leaving the page.",
     alternates: {
-        canonical: "https://fisga.co/contact",
-        languages: { en: "https://fisga.co/contact", es: "https://fisga.co/es/contact" },
+        canonical: "https://www.fisga.co/contact",
+        languages: { en: "https://www.fisga.co/contact", es: "https://www.fisga.co/es/contact" },
     },
 };
 

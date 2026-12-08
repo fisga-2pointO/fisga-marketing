@@ -6,8 +6,8 @@ export const metadata = {
     title: "Uso y Procesamiento de Datos | Fisga",
     description: "Qué datos procesa la plataforma Fisga, quién los procesa, dónde se almacenan, cómo se protegen, y las responsabilidades del cliente.",
     alternates: {
-        canonical: "https://fisga.co/es/data-use",
-        languages: { en: "https://fisga.co/data-use", es: "https://fisga.co/es/data-use" },
+        canonical: "https://www.fisga.co/es/data-use",
+        languages: { en: "https://www.fisga.co/data-use", es: "https://www.fisga.co/es/data-use" },
     },
 };
 

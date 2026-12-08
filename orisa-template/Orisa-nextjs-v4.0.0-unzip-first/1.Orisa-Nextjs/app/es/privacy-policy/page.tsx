@@ -6,8 +6,8 @@ export const metadata = {
     title: "Política de Privacidad | Fisga",
     description: "Cómo Fisga recopila, usa, comparte y protege la información en relación con la plataforma Fisga.",
     alternates: {
-        canonical: "https://fisga.co/es/privacy-policy",
-        languages: { en: "https://fisga.co/privacy-policy", es: "https://fisga.co/es/privacy-policy" },
+        canonical: "https://www.fisga.co/es/privacy-policy",
+        languages: { en: "https://www.fisga.co/privacy-policy", es: "https://www.fisga.co/es/privacy-policy" },
     },
 };
 

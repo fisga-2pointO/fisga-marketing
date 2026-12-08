@@ -15,10 +15,10 @@ export const metadata = {
     title: "92% de atractivo. 10% de credibilidad. Ese era el único problema. | Fisga",
     description: "Vedra Animal Health, la marca detrás de ElectroDog®, necesitaba saber qué comprador, canal y precio usar antes de su lanzamiento en EE. UU.",
     alternates: {
-        canonical: "https://fisga.co/es/case-studies/cpg-segmentation-electrodog-usa",
+        canonical: "https://www.fisga.co/es/case-studies/cpg-segmentation-electrodog-usa",
         languages: {
-            en: "https://fisga.co/case-studies/cpg-segmentation-electrodog-usa",
-            es: "https://fisga.co/es/case-studies/cpg-segmentation-electrodog-usa",
+            en: "https://www.fisga.co/case-studies/cpg-segmentation-electrodog-usa",
+            es: "https://www.fisga.co/es/case-studies/cpg-segmentation-electrodog-usa",
         },
     },
 };
@@ -38,7 +38,7 @@ export default function ElectroDogCaseStudyEs() {
                 }
                 dek="Una marca de hidratación con 70 años de historia le hizo a Fisga una pregunta antes de comprometerse con un lanzamiento en EE. UU. La respuesta cambió a quién estaban apuntando, cuánto cobrar, y en qué anaquel tenían que estar primero."
                 image={{
-                    src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.png",
+                    src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.webp",
                     alt: "Estudio de segmentación de consumidores de la marca de hidratación ElectroDog",
                     width: 780,
                     height: 896,

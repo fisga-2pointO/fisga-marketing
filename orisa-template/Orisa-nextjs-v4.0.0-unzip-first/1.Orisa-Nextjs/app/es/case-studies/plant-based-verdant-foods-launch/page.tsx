@@ -15,10 +15,10 @@ export const metadata = {
     title: "La categoría está estancada. La oportunidad es real. El riesgo de sabor es existencial. | Fisga",
     description: "Fieldstone Foods necesitaba un go/no-go sobre un producto refrigerado a base de plantas. Fisga encontró el segmento y el precio correctos.",
     alternates: {
-        canonical: "https://fisga.co/es/case-studies/plant-based-verdant-foods-launch",
+        canonical: "https://www.fisga.co/es/case-studies/plant-based-verdant-foods-launch",
         languages: {
-            en: "https://fisga.co/case-studies/plant-based-verdant-foods-launch",
-            es: "https://fisga.co/es/case-studies/plant-based-verdant-foods-launch",
+            en: "https://www.fisga.co/case-studies/plant-based-verdant-foods-launch",
+            es: "https://www.fisga.co/es/case-studies/plant-based-verdant-foods-launch",
         },
     },
 };
@@ -39,7 +39,7 @@ export default function FieldstoneFoodsCaseStudyEs() {
                 }
                 dek="Fieldstone Foods necesitaba un go/no-go sobre un lanzamiento refrigerado a base de plantas. El estudio de Fisga con 1,000 perfiles de consumidores encontró una respuesta clara, y el riesgo que todavía podía acabar con él."
                 image={{
-                    src: "/assets/imgs/pages/case-studies/plant-based-verdant-foods/hero.png",
+                    src: "/assets/imgs/pages/case-studies/plant-based-verdant-foods/hero.webp",
                     alt: "Producto a base de plantas de Fieldstone Foods, estudio de lanzamiento refrigerado",
                     width: 1200,
                     height: 896,

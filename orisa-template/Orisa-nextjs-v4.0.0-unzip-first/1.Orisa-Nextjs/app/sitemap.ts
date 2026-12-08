@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://fisga.co";
+const BASE_URL = "https://www.fisga.co";
 
 // Ed's bio is still placeholder copy (robots: noindex on the page itself)
 // so it's left out of the sitemap until approved. Early Access is being

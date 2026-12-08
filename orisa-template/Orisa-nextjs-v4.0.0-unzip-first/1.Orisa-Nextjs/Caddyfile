@@ -28,11 +28,30 @@
 	header {
 		# Prevent some browsers from MIME-sniffing a response away from the declared Content-Type
 		X-Content-Type-Options "nosniff"
+		# Railway's edge terminates TLS and proxies to this Caddy over plain HTTP
+		# (hence auto_https off above), so HSTS has to be set by hand here.
+		Strict-Transport-Security "max-age=31536000"
+		# This site is never meant to be framed by another origin
+		X-Frame-Options "SAMEORIGIN"
+		# Full referrer on same-origin navigations, origin-only cross-origin
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# This site uses none of these browser features
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 		# Remove Server header
 		-Server
 	}
 
 	root * /app/out
+
+	# Every page lives at an extensionless path (out/foo.html, no
+	# trailing-slash directory indexes), so a stray trailing slash 404ed
+	# instead of resolving -- e.g. /case-studies/ was broken while
+	# /case-studies worked. Canonicalize to the no-trailing-slash form,
+	# matching sitemap.xml and every page's <link rel="canonical">.
+	@trailingSlash {
+		path_regexp ^(.+)/$
+	}
+	redir @trailingSlash {http.regexp.1} permanent
 
 	# Link-preview bots (LinkedIn, Slack, Discord, iMessage) request only the
 	# first chunk of an HTML page, assuming metadata sits near the top. Caddy

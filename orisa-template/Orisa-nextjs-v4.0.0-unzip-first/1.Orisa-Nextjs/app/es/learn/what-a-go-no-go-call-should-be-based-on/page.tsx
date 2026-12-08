@@ -7,8 +7,8 @@ export const metadata = {
     title: "En Qué Debería Basarse Realmente una Decisión Go/No-Go | Fisga",
     description: "La mayoría de las decisiones go/no-go se toman por convicción y una fecha límite. Así se ve la decisión cuando se basa en evidencia en su lugar.",
     alternates: {
-        canonical: "https://fisga.co/es/learn/what-a-go-no-go-call-should-be-based-on",
-        languages: { en: "https://fisga.co/learn/what-a-go-no-go-call-should-be-based-on", es: "https://fisga.co/es/learn/what-a-go-no-go-call-should-be-based-on" },
+        canonical: "https://www.fisga.co/es/learn/what-a-go-no-go-call-should-be-based-on",
+        languages: { en: "https://www.fisga.co/learn/what-a-go-no-go-call-should-be-based-on", es: "https://www.fisga.co/es/learn/what-a-go-no-go-call-should-be-based-on" },
     },
 };
 

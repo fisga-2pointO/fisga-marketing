@@ -13,10 +13,10 @@ import MoreStudies from "@/components/sections/case-study/MoreStudies";
 
 export const metadata = {
     alternates: {
-        canonical: "https://fisga.co/case-studies/cpg-segmentation-electrodog-usa",
+        canonical: "https://www.fisga.co/case-studies/cpg-segmentation-electrodog-usa",
         languages: {
-            en: "https://fisga.co/case-studies/cpg-segmentation-electrodog-usa",
-            es: "https://fisga.co/es/case-studies/cpg-segmentation-electrodog-usa",
+            en: "https://www.fisga.co/case-studies/cpg-segmentation-electrodog-usa",
+            es: "https://www.fisga.co/es/case-studies/cpg-segmentation-electrodog-usa",
         },
     },
 };
@@ -35,7 +35,7 @@ export default function ElectroDogCaseStudy() {
                 }
                 dek="A 70-year hydration brand asked Fisga one question before committing to a U.S. rollout. The answer changed who they were targeting, what to charge, and which shelf they needed to be on first."
                 image={{
-                    src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.png",
+                    src: "/assets/imgs/pages/case-studies/electrodog-usa/hero.webp",
                     alt: "ElectroDog hydration brand consumer segmentation study",
                     width: 780,
                     height: 896,

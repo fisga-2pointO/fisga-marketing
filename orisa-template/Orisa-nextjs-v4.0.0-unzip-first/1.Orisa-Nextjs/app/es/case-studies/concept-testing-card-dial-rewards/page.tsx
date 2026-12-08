@@ -15,10 +15,10 @@ export const metadata = {
     title: "Les encantó la idea. Solo cuatro de cada diez la creyeron. | Fisga",
     description: "Card Dial estaba listo para lanzar con configuración manual. El panel de Fisga mostró que 9 de cada 10 lo recibieron bien, pero la confianza quedó muy por detrás.",
     alternates: {
-        canonical: "https://fisga.co/es/case-studies/concept-testing-card-dial-rewards",
+        canonical: "https://www.fisga.co/es/case-studies/concept-testing-card-dial-rewards",
         languages: {
-            en: "https://fisga.co/case-studies/concept-testing-card-dial-rewards",
-            es: "https://fisga.co/es/case-studies/concept-testing-card-dial-rewards",
+            en: "https://www.fisga.co/case-studies/concept-testing-card-dial-rewards",
+            es: "https://www.fisga.co/es/case-studies/concept-testing-card-dial-rewards",
         },
     },
 };

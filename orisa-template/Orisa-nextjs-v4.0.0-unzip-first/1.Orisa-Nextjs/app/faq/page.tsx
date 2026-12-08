@@ -6,8 +6,8 @@ export const metadata = {
     title: "Fisga FAQ: Pricing, Positioning and Market Research Questions, Answered",
     description: "Answers to 15 common questions about pricing, feasibility, segmentation, positioning and concept testing, and how Fisga answers them in minutes with federal data.",
     alternates: {
-        canonical: "https://fisga.co/faq",
-        languages: { en: "https://fisga.co/faq", es: "https://fisga.co/es/faq" },
+        canonical: "https://www.fisga.co/faq",
+        languages: { en: "https://www.fisga.co/faq", es: "https://www.fisga.co/es/faq" },
     },
 };
 
@@ -137,7 +137,7 @@ const CATEGORIES: FaqCategory[] = [
 ];
 
 const FAQ_PLAIN_TEXT_OVERRIDES: Record<string, string> = {
-    a3: "Traditional market research firms typically take six to eight weeks and cost $30K–$80K per study. Fisga delivers comparable consumer insight in minutes using federally grounded data. No panel recruitment, no fieldwork, no waiting. See how Fisga works and its limits at https://fisga.co/methodology.",
+    a3: "Traditional market research firms typically take six to eight weeks and cost $30K–$80K per study. Fisga delivers comparable consumer insight in minutes using federally grounded data. No panel recruitment, no fieldwork, no waiting. See how Fisga works and its limits at https://www.fisga.co/methodology.",
 };
 
 const FAQ_PAGE_SCHEMA = {

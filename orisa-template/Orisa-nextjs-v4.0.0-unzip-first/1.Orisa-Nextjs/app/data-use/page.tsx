@@ -6,8 +6,8 @@ export const metadata = {
     title: "Data Use and Processing | Fisga",
     description: "What data the Fisga platform processes, who processes it, where it lives, how it is protected, and customer responsibilities.",
     alternates: {
-        canonical: "https://fisga.co/data-use",
-        languages: { en: "https://fisga.co/data-use", es: "https://fisga.co/es/data-use" },
+        canonical: "https://www.fisga.co/data-use",
+        languages: { en: "https://www.fisga.co/data-use", es: "https://www.fisga.co/es/data-use" },
     },
 };
 
