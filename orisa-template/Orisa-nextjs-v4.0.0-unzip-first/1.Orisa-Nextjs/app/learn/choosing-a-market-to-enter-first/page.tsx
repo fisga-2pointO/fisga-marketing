@@ -56,6 +56,16 @@ export default function MarketEntryArticlePage() {
                             <p className="fz-font-lg neutral-900 mb-0">
                                 A market ranking is a starting order, not a verdict. Use it to decide where limited launch budget and attention go first, then treat the second and third markets on the list as the test of whether your product travels or whether the first result was a local story. Read a real market-entry example in the <Link href="/case-studies">case studies</Link>, or <Link href="/contact">get in touch</Link> to talk through yours.
                             </p>
+
+                            <div className="d-flex flex-wrap align-items-center gap-4 mt-60 pt-50" style={{ borderTop: "1px solid var(--at-neutral-100)" }}>
+                                <Link href="/contact" className="at-btn">
+                                    <span>
+                                        <span className="text-1">Talk to us about your markets</span>
+                                        <span className="text-2">Talk to us about your markets</span>
+                                    </span>
+                                </Link>
+                                <Link href="/learn" className="fw-600 neutral-900">&larr; Back to Learn</Link>
+                            </div>
                         </div>
                     </div>
                 </div>

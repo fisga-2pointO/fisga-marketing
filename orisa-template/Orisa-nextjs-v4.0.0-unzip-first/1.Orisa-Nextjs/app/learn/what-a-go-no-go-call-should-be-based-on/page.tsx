@@ -56,6 +56,16 @@ export default function GoNoGoArticlePage() {
                             <p className="fz-font-lg neutral-900 mb-0">
                                 None of this is about slowing the decision down. It is about walking into the meeting with the demand question already answered, so the deadline decides when to act, not whether the idea was ever going to work. Read a real feasibility call in the <Link href="/case-studies">case studies</Link>, or <Link href="/contact">get in touch</Link> before your next one.
                             </p>
+
+                            <div className="d-flex flex-wrap align-items-center gap-4 mt-60 pt-50" style={{ borderTop: "1px solid var(--at-neutral-100)" }}>
+                                <Link href="/contact" className="at-btn">
+                                    <span>
+                                        <span className="text-1">Talk to us about your call</span>
+                                        <span className="text-2">Talk to us about your call</span>
+                                    </span>
+                                </Link>
+                                <Link href="/learn" className="fw-600 neutral-900">&larr; Back to Learn</Link>
+                            </div>
                         </div>
                     </div>
                 </div>

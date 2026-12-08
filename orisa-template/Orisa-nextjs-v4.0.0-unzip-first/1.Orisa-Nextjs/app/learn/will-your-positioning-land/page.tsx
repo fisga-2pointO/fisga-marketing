@@ -56,6 +56,16 @@ export default function PositioningArticlePage() {
                             <p className="fz-font-lg neutral-900 mb-0">
                                 A tested claim is a brief, not a finished ad. Hand the creative team the winning angle, the segment it won with, and the reasoning behind it, and let them build the execution from there, rather than testing a finished campaign only after it is already built. Read a real positioning test in the <Link href="/case-studies">case studies</Link>, or <Link href="/contact">get in touch</Link> before your next creative round.
                             </p>
+
+                            <div className="d-flex flex-wrap align-items-center gap-4 mt-60 pt-50" style={{ borderTop: "1px solid var(--at-neutral-100)" }}>
+                                <Link href="/contact" className="at-btn">
+                                    <span>
+                                        <span className="text-1">Talk to us about your positioning</span>
+                                        <span className="text-2">Talk to us about your positioning</span>
+                                    </span>
+                                </Link>
+                                <Link href="/learn" className="fw-600 neutral-900">&larr; Back to Learn</Link>
+                            </div>
                         </div>
                     </div>
                 </div>

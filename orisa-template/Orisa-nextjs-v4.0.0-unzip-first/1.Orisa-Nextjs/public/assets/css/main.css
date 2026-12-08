@@ -21180,6 +21180,9 @@ input.footer-15__form-input:focus {
 .sec-5-home-7__acc-btn.collapsed {
   background: var(--at-neutral-0, #fefefe);
 }
+.sec-5-home-7__acc-btn.collapsed:hover {
+  background: var(--at-neutral-50, #f5f5f5);
+}
 .sec-5-home-7__acc-title {
   flex: 1 1 auto;
   text-align: left;
@@ -21190,9 +21193,16 @@ input.footer-15__form-input:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 12px;
-  height: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--at-neutral-100, #dfdfdf);
   color: var(--at-neutral-950, #0f0f0f);
+  transition: background 0.3s ease;
+}
+.sec-5-home-7__acc-btn:hover .sec-5-home-7__acc-toggle,
+.sec-5-home-7__acc-btn:not(.collapsed) .sec-5-home-7__acc-toggle {
+  background: var(--at-theme-primary);
 }
 .sec-5-home-7__acc-plus {
   display: block;

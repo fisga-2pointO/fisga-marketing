@@ -56,6 +56,16 @@ export default function PricingArticlePage() {
                             <p className="fz-font-lg neutral-900 mb-0">
                                 A modeled range is built to narrow a pricing decision quickly, not to replace primary research when a single number carries regulatory, safety, or multi-million-dollar weight. For calls at that scale, use a study like this to narrow the field to a short list of prices, then validate the finalists with real respondents before you commit. For most launch and repricing decisions, the range itself is the answer. See a real example in the <Link href="/case-studies">case studies</Link>, or <Link href="/contact">get in touch</Link> to talk through yours.
                             </p>
+
+                            <div className="d-flex flex-wrap align-items-center gap-4 mt-60 pt-50" style={{ borderTop: "1px solid var(--at-neutral-100)" }}>
+                                <Link href="/contact" className="at-btn">
+                                    <span>
+                                        <span className="text-1">Talk to us about your pricing</span>
+                                        <span className="text-2">Talk to us about your pricing</span>
+                                    </span>
+                                </Link>
+                                <Link href="/learn" className="fw-600 neutral-900">&larr; Back to Learn</Link>
+                            </div>
                         </div>
                     </div>
                 </div>

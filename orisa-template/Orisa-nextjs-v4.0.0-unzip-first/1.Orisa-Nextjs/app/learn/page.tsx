@@ -42,9 +42,12 @@ export default function LearnPage() {
                                     <h2 className="h4 mb-3">
                                         <Link href={article.href} className="neutral-900">{article.title}</Link>
                                     </h2>
-                                    <p className="fz-font-lg neutral-900 mb-3">{article.dek}</p>
-                                    <Link href={article.href} className="fw-600" style={{ color: "var(--at-theme-primary-dark, var(--at-theme-primary))" }}>
-                                        Read the full breakdown &rarr;
+                                    <p className="fz-font-lg neutral-900 mb-4">{article.dek}</p>
+                                    <Link href={article.href} className="at-btn btn-sm">
+                                        <span>
+                                            <span className="text-1">Read the full breakdown</span>
+                                            <span className="text-2">Read the full breakdown</span>
+                                        </span>
                                     </Link>
                                 </div>
                             ))}
