@@ -53,16 +53,19 @@ export default function EdContactPageEs() {
         <div className="ed-card bg-neutral-950">
             <div className="ed-card__dots" aria-hidden="true" />
             <div className="ed-card__inner">
-                <a href="/es" className="ed-card__logo" aria-label="Inicio de Fisga">
-                    <Image
-                        width={1384}
-                        height={471}
-                        src="/assets/imgs/template/logo/fisga-logo-white-dot.png"
-                        alt="Fisga"
-                        priority
-                        style={{ width: "148px", height: "auto" }}
-                    />
-                </a>
+                <div className="ed-card__top reveal">
+                    <a href="/es" className="ed-card__logo" aria-label="Inicio de Fisga">
+                        <Image
+                            width={1384}
+                            height={471}
+                            src="/assets/imgs/template/logo/fisga-logo-white-dot.png"
+                            alt="Fisga"
+                            priority
+                            style={{ width: "148px", height: "auto" }}
+                        />
+                    </a>
+                    <a href="/ed" hrefLang="en" lang="en" className="ed-card__lang">English</a>
+                </div>
 
                 <h1 className="ed-card__name reveal" style={{ animationDelay: ".08s" }}>Eduardo Henriques</h1>
                 <p className="ed-card__role reveal" style={{ animationDelay: ".16s" }}>Fundador y CEO, Fisga</p>
@@ -121,9 +124,30 @@ export default function EdContactPageEs() {
                     flex-direction: column;
                     align-items: flex-start;
                 }
+                .ed-card__top {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    width: 100%;
+                    margin-bottom: 40px;
+                }
                 .ed-card__logo {
                     display: block;
-                    margin-bottom: 40px;
+                }
+                .ed-card__lang {
+                    font-family: var(--at-ff-body);
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: var(--at-neutral-0);
+                    opacity: 0.7;
+                    text-decoration: none;
+                    border: 1px solid rgba(255, 255, 255, 0.24);
+                    border-radius: 50px;
+                    padding: 6px 14px;
+                }
+                .ed-card__lang:hover {
+                    opacity: 1;
+                    border-color: rgba(255, 255, 255, 0.4);
                 }
                 .ed-card__name {
                     font-family: var(--at-ff-heading);
