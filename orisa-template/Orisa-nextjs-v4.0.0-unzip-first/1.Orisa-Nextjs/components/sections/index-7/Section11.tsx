@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
     {
         id: "Sec11Q2",
         q: "How fast is a study?",
-        a: "Minutes.",
+        a: "Between 15 and 79 minutes, depending on the study type and how many segments it covers. Either way, you get an answer today, not in six weeks.",
         expanded: false,
     },
     {
