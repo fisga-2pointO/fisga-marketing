@@ -1,4 +1,5 @@
 import Layout from "@/components/layout/Layout";
+import { caseStudyBreadcrumbs } from "@/data/case-studies";
 import CaseStudyHero from "@/components/sections/case-study/CaseStudyHero";
 import SummaryBar from "@/components/sections/case-study/SummaryBar";
 import TwoColSection from "@/components/sections/case-study/TwoColSection";
@@ -22,7 +23,7 @@ export const metadata = {
 
 export default function CardDialCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/concept-testing-card-dial-rewards">
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/concept-testing-card-dial-rewards" breadcrumbs={caseStudyBreadcrumbs("en", "/case-studies/concept-testing-card-dial-rewards")}>
             <CaseStudyHero
                 category="Concept Testing &middot; Fintech"
                 date="June 6, 2026"

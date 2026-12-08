@@ -5,6 +5,17 @@ export interface LearnArticleSummary {
     dek: string;
 }
 
+export function learnArticleBreadcrumbs(locale: "en" | "es", href: string) {
+    const list = locale === "es" ? LEARN_ARTICLES_ES : LEARN_ARTICLES;
+    const entry = list.find((item) => item.href === href);
+    const base = locale === "es" ? "https://fisga.co/es" : "https://fisga.co";
+    return [
+        { name: locale === "es" ? "Inicio" : "Home", url: locale === "es" ? "https://fisga.co/es" : "https://fisga.co/" },
+        { name: locale === "es" ? "Aprende" : "Learn", url: `${base}/learn` },
+        { name: entry?.title ?? "", url: `https://fisga.co${href}` },
+    ];
+}
+
 export const LEARN_ARTICLES: LearnArticleSummary[] = [
     {
         href: "/learn/pricing-a-new-product-without-guessing",

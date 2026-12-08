@@ -1,4 +1,5 @@
 import Layout from "@/components/layout/Layout";
+import { caseStudyBreadcrumbs } from "@/data/case-studies";
 import CaseStudyHero from "@/components/sections/case-study/CaseStudyHero";
 import SummaryBar from "@/components/sections/case-study/SummaryBar";
 import TwoColSection from "@/components/sections/case-study/TwoColSection";
@@ -22,7 +23,7 @@ export const metadata = {
 
 export default function EinstiegCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/go-to-market-pricing-porsche-912">
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/go-to-market-pricing-porsche-912" breadcrumbs={caseStudyBreadcrumbs("en", "/case-studies/go-to-market-pricing-porsche-912")}>
             <CaseStudyHero
                 category="Decision Intelligence &middot; Feasibility Study &middot; Automotive"
                 date="June 6, 2026"

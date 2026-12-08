@@ -1,4 +1,5 @@
 import Layout from "@/components/layout/Layout";
+import { caseStudyBreadcrumbs } from "@/data/case-studies";
 import CaseStudyHero from "@/components/sections/case-study/CaseStudyHero";
 import SummaryBar from "@/components/sections/case-study/SummaryBar";
 import TwoColSection from "@/components/sections/case-study/TwoColSection";
@@ -24,7 +25,7 @@ export const metadata = {
 
 export default function MeridianScienceCenterCaseStudyEs() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="es" altHref="/case-studies/concept-testing-nhmu-traveling-exhibition">
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="es" altHref="/case-studies/concept-testing-nhmu-traveling-exhibition" breadcrumbs={caseStudyBreadcrumbs("es", "/es/case-studies/concept-testing-nhmu-traveling-exhibition")}>
             <CaseStudyHero
                 locale="es"
                 category="Prueba de Concepto &middot; Institución Cultural"

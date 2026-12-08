@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Layout from "@/components/layout/Layout";
+import { learnArticleBreadcrumbs } from "@/data/learn-articles";
 import RevealText from "@/components/effects/RevealText";
 
 export const metadata = {
@@ -13,7 +14,7 @@ export const metadata = {
 
 export default function LaunchTimingArticlePage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/learn/when-to-launch">
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/learn/when-to-launch" breadcrumbs={learnArticleBreadcrumbs("en", "/learn/when-to-launch")}>
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Learn &middot; Launch Timing</p>

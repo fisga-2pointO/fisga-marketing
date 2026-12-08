@@ -1,4 +1,5 @@
 import Layout from "@/components/layout/Layout";
+import { caseStudyBreadcrumbs } from "@/data/case-studies";
 import CaseStudyHero from "@/components/sections/case-study/CaseStudyHero";
 import SummaryBar from "@/components/sections/case-study/SummaryBar";
 import TwoColSection from "@/components/sections/case-study/TwoColSection";
@@ -22,7 +23,7 @@ export const metadata = {
 
 export default function ElectroDogCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/cpg-segmentation-electrodog-usa">
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/cpg-segmentation-electrodog-usa" breadcrumbs={caseStudyBreadcrumbs("en", "/case-studies/cpg-segmentation-electrodog-usa")}>
             <CaseStudyHero
                 category="Consumer Segmentation &middot; Pet CPG"
                 date="June 6, 2026"

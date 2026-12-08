@@ -90,6 +90,11 @@ function Footer({ style, locale, altHref }: { style?: number; locale?: "en" | "e
     return FooterComponent ? <FooterComponent locale={locale} altHref={altHref} /> : <Footer1 />;
 }
 
+interface BreadcrumbItem {
+    name: string;
+    url: string;
+}
+
 interface LayoutProps {
     children?: React.ReactNode;
     headerStyle?: number;
@@ -99,6 +104,7 @@ interface LayoutProps {
     headerProps?: HeaderProps;
     locale?: "en" | "es";
     altHref?: string;
+    breadcrumbs?: BreadcrumbItem[];
 }
 
 export default function Layout({
@@ -110,10 +116,30 @@ export default function Layout({
     headerProps,
     locale,
     altHref,
+    breadcrumbs,
 }: LayoutProps) {
     const resolvedHeaderProps = locale ? { ...headerProps, locale, altHref } : headerProps;
+    const breadcrumbSchema =
+        breadcrumbs && breadcrumbs.length > 0
+            ? {
+                  "@context": "https://schema.org",
+                  "@type": "BreadcrumbList",
+                  itemListElement: breadcrumbs.map((item, index) => ({
+                      "@type": "ListItem",
+                      position: index + 1,
+                      name: item.name,
+                      item: item.url,
+                  })),
+              }
+            : null;
     return (
         <MobileMenuCloneProvider>
+            {breadcrumbSchema && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                />
+            )}
             <ServerEffects />
             <div id="top" />
             <Header style={headerStyle} headerProps={resolvedHeaderProps} />

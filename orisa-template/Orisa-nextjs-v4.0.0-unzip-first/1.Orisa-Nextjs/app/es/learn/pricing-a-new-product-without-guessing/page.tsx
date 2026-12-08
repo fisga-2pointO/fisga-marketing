@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Layout from "@/components/layout/Layout";
+import { learnArticleBreadcrumbs } from "@/data/learn-articles";
 import RevealText from "@/components/effects/RevealText";
 
 export const metadata = {
@@ -13,7 +14,7 @@ export const metadata = {
 
 export default function PricingArticlePage() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="es" altHref="/learn/pricing-a-new-product-without-guessing">
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="es" altHref="/learn/pricing-a-new-product-without-guessing" breadcrumbs={learnArticleBreadcrumbs("es", "/es/learn/pricing-a-new-product-without-guessing")}>
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Aprende &middot; Precio</p>

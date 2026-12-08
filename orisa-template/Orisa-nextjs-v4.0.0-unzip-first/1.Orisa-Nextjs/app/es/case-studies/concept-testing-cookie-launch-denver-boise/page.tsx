@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Layout from "@/components/layout/Layout";
+import { caseStudyBreadcrumbs } from "@/data/case-studies";
 import CaseStudyHero from "@/components/sections/case-study/CaseStudyHero";
 import SummaryBar from "@/components/sections/case-study/SummaryBar";
 import TwoColSection from "@/components/sections/case-study/TwoColSection";
@@ -24,7 +25,7 @@ export const metadata = {
 
 export default function CookieLaunchCaseStudyEs() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="es" altHref="/case-studies/concept-testing-cookie-launch-denver-boise">
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="es" altHref="/case-studies/concept-testing-cookie-launch-denver-boise" breadcrumbs={caseStudyBreadcrumbs("es", "/es/case-studies/concept-testing-cookie-launch-denver-boise")}>
             <CaseStudyHero
                 locale="es"
                 category="Prueba de Concepto &middot; Alimentos Empacados"

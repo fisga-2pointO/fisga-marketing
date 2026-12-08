@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
     {
         id: "Sec11Q2",
         q: "¿Qué tan rápido es un estudio?",
-        a: "Minutos.",
+        a: "Entre 15 y 79 minutos, dependiendo del tipo de estudio y cuántos segmentos cubre. De cualquier forma, tienes una respuesta hoy, no en seis semanas.",
         expanded: false,
     },
     {

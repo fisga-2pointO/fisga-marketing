@@ -1,4 +1,5 @@
 import Layout from "@/components/layout/Layout";
+import { caseStudyBreadcrumbs } from "@/data/case-studies";
 import CaseStudyHero from "@/components/sections/case-study/CaseStudyHero";
 import SummaryBar from "@/components/sections/case-study/SummaryBar";
 import TwoColSection from "@/components/sections/case-study/TwoColSection";
@@ -21,7 +22,7 @@ export const metadata = {
 
 export default function TelehealthMembershipCaseStudy() {
     return (
-        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/concept-testing-telehealth-membership-houston-nashville">
+        <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/case-studies/concept-testing-telehealth-membership-houston-nashville" breadcrumbs={caseStudyBreadcrumbs("en", "/case-studies/concept-testing-telehealth-membership-houston-nashville")}>
             <CaseStudyHero
                 category="Concept Testing &middot; Health Membership"
                 date="October 19, 2026"
