@@ -27,9 +27,29 @@ const robotoHeading = Roboto({
     variable: "--at-ff-heading",
 });
 
+const SITE_TITLE = "Fisga: Pricing, Positioning & Market Research in Minutes";
+const SITE_DESCRIPTION = "Decision intelligence for CPG brands, grounded in federal data.";
+const OG_IMAGE = "/assets/imgs/og/fisga-og-image.png";
+
 export const metadata: Metadata = {
-    title: "Fisga: Pricing, Positioning & Market Research in Minutes",
-    description: "Decision intelligence for CPG brands, grounded in federal data.",
+    metadataBase: new URL("https://fisga.co"),
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    openGraph: {
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        url: "https://fisga.co",
+        siteName: "Fisga",
+        type: "website",
+        locale: "en_US",
+        images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Fisga: decision intelligence for CPG brands" }],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        images: [OG_IMAGE],
+    },
 };
 
 const ORGANIZATION_SCHEMA = {
@@ -40,6 +60,16 @@ const ORGANIZATION_SCHEMA = {
     logo: "https://fisga.co/assets/imgs/template/logo/fisga-logo-dark-dot.png",
     description: "Decision intelligence platform for CPG brands, grounded in federal data.",
     sameAs: ["https://www.linkedin.com/company/fisga-ai-insights/"],
+};
+
+const WEBSITE_SCHEMA = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Fisga",
+    url: "https://fisga.co",
+    description: SITE_DESCRIPTION,
+    publisher: { "@type": "Organization", name: "Fisga" },
+    inLanguage: ["en", "es"],
 };
 
 export const viewport: Viewport = {
@@ -70,6 +100,10 @@ export default function RootLayout({
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
+                />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }}
                 />
             </head>
             <body className={`${robotoBody.variable} ${robotoHeading.variable}`}>

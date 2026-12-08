@@ -1,0 +1,7 @@
+# This is a fully static multi-page export (output: 'export' in next.config),
+# not a client-side-routed single-page app. Railway's build system auto-detects
+# Next.js static exports as an SPA and falls back to index.html for any
+# unmatched path, which makes every broken/mistyped URL quietly return the
+# homepage with a 200 instead of a real 404. Disabling that fallback lets
+# Caddy serve the actual generated 404.html with a real 404 status.
+index_fallback: false

@@ -17,8 +17,11 @@ export default function EarlyAccessPage() {
     }, [router]);
 
     return (
-        <p style={{ padding: 60, textAlign: "center" }}>
-            Redirigiendo a <Link href="/es/contact">Contacto</Link>&hellip;
-        </p>
+        <>
+            <link rel="canonical" href="https://fisga.co/es/contact" />
+            <p style={{ padding: 60, textAlign: "center" }}>
+                Redirigiendo a <Link href="/es/contact">Contacto</Link>&hellip;
+            </p>
+        </>
     );
 }
