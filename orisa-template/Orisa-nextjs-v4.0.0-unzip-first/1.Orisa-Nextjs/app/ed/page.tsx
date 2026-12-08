@@ -5,7 +5,10 @@ export const metadata: Metadata = {
     title: "Eduardo Henriques · Fisga",
     description: "Save Eduardo Henriques' contact, book a call, or follow Fisga.",
     robots: { index: false, follow: true },
-    alternates: { canonical: "https://www.fisga.co/ed" },
+    alternates: {
+        canonical: "https://www.fisga.co/ed",
+        languages: { en: "https://www.fisga.co/ed", es: "https://www.fisga.co/es/ed" },
+    },
     openGraph: {
         title: "Eduardo Henriques · Fisga",
         description: "Save Eduardo Henriques' contact, book a call, or follow Fisga.",
