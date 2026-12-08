@@ -43,9 +43,13 @@
 	# byte-range support (videos, large downloads), so this only strips Range
 	# on requests that aren't for a recognized static asset extension.
 	@htmlPages {
-		not path *.css *.js *.mjs *.png *.jpg *.jpeg *.gif *.svg *.webp *.ico *.woff *.woff2 *.ttf *.mp4 *.json *.xml *.txt *.map *.pdf
+		not path *.css *.js *.mjs *.png *.jpg *.jpeg *.gif *.svg *.webp *.ico *.woff *.woff2 *.ttf *.mp4 *.json *.xml *.txt *.map *.pdf *.vcf
 	}
 	request_header @htmlPages -Range
+
+	# So Safari/Chrome offer to add it as a contact instead of downloading plain text.
+	@vcf path *.vcf
+	header @vcf Content-Type "text/vcard"
 
 	# Handle static files
 	file_server {
