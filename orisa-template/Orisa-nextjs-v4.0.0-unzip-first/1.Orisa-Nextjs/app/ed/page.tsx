@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata, Viewport } from "next";
+import EmailButton from "./EmailButton";
 
 export const metadata: Metadata = {
     title: "Eduardo Henriques · Fisga",
@@ -36,16 +37,17 @@ export const viewport: Viewport = {
 };
 
 const LINKS = [
-    { label: "Save my contact", href: "/ed/ed.vcf", primary: true },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/henriqueseduardo/", external: true },
-    { label: "Fisga website", href: "/" },
+    { type: "link" as const, label: "Save my contact", href: "/ed/ed.vcf", primary: true },
+    { type: "link" as const, label: "LinkedIn", href: "https://www.linkedin.com/in/henriqueseduardo/", external: true },
+    { type: "link" as const, label: "Fisga website", href: "/" },
     {
+        type: "link" as const,
         label: "Building Fisga newsletter",
         href: "https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7508622648260706304",
         external: true,
     },
-    { label: "Email ed@fisga.co", href: "mailto:ed@fisga.co" },
-    { label: "Book a call", href: "https://koalendar.com/e/meet-with-fisga", external: true },
+    { type: "email" as const, label: "Email me" },
+    { type: "link" as const, label: "Book a call", href: "https://koalendar.com/e/meet-with-fisga", external: true },
 ];
 
 export default function EdContactPage() {
@@ -75,18 +77,25 @@ export default function EdContactPage() {
                 <p className="ed-card__tagline reveal" style={{ animationDelay: ".24s" }}>Know before you spend.</p>
 
                 <div className="ed-card__actions">
-                    {LINKS.map((link, i) => (
-                        <a
-                            key={link.href}
-                            href={link.href}
-                            target={link.external ? "_blank" : undefined}
-                            rel={link.external ? "noopener" : undefined}
-                            className={`at-btn ed-card__btn reveal ${link.primary ? "ed-card__btn--primary" : ""}`}
-                            style={{ animationDelay: `${0.32 + i * 0.08}s` }}
-                        >
-                            {link.label}
-                        </a>
-                    ))}
+                    {LINKS.map((link, i) => {
+                        const className = `at-btn ed-card__btn reveal ${"primary" in link && link.primary ? "ed-card__btn--primary" : ""}`;
+                        const style = { animationDelay: `${0.32 + i * 0.08}s` };
+                        if (link.type === "email") {
+                            return <EmailButton key="email" label={link.label} className={className} style={style} />;
+                        }
+                        return (
+                            <a
+                                key={link.href}
+                                href={link.href}
+                                target={link.external ? "_blank" : undefined}
+                                rel={link.external ? "noopener" : undefined}
+                                className={className}
+                                style={style}
+                            >
+                                {link.label}
+                            </a>
+                        );
+                    })}
                 </div>
             </div>
 
@@ -199,6 +208,8 @@ export default function EdContactPage() {
                     text-transform: none;
                     border: 1px solid rgba(255, 255, 255, 0.16);
                     background-color: rgba(255, 255, 255, 0.04);
+                    font-family: inherit;
+                    cursor: pointer;
                 }
                 .ed-card__btn:hover {
                     background-color: rgba(255, 255, 255, 0.08);
