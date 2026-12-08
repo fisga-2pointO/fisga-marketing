@@ -21324,6 +21324,7 @@ input.footer-15__form-input:focus {
 }
 .sec-6-home-7__chip:hover {
   background: var(--at-theme-primary);
+  color: var(--at-neutral-950, #0f0f0f);
   transform: translateX(4px);
 }
 .sec-6-home-7__chip--1 {
