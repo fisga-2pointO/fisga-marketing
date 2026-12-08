@@ -43,7 +43,7 @@ export default function MainMenuServer({
     altHref?: string;
 }) {
     const links = NAV_LINKS[locale];
-    const switchLabel = locale === "en" ? "ES" : "EN";
+    const switchLabel = locale === "en" ? "Español" : "English";
     const switchHref = altHref ?? (locale === "en" ? "/es" : "/");
     const switchTargetLocale: Locale = locale === "en" ? "es" : "en";
 

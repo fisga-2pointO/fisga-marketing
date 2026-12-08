@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 type ScrollSmootherInstance = { kill?: () => void; scrollTo?: (target: string | Element, smooth?: boolean, position?: string) => void };
 type TimelineInstance = { kill?: () => void };
@@ -20,6 +21,7 @@ export default function SmoothScrollEffect() {
   const scrollSmootherRef = useRef<ScrollSmootherInstance | null>(null);
   const footerTimelineRef = useRef<TimelineInstance | null>(null);
   const resizeObserverRef = useRef<ResizeObserver | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (initialized.current) return;
@@ -161,6 +163,38 @@ export default function SmoothScrollEffect() {
       initialized.current = false;
     };
   }, []);
+
+  // SmoothScrollEffect mounts once at the root layout and never remounts on
+  // client-side route changes, so the hash-scroll handling in init() above
+  // (which only runs on the very first load) misses every Link navigation
+  // that lands on a hash from another page. Re-run it here on every pathname
+  // change, once ScrollSmoother is up, using the same persisted instance.
+  useEffect(() => {
+    if (!initialized.current || !window.location.hash) return;
+
+    let mounted = true;
+    const id = window.location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const raf = requestAnimationFrame(() => {
+      if (!mounted) return;
+      import("gsap/ScrollTrigger").then(({ default: ScrollTrigger }) => {
+        if (!mounted) return;
+        ScrollTrigger.refresh();
+        if (scrollSmootherRef.current?.scrollTo) {
+          scrollSmootherRef.current.scrollTo(target, true, "top top");
+        } else {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    return () => {
+      mounted = false;
+      cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
 
   return null;
 }
