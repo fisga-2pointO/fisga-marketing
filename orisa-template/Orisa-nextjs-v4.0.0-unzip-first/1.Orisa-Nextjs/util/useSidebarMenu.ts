@@ -83,6 +83,19 @@ const useSidebarMenu = () => {
       btn.addEventListener('click', handleCloseOffcanvas2);
     });
 
+    // Close the offcanvas before a nav link navigates. Without this, the
+    // "opened"/"apply" classes (set outside React) survive client-side
+    // route changes and leave the full-viewport overlay blocking clicks
+    // on every later page.
+    const handleNavLinkClick = (e: Event) => {
+      const link = (e.target as HTMLElement).closest('a');
+      if (!link || link.closest('.has-dropdown')) return;
+      closeOffcanvas();
+      closeOffcanvas2();
+    };
+    atOffcanvas?.addEventListener('click', handleNavLinkClick);
+    offcanvas2Area?.addEventListener('click', handleNavLinkClick);
+
     // Toggle submenu for collapse-toggle items
     document.querySelectorAll('.sidebar-nav .collapse-toggle').forEach((toggle) => {
       toggle.addEventListener('click', (e: Event) => {
@@ -132,6 +145,8 @@ const useSidebarMenu = () => {
       if (offcanvas2CloseTimeout) clearTimeout(offcanvas2CloseTimeout);
       hamburgerOpenBtn?.removeEventListener('click', handleOpenOffcanvas2);
       hamburgerCloseBtns.forEach((btn) => btn.removeEventListener('click', handleCloseOffcanvas2));
+      atOffcanvas?.removeEventListener('click', handleNavLinkClick);
+      offcanvas2Area?.removeEventListener('click', handleNavLinkClick);
       if (menuBar) {
         const newMenuBar = menuBar.cloneNode(true);
         if (menuBar.parentNode) menuBar.parentNode.replaceChild(newMenuBar, menuBar);

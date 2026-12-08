@@ -1,8 +1,8 @@
 # Fisga
 
-> Fisga is a decision intelligence platform for CPG brands, the agencies that serve them, and Mexican brands entering the US. It answers pricing, positioning, feasibility, concept testing and segmentation questions in minutes, grounded in ground truth data. Fisga is based in Salt Lake City, Utah, and was founded by Eduardo Henriques.
+> Fisga is a decision intelligence platform for CPG brands, the agencies that serve them, and Mexican brands entering the US. It answers pricing, positioning, feasibility, concept testing and segmentation questions in minutes, grounded in federal data. Fisga is based in Salt Lake City, Utah, and was founded by Eduardo Henriques.
 
-Every Fisga finding traces to ground truth data: household, spending, labor and health data, not a live survey. Studies run in minutes, not months. Contact: hello@fisga.co.
+Every Fisga finding traces to federal data: household, spending, labor and health data, not a live survey. Studies run in minutes, not months. Contact: hello@fisga.co.
 
 ## Start here
 
@@ -26,4 +26,4 @@ Every Fisga finding traces to ground truth data: household, spending, labor and 
 
 ## Optional
 
-- [Request early access](https://www.fisga.co/early-access): Request early access to Fisga, the decision intelligence platform that answers pricing, positioning and market entry questions in minutes, grounded in ground truth data.
+- [Request early access](https://www.fisga.co/early-access): Request early access to Fisga, the decision intelligence platform that answers pricing, positioning and market entry questions in minutes, grounded in federal data.
