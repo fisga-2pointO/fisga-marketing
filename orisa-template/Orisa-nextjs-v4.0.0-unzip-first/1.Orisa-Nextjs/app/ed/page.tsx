@@ -1,0 +1,190 @@
+import Image from "next/image";
+import type { Metadata, Viewport } from "next";
+
+export const metadata: Metadata = {
+    title: "Eduardo Henriques · Fisga",
+    description: "Save Eduardo Henriques' contact, book a call, or follow Fisga.",
+    robots: { index: false, follow: true },
+    alternates: { canonical: "https://www.fisga.co/ed" },
+    openGraph: {
+        title: "Eduardo Henriques · Fisga",
+        description: "Save Eduardo Henriques' contact, book a call, or follow Fisga.",
+        url: "https://www.fisga.co/ed",
+        type: "profile",
+        images: [
+            {
+                url: "https://www.fisga.co/assets/imgs/pages/about/eduardo-henriques.jpg",
+                width: 1200,
+                height: 896,
+                alt: "Eduardo Henriques",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Eduardo Henriques · Fisga",
+        description: "Save Eduardo Henriques' contact, book a call, or follow Fisga.",
+        images: ["https://www.fisga.co/assets/imgs/pages/about/eduardo-henriques.jpg"],
+    },
+};
+
+export const viewport: Viewport = {
+    themeColor: "#0F0F0F",
+};
+
+const LINKS = [
+    { label: "Save my contact", href: "/ed/ed.vcf", primary: true },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/henriqueseduardo/", external: true },
+    { label: "Fisga website", href: "/" },
+    {
+        label: "Building Fisga newsletter",
+        href: "https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7508622648260706304",
+        external: true,
+    },
+    { label: "Email ed@fisga.co", href: "mailto:ed@fisga.co" },
+    { label: "Book a call", href: "https://koalendar.com/e/meet-with-fisga", external: true },
+];
+
+export default function EdContactPage() {
+    return (
+        <div className="ed-card bg-neutral-950">
+            <div className="ed-card__dots" aria-hidden="true" />
+            <div className="ed-card__inner">
+                <a href="/" className="ed-card__logo" aria-label="Fisga home">
+                    <Image
+                        width={1384}
+                        height={471}
+                        src="/assets/imgs/template/logo/fisga-logo-white-dot.png"
+                        alt="Fisga"
+                        priority
+                        style={{ width: "148px", height: "auto" }}
+                    />
+                </a>
+
+                <h1 className="ed-card__name reveal" style={{ animationDelay: ".08s" }}>Eduardo Henriques</h1>
+                <p className="ed-card__role reveal" style={{ animationDelay: ".16s" }}>Founder &amp; CEO, Fisga</p>
+                <p className="ed-card__tagline reveal" style={{ animationDelay: ".24s" }}>Know before you spend.</p>
+
+                <div className="ed-card__actions">
+                    {LINKS.map((link, i) => (
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            target={link.external ? "_blank" : undefined}
+                            rel={link.external ? "noopener" : undefined}
+                            className={`at-btn ed-card__btn reveal ${link.primary ? "ed-card__btn--primary" : ""}`}
+                            style={{ animationDelay: `${0.32 + i * 0.08}s` }}
+                        >
+                            {link.label}
+                        </a>
+                    ))}
+                </div>
+            </div>
+
+            <style>{`
+                .ed-card {
+                    position: relative;
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 32px 20px;
+                    overflow: hidden;
+                }
+                .ed-card__dots {
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    width: min(58vw, 260px);
+                    height: min(58vw, 260px);
+                    background-image: radial-gradient(var(--at-theme-primary) 1.5px, transparent 1.5px);
+                    background-size: 22px 22px;
+                    -webkit-mask-image: radial-gradient(circle at top right, rgba(0, 0, 0, .45) 0%, transparent 65%);
+                    mask-image: radial-gradient(circle at top right, rgba(0, 0, 0, .45) 0%, transparent 65%);
+                    pointer-events: none;
+                }
+                @media (min-width: 480px) {
+                    .ed-card__dots {
+                        width: min(45vw, 420px);
+                        height: min(45vw, 420px);
+                    }
+                }
+                .ed-card__inner {
+                    position: relative;
+                    z-index: 1;
+                    width: 100%;
+                    max-width: 420px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+                .ed-card__logo {
+                    display: block;
+                    margin-bottom: 40px;
+                }
+                .ed-card__name {
+                    font-family: var(--at-ff-heading);
+                    color: var(--at-neutral-0);
+                    font-size: clamp(28px, 7vw, 36px);
+                    font-weight: 700;
+                    letter-spacing: -0.02em;
+                    margin: 0 0 8px;
+                }
+                .ed-card__role {
+                    font-family: var(--at-ff-body);
+                    color: var(--at-neutral-0);
+                    opacity: 0.8;
+                    font-size: 17px;
+                    margin: 0 0 4px;
+                }
+                .ed-card__tagline {
+                    font-family: var(--at-ff-body);
+                    color: var(--at-theme-primary);
+                    font-size: 15px;
+                    font-weight: 600;
+                    margin: 0 0 32px;
+                }
+                .ed-card__actions {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                    width: 100%;
+                }
+                .ed-card__btn {
+                    width: 100%;
+                    text-align: center;
+                    text-decoration: none;
+                    text-transform: none;
+                    border: 1px solid rgba(255, 255, 255, 0.16);
+                    background-color: rgba(255, 255, 255, 0.04);
+                }
+                .ed-card__btn:hover {
+                    background-color: rgba(255, 255, 255, 0.08);
+                }
+                .ed-card__btn--primary {
+                    background-color: var(--at-theme-primary);
+                    color: var(--at-neutral-950);
+                    border-color: var(--at-theme-primary);
+                }
+                .ed-card__btn--primary:hover {
+                    background-color: var(--at-theme-primary);
+                    opacity: 0.88;
+                    color: var(--at-neutral-950);
+                }
+                @media (prefers-reduced-motion: no-preference) {
+                    .reveal {
+                        opacity: 0;
+                        transform: translateY(10px);
+                        animation: edIn .5s ease forwards;
+                    }
+                }
+                @keyframes edIn {
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            `}</style>
+        </div>
+    );
+}
