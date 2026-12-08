@@ -136,9 +136,32 @@ const CATEGORIES: FaqCategory[] = [
     },
 ];
 
+const FAQ_PLAIN_TEXT_OVERRIDES: Record<string, string> = {
+    a3: "Traditional market research firms typically take six to eight weeks and cost $30K–$80K per study. Fisga delivers comparable consumer insight in minutes using federally grounded data. No panel recruitment, no fieldwork, no waiting. See how Fisga works and its limits at https://fisga.co/methodology.",
+};
+
+const FAQ_PAGE_SCHEMA = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: CATEGORIES.flatMap((cat) =>
+        cat.items.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: FAQ_PLAIN_TEXT_OVERRIDES[item.id] ?? (item.a as string),
+            },
+        }))
+    ),
+};
+
 export default function FaqPage() {
     return (
         <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="en" altHref="/es/faq">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_PAGE_SCHEMA) }}
+            />
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Common Questions</p>

@@ -48,9 +48,30 @@ const FAQ_ITEMS = [
     },
 ];
 
+const FAQ_PLAIN_TEXT_OVERRIDES: Record<string, string> = {
+    Sec11Q4: "Between 70 and 80%, measured against known results. Fisga is built to show direction and risk, not a single exact number. See how Fisga works and its limits at https://fisga.co/methodology.",
+};
+
+const FAQ_PAGE_SCHEMA = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+            "@type": "Answer",
+            text: FAQ_PLAIN_TEXT_OVERRIDES[item.id] ?? item.a,
+        },
+    })),
+};
+
 export default function Section11() {
     return (
         <div id="faq" className="sec-11-home-7 pt-120 pb-120">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_PAGE_SCHEMA) }}
+            />
             <div className="container-2200 px-lg-5 px-3">
                 <div className="row align-items-start g-4 g-xl-5">
                     <div className="col-xl-5 col-lg-6 col-12">

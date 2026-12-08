@@ -136,9 +136,32 @@ const CATEGORIES: FaqCategory[] = [
     },
 ];
 
+const FAQ_PLAIN_TEXT_OVERRIDES: Record<string, string> = {
+    a3: "Las firmas tradicionales de investigación de mercado típicamente toman de seis a ocho semanas y cuestan entre $30,000 y $80,000 por estudio. Fisga entrega una visión del consumidor comparable en minutos usando datos fundamentados en fuentes federales. Sin reclutamiento de paneles, sin trabajo de campo, sin esperar. Mira cómo funciona Fisga y sus límites en https://fisga.co/es/methodology.",
+};
+
+const FAQ_PAGE_SCHEMA = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: CATEGORIES.flatMap((cat) =>
+        cat.items.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: FAQ_PLAIN_TEXT_OVERRIDES[item.id] ?? (item.a as string),
+            },
+        }))
+    ),
+};
+
 export default function FaqPage() {
     return (
         <Layout headerStyle={7} footerStyle={7} headerProps={{ forceLogo: "white" }} locale="es" altHref="/faq">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_PAGE_SCHEMA) }}
+            />
             <div className="cs-hero bg-neutral-950 pt-160 pb-100">
                 <div className="container-2200 px-lg-5 px-3">
                     <p className="cs-eyebrow text-uppercase mb-4">Preguntas Comunes</p>

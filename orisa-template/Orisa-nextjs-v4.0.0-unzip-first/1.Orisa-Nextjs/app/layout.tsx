@@ -32,6 +32,16 @@ export const metadata: Metadata = {
     description: "Decision intelligence for CPG brands, grounded in federal data.",
 };
 
+const ORGANIZATION_SCHEMA = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Fisga",
+    url: "https://fisga.co",
+    logo: "https://fisga.co/assets/imgs/template/logo/fisga-logo-dark-dot.png",
+    description: "Decision intelligence platform for CPG brands, grounded in federal data.",
+    sameAs: ["https://www.linkedin.com/company/fisga-ai-insights/"],
+};
+
 export const viewport: Viewport = {
     colorScheme: "light",
 };
@@ -57,6 +67,10 @@ export default function RootLayout({
                 {/* Blocking theme init before paint; App Router has no pages/_document for beforeInteractive Script */}
                 {/* eslint-disable-next-line @next/next/no-sync-scripts */}
                 <script src="/scripts/theme-init.js" />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
+                />
             </head>
             <body className={`${robotoBody.variable} ${robotoHeading.variable}`}>
                 <div className="px-blur-bottom"></div>
