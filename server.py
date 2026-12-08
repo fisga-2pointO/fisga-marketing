@@ -1,9 +1,13 @@
 import http.server
+import mimetypes
 import socketserver
 import os
 
 PORT = int(os.environ.get("PORT", 8080))
 SITE = "https://www.fisga.co"
+
+# So Safari/Chrome offer to add it as a contact instead of downloading plain text.
+mimetypes.add_type("text/vcard", ".vcf")
 
 # Permanent redirects: old address → new address
 REDIRECTS = {
@@ -18,7 +22,7 @@ REDIRECTS = {
 # Only these file types are public. Source, config and SQL files are not.
 PUBLIC_EXT = {
     ".html", ".txt", ".xml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg",
-    ".ico", ".mp4", ".webm", ".css", ".js", ".woff", ".woff2", ".pdf",
+    ".ico", ".mp4", ".webm", ".css", ".js", ".woff", ".woff2", ".pdf", ".vcf",
 }
 PRIVATE_DIRS = ("/scripts/",)
 
