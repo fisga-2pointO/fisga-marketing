@@ -1,0 +1,67 @@
+# This overrides Railway/railpack's default Caddyfile for this service.
+# Based on their default Node static-site template (core/providers/node/Caddyfile.template
+# in railwayapp/railpack), with one change: Range requests are stripped on HTML/page
+# routes before file_server sees them. See the comment above the matcher below for why.
+
+{
+	admin off
+	persist_config off
+	auto_https off
+
+	log {
+		format json
+	}
+
+	servers {
+		trusted_proxies static private_ranges 100.0.0.0/8
+	}
+}
+
+:{$PORT:80} {
+	log {
+		format json
+	}
+
+	respond /health 200
+
+	# Security headers
+	header {
+		# Prevent some browsers from MIME-sniffing a response away from the declared Content-Type
+		X-Content-Type-Options "nosniff"
+		# Remove Server header
+		-Server
+	}
+
+	root * /app/out
+
+	# Link-preview bots (LinkedIn, Slack, Discord, iMessage) request only the
+	# first chunk of an HTML page, assuming metadata sits near the top. Caddy
+	# honors that Range header by default and returns 206 Partial Content,
+	# truncating the response before it ever reaches og:image/og:type -- which
+	# is exactly why LinkedIn's Post Inspector showed "No image found" and
+	# guessed the page type as "Article". Static assets still need real
+	# byte-range support (videos, large downloads), so this only strips Range
+	# on requests that aren't for a recognized static asset extension.
+	@htmlPages {
+		not path *.css *.js *.mjs *.png *.jpg *.jpeg *.gif *.svg *.webp *.ico *.woff *.woff2 *.ttf *.mp4 *.json *.xml *.txt *.map *.pdf
+	}
+	request_header @htmlPages -Range
+
+	# Handle static files
+	file_server {
+		hide .git
+		hide .env*
+	}
+
+	# Compression with more formats
+	encode {
+		gzip
+		zstd
+	}
+
+	# This is a fully static multi-page export (output: 'export'), not a
+	# client-side-routed SPA -- intentionally no trailing "/index.html"
+	# fallback for unmatched paths. That fallback is what silently served the
+	# homepage with a 200 for any broken URL before this file existed.
+	try_files {path} {path}.html {path}/index.html
+}
