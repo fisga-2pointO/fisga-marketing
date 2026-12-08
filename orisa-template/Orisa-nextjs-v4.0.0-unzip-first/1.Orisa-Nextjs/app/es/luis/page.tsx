@@ -48,7 +48,7 @@ const LINKS = [
     },
     { type: "email" as const, label: "Enviarme un correo" },
     { type: "tel" as const, label: "Llamarme" },
-    { type: "link" as const, label: "Reservar una reunión", href: "https://koalendar.com/e/meet-with-fisga", external: true },
+    { type: "link" as const, label: "Reservar una reunión", href: "https://calendly.com/ljfarfan/30-min-with-luis-1?utm_source=schedule_from_linkedin", external: true },
 ];
 
 export default function LuisContactPageEs() {
