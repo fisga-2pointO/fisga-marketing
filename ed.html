@@ -33,20 +33,15 @@ html,body{height:100%}
 body{background:var(--bg);color:#fff;font-family:var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;position:relative}
 a{color:inherit}
 
-/* Soft cloud glow, behind everything, never interactive */
+/* Particle cloud, clustered off the top-right corner, behind everything, never interactive */
 .bg-clouds{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.cloud{position:absolute;border-radius:50%}
-.cloud--1{width:520px;height:520px;top:-180px;left:-160px;background:radial-gradient(circle,rgba(235,252,114,0.09) 0%,rgba(235,252,114,0) 70%)}
-.cloud--2{width:620px;height:620px;top:22%;right:-240px;background:radial-gradient(circle,rgba(255,255,255,0.05) 0%,rgba(255,255,255,0) 70%)}
-.cloud--3{width:460px;height:460px;bottom:-200px;left:8%;background:radial-gradient(circle,rgba(235,252,114,0.06) 0%,rgba(235,252,114,0) 70%)}
+.cloud-glow{position:absolute;top:-22%;right:-28%;width:85vmax;height:85vmax;border-radius:50%;background:radial-gradient(circle,rgba(235,252,114,0.10) 0%,rgba(235,252,114,0) 68%)}
+.particle{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.9) 0%,rgba(255,255,255,0) 70%)}
+.particle.y{background:radial-gradient(circle,rgba(235,252,114,0.95) 0%,rgba(235,252,114,0) 70%)}
 @media (prefers-reduced-motion: no-preference){
-  .cloud--1{animation:drift1 34s ease-in-out infinite}
-  .cloud--2{animation:drift2 42s ease-in-out infinite}
-  .cloud--3{animation:drift3 38s ease-in-out infinite}
+  .particle{animation:pFloat 16s ease-in-out infinite}
 }
-@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,26px)}}
-@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-34px,30px)}}
-@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-20px)}}
+@keyframes pFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--tx,14px),var(--ty,10px))}}
 
 .page{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-direction:column;flex:1;width:100%}
 
@@ -87,9 +82,23 @@ a{color:inherit}
 </head>
 <body>
 <div class="bg-clouds" aria-hidden="true">
-  <span class="cloud cloud--1"></span>
-  <span class="cloud cloud--2"></span>
-  <span class="cloud cloud--3"></span>
+  <span class="cloud-glow"></span>
+  <span class="particle y" style="top:4%;right:6%;width:10px;height:10px;opacity:.55;--tx:-14px;--ty:10px;animation-duration:18s"></span>
+  <span class="particle" style="top:10%;right:14%;width:6px;height:6px;opacity:.4;--tx:10px;--ty:-12px;animation-duration:15s;animation-delay:1s"></span>
+  <span class="particle" style="top:16%;right:2%;width:14px;height:14px;opacity:.5;--tx:-16px;--ty:14px;animation-duration:20s;animation-delay:2s"></span>
+  <span class="particle" style="top:3%;right:22%;width:5px;height:5px;opacity:.35;--tx:12px;--ty:8px;animation-duration:16s;animation-delay:.5s"></span>
+  <span class="particle y" style="top:20%;right:10%;width:4px;height:4px;opacity:.3;--tx:-10px;--ty:-10px;animation-duration:19s;animation-delay:3s"></span>
+  <span class="particle" style="top:12%;right:30%;width:8px;height:8px;opacity:.3;--tx:14px;--ty:-8px;animation-duration:17s;animation-delay:1.5s"></span>
+  <span class="particle" style="top:26%;right:18%;width:6px;height:6px;opacity:.28;--tx:-12px;--ty:12px;animation-duration:21s;animation-delay:4s"></span>
+  <span class="particle" style="top:6%;right:38%;width:4px;height:4px;opacity:.22;--tx:8px;--ty:10px;animation-duration:14s;animation-delay:.8s"></span>
+  <span class="particle y" style="top:30%;right:26%;width:10px;height:10px;opacity:.3;--tx:-14px;--ty:-10px;animation-duration:22s;animation-delay:2.5s"></span>
+  <span class="particle" style="top:18%;right:44%;width:5px;height:5px;opacity:.2;--tx:10px;--ty:-8px;animation-duration:16s;animation-delay:3.5s"></span>
+  <span class="particle" style="top:34%;right:34%;width:4px;height:4px;opacity:.18;--tx:-8px;--ty:10px;animation-duration:18s;animation-delay:1s"></span>
+  <span class="particle" style="top:10%;right:50%;width:3px;height:3px;opacity:.15;--tx:10px;--ty:6px;animation-duration:20s;animation-delay:2s"></span>
+  <span class="particle" style="top:32%;right:8%;width:5px;height:5px;opacity:.25;--tx:-10px;--ty:-12px;animation-duration:15s;animation-delay:.3s"></span>
+  <span class="particle y" style="top:30%;right:46%;width:4px;height:4px;opacity:.14;--tx:8px;--ty:8px;animation-duration:19s;animation-delay:3s"></span>
+  <span class="particle" style="top:22%;right:56%;width:3px;height:3px;opacity:.12;--tx:-8px;--ty:6px;animation-duration:17s;animation-delay:1.2s"></span>
+  <span class="particle" style="top:42%;right:20%;width:3px;height:3px;opacity:.12;--tx:10px;--ty:-6px;animation-duration:21s;animation-delay:2.8s"></span>
 </div>
 <div class="page">
   <div class="top reveal" style="animation-delay:.02s">
@@ -118,13 +127,11 @@ a{color:inherit}
       <a class="btn btn-outline reveal" style="animation-delay:.38s" href="/">Fisga website</a>
       <a class="btn btn-outline reveal" style="animation-delay:.44s" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7508622648260706304" target="_blank" rel="noopener">Building Fisga newsletter</a>
       <a class="btn btn-outline reveal" style="animation-delay:.50s" href="mailto:ed@fisga.co">Email ed@fisga.co</a>
-      <a class="btn btn-outline reveal" style="animation-delay:.56s" href="tel:+17862397380">Call or text · +1 786 239 7380</a>
+      <a class="btn btn-outline reveal" style="animation-delay:.56s" href="https://www.linkedin.com/in/henriqueseduardo/" target="_blank" rel="noopener me">LinkedIn</a>
     </div>
 
     <!-- One place to add each later: fill the href and this link appears. Leave href="" to keep a link hidden. -->
     <ul class="social reveal" style="animation-delay:.62s">
-      <li><a href="https://www.linkedin.com/in/henriqueseduardo/" target="_blank" rel="noopener me">LinkedIn</a></li>
-      <li><a href="https://wa.me/17862397380" target="_blank" rel="noopener">WhatsApp</a></li>
       <!-- <li><a href="" target="_blank" rel="noopener">Substack</a></li> -->
       <!-- <li><a href="" target="_blank" rel="noopener">X</a></li> -->
     </ul>
