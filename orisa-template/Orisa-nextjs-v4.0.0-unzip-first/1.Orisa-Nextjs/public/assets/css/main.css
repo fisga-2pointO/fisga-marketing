@@ -21211,6 +21211,15 @@ input.footer-15__form-input:focus {
 .sec-5-home-7__acc-btn:not(.collapsed) .sec-5-home-7__acc-plus {
   transform: rotate(45deg);
 }
+/* Inline links inside Learn/FAQ body copy otherwise look like plain text. */
+.at-prose a:not(.at-btn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.at-prose a:not(.at-btn):hover {
+  color: var(--at-theme-primary-dark, var(--at-theme-primary));
+}
 .sec-5-home-7__acc-body {
   padding: 0 10px 0;
   border: 0;

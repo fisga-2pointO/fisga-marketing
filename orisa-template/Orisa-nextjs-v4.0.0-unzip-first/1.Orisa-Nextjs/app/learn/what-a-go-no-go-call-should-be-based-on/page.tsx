@@ -25,7 +25,7 @@ export default function GoNoGoArticlePage() {
             <div className="bg-neutral-0 pt-120 pb-120">
                 <div className="container-2200 px-lg-5 px-3">
                     <div className="row">
-                        <div className="col-lg-8 mx-auto">
+                        <div className="col-lg-8 mx-auto at-prose">
                             <div className="p-30 mb-50" style={{ background: "var(--at-neutral-50)", borderLeft: "3px solid var(--at-theme-primary)" }}>
                                 <p className="fz-font-lg neutral-900 mb-0">
                                     Most go/no-go meetings end the same way: the most confident person in the room wins, and the deadline makes the call feel final. Neither conviction nor a deadline is evidence that the idea will actually work.

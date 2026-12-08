@@ -25,7 +25,7 @@ export default function MarketEntryArticlePage() {
             <div className="bg-neutral-0 pt-120 pb-120">
                 <div className="container-2200 px-lg-5 px-3">
                     <div className="row">
-                        <div className="col-lg-8 mx-auto">
+                        <div className="col-lg-8 mx-auto at-prose">
                             <div className="p-30 mb-50" style={{ background: "var(--at-neutral-50)", borderLeft: "3px solid var(--at-theme-primary)" }}>
                                 <p className="fz-font-lg neutral-900 mb-0">
                                     The biggest market and the best first market are rarely the same place. Size tells you the ceiling. It says nothing about how hard it is to reach, or how ready that market actually is for what you&rsquo;re selling.

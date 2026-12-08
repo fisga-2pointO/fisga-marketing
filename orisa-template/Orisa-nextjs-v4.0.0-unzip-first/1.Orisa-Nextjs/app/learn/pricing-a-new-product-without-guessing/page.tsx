@@ -25,7 +25,7 @@ export default function PricingArticlePage() {
             <div className="bg-neutral-0 pt-120 pb-120">
                 <div className="container-2200 px-lg-5 px-3">
                     <div className="row">
-                        <div className="col-lg-8 mx-auto">
+                        <div className="col-lg-8 mx-auto at-prose">
                             <div className="p-30 mb-50" style={{ background: "var(--at-neutral-50)", borderLeft: "3px solid var(--at-theme-primary)" }}>
                                 <p className="fz-font-lg neutral-900 mb-0">
                                     Most new prices get set two ways: add a margin to what the product costs, or match whatever the category leader charges. Neither one asks the question that actually decides whether the price works: what will this buyer pay for this product.

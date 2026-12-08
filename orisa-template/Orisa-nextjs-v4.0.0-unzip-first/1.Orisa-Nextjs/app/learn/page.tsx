@@ -29,7 +29,7 @@ export default function LearnPage() {
             <div className="bg-neutral-0 pt-120 pb-120">
                 <div className="container-2200 px-lg-5 px-3">
                     <div className="row">
-                        <div className="col-lg-8 mx-auto">
+                        <div className="col-lg-8 mx-auto at-prose">
                             {LEARN_ARTICLES.map((article, i) => (
                                 <div
                                     key={article.href}

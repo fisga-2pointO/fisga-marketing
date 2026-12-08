@@ -153,7 +153,7 @@ export default function FaqPage() {
             <div className="bg-neutral-0 pt-120 pb-120">
                 <div className="container-2200 px-lg-5 px-3">
                     <div className="row">
-                        <div className="col-lg-8 mx-auto">
+                        <div className="col-lg-8 mx-auto at-prose">
                             {CATEGORIES.map((cat) => (
                                 <div key={cat.id} className="mb-60">
                                     <h2 className="mb-30">{cat.title}</h2>

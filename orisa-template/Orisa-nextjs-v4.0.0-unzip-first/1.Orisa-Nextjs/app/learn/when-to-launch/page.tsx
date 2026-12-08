@@ -25,7 +25,7 @@ export default function LaunchTimingArticlePage() {
             <div className="bg-neutral-0 pt-120 pb-120">
                 <div className="container-2200 px-lg-5 px-3">
                     <div className="row">
-                        <div className="col-lg-8 mx-auto">
+                        <div className="col-lg-8 mx-auto at-prose">
                             <div className="p-30 mb-50" style={{ background: "var(--at-neutral-50)", borderLeft: "3px solid var(--at-theme-primary)" }}>
                                 <p className="fz-font-lg neutral-900 mb-0">
                                     &ldquo;Is now the right time&rdquo; usually gets answered with a budget cycle or a trade show date. Those pick a date you can hit, not a date the market is actually ready for. The two can line up. Often they don&rsquo;t.
