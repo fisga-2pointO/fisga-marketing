@@ -64,7 +64,10 @@ export default function EdContactPageEs() {
                             style={{ width: "148px", height: "auto" }}
                         />
                     </a>
-                    <a href="/ed" hrefLang="en" lang="en" className="ed-card__lang">English</a>
+                    <div className="ed-card__toggle" role="group" aria-label="Idioma">
+                        <a href="/ed" hrefLang="en" lang="en" className="ed-card__toggle-seg">EN</a>
+                        <span className="ed-card__toggle-seg ed-card__toggle-seg--active">ES</span>
+                    </div>
                 </div>
 
                 <h1 className="ed-card__name reveal" style={{ animationDelay: ".08s" }}>Eduardo Henriques</h1>
@@ -134,20 +137,32 @@ export default function EdContactPageEs() {
                 .ed-card__logo {
                     display: block;
                 }
-                .ed-card__lang {
-                    font-family: var(--at-ff-body);
-                    font-size: 14px;
-                    font-weight: 600;
-                    color: var(--at-neutral-0);
-                    opacity: 0.7;
-                    text-decoration: none;
+                .ed-card__toggle {
+                    display: flex;
+                    align-items: center;
+                    gap: 2px;
                     border: 1px solid rgba(255, 255, 255, 0.24);
                     border-radius: 50px;
-                    padding: 6px 14px;
+                    padding: 3px;
                 }
-                .ed-card__lang:hover {
+                .ed-card__toggle-seg {
+                    font-family: var(--at-ff-body);
+                    font-size: 13px;
+                    font-weight: 700;
+                    letter-spacing: 0.02em;
+                    color: var(--at-neutral-0);
+                    opacity: 0.55;
+                    text-decoration: none;
+                    border-radius: 50px;
+                    padding: 5px 14px;
+                }
+                a.ed-card__toggle-seg:hover {
+                    opacity: 0.85;
+                }
+                .ed-card__toggle-seg--active {
+                    background-color: var(--at-theme-primary);
+                    color: var(--at-neutral-950);
                     opacity: 1;
-                    border-color: rgba(255, 255, 255, 0.4);
                 }
                 .ed-card__name {
                     font-family: var(--at-ff-heading);
