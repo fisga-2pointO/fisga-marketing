@@ -13,7 +13,7 @@ const FAQ_ITEMS = [
     {
         id: "Sec11Q1",
         q: "¿Qué es Fisga?",
-        a: "Fisga es una plataforma de inteligencia de decisión para marcas de consumo masivo. Mide el mercado para una decisión específica, como precio, posicionamiento o un lanzamiento, y entrega una respuesta clara con la evidencia detrás, en minutos.",
+        a: "Fisga es una plataforma de inteligencia de decisión para marcas de consumo masivo. Dale una decisión, precio, posicionamiento o un lanzamiento, y modela a los compradores de tu mercado frente a datos federales, luego entrega una respuesta clara con la evidencia detrás, en minutos.",
         expanded: true,
     },
     {

@@ -13,7 +13,7 @@ const FAQ_ITEMS = [
     {
         id: "Sec11Q1",
         q: "What is Fisga?",
-        a: "Fisga is a decision intelligence platform for CPG brands. It measures the market for one decision, such as pricing, positioning or a launch, and returns a clear call with the evidence behind it, in minutes.",
+        a: "Fisga is a decision intelligence platform for CPG brands. Give it one decision, pricing, positioning, a launch, a new market, and it models the buyers who matter against federal data, then returns a clear, evidence-backed call in minutes.",
         expanded: true,
     },
     {
