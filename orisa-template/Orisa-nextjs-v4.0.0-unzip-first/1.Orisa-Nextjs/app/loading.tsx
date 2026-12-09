@@ -55,11 +55,11 @@ export default function Loading() {
             <div className="page-loader" ref={loaderRef}>
                 <div className="page-loader-logo hide-animation">
                     <Image
-                        alt="orisa"
-                        src="/assets/imgs/template/logo/logo-w.svg"
-                        width={98}
-                        height={30}
-                        style={{ width: "auto", height: "auto" }}
+                        alt="Fisga"
+                        src="/assets/imgs/template/logo/fisga-logo-white-dot.png"
+                        width={1384}
+                        height={471}
+                        style={{ width: "140px", height: "auto" }}
                     />
                 </div>
                 <div className="bar" />

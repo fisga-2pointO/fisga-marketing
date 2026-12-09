@@ -43,9 +43,9 @@ const STAT_DATA = [
 ];
 
 const IMG_DATA = [
-    { src: "/assets/imgs/pages/home-7/sec2-img-1.webp", alt: "orisa" },
-    { src: "/assets/imgs/pages/home-7/sec2-img-2.webp", alt: "orisa" },
-    { src: "/assets/imgs/pages/home-7/sec2-img-3.webp", alt: "orisa" },
+    { src: "/assets/imgs/pages/home-7/sec2-img-1.webp", alt: "A team presenting growth charts in a pitch meeting" },
+    { src: "/assets/imgs/pages/home-7/sec2-img-2.webp", alt: "A team reviewing printed charts and data spread across a table" },
+    { src: "/assets/imgs/pages/home-7/sec2-img-3.webp", alt: "A shopper choosing between two competing energy drink brands on a store shelf" },
 ];
 
 const EYEBROW_ARROW_SVG = (

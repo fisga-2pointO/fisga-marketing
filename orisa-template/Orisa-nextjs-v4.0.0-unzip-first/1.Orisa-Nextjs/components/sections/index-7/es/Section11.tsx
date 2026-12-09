@@ -49,7 +49,7 @@ const FAQ_ITEMS = [
 ];
 
 const FAQ_PLAIN_TEXT_OVERRIDES: Record<string, string> = {
-    Sec11Q4: "Entre 70% y 80%, medido contra resultados conocidos. Fisga está diseñado para mostrar dirección y riesgo, no un único número exacto. Consulta cómo funciona Fisga y sus límites en https://fisga.co/es/methodology.",
+    Sec11Q4: "Entre 70% y 80%, medido contra resultados conocidos. Fisga está diseñado para mostrar dirección y riesgo, no un único número exacto. Consulta cómo funciona Fisga y sus límites en https://www.fisga.co/es/methodology.",
 };
 
 const FAQ_PAGE_SCHEMA = {

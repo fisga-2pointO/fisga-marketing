@@ -8,11 +8,11 @@ export interface LearnArticleSummary {
 export function learnArticleBreadcrumbs(locale: "en" | "es", href: string) {
     const list = locale === "es" ? LEARN_ARTICLES_ES : LEARN_ARTICLES;
     const entry = list.find((item) => item.href === href);
-    const base = locale === "es" ? "https://fisga.co/es" : "https://fisga.co";
+    const base = locale === "es" ? "https://www.fisga.co/es" : "https://www.fisga.co";
     return [
-        { name: locale === "es" ? "Inicio" : "Home", url: locale === "es" ? "https://fisga.co/es" : "https://fisga.co/" },
+        { name: locale === "es" ? "Inicio" : "Home", url: locale === "es" ? "https://www.fisga.co/es" : "https://www.fisga.co/" },
         { name: locale === "es" ? "Aprende" : "Learn", url: `${base}/learn` },
-        { name: entry?.title ?? "", url: `https://fisga.co${href}` },
+        { name: entry?.title ?? "", url: `https://www.fisga.co${href}` },
     ];
 }
 

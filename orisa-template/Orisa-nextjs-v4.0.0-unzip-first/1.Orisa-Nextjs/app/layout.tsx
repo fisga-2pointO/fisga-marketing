@@ -66,11 +66,41 @@ export const metadata: Metadata = {
 const ORGANIZATION_SCHEMA = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://www.fisga.co/#organization",
     name: "Fisga",
     url: "https://www.fisga.co",
     logo: "https://www.fisga.co/assets/imgs/template/logo/fisga-logo-dark-dot.png",
     description: "Decision intelligence platform for CPG brands, grounded in federal data.",
     sameAs: ["https://www.linkedin.com/company/fisga-ai-insights/"],
+    knowsAbout: [
+        "Price & Pricing Research",
+        "Market Segmentation",
+        "Concept Testing",
+        "Packaged Goods",
+        "Census Data & Demographic Analysis",
+    ],
+    hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Fisga study types",
+        itemListElement: [
+            {
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: "Price & Pricing Research" },
+            },
+            {
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: "Market Segmentation" },
+            },
+            {
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: "Concept Testing" },
+            },
+            {
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: "Census Data & Demographic Analysis" },
+            },
+        ],
+    },
 };
 
 const WEBSITE_SCHEMA = {
@@ -79,7 +109,7 @@ const WEBSITE_SCHEMA = {
     name: "Fisga",
     url: "https://www.fisga.co",
     description: SITE_DESCRIPTION,
-    publisher: { "@type": "Organization", name: "Fisga" },
+    publisher: { "@id": "https://www.fisga.co/#organization" },
     inLanguage: ["en", "es"],
 };
 

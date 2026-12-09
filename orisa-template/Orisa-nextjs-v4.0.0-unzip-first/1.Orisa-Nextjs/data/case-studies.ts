@@ -17,11 +17,11 @@ export interface CaseStudySummary {
 export function caseStudyBreadcrumbs(locale: "en" | "es", href: string) {
     const list = locale === "es" ? CASE_STUDIES_ES : CASE_STUDIES;
     const entry = list.find((item) => item.href === href);
-    const base = locale === "es" ? "https://fisga.co/es" : "https://fisga.co";
+    const base = locale === "es" ? "https://www.fisga.co/es" : "https://www.fisga.co";
     return [
-        { name: locale === "es" ? "Inicio" : "Home", url: locale === "es" ? "https://fisga.co/es" : "https://fisga.co/" },
+        { name: locale === "es" ? "Inicio" : "Home", url: locale === "es" ? "https://www.fisga.co/es" : "https://www.fisga.co/" },
         { name: locale === "es" ? "Casos de Estudio" : "Case Studies", url: `${base}/case-studies` },
-        { name: entry?.title ?? "", url: `https://fisga.co${href}` },
+        { name: entry?.title ?? "", url: `https://www.fisga.co${href}` },
     ];
 }
 
