@@ -11,6 +11,7 @@ const AI_SEARCH_USER_AGENTS = [
     "OAI-SearchBot",
     "ClaudeBot",
     "Claude-Web",
+    "Claude-SearchBot",
     "anthropic-ai",
     "PerplexityBot",
     "Perplexity-User",

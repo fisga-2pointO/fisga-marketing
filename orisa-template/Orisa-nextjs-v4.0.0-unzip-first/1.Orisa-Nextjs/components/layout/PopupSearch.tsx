@@ -38,6 +38,9 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
                                             data-width="30"
                                             src="/assets/imgs/template/logo/fisga-logo-dark-dot.png"
                                             alt="Fisga"
+                                            width={2506}
+                                            height={852}
+                                            loading="lazy"
                                         />
                                     </Link>
                                 </div>

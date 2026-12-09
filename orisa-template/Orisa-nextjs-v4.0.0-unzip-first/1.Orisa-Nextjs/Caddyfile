@@ -37,6 +37,12 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		# This site uses none of these browser features
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		# Report-only for now: logs violations to the browser console instead of
+		# blocking anything, so we can watch for anything this misses before
+		# switching to the enforcing Content-Security-Policy header. Covers the
+		# site's known external calls -- the koalendar.com booking iframe on
+		# /contact and the Google Apps Script endpoint the lead forms post to.
+		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self' https://koalendar.com; connect-src 'self' https://script.google.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 		# Remove Server header
 		-Server
 	}
