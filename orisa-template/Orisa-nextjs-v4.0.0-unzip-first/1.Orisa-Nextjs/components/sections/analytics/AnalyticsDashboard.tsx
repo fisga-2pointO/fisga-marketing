@@ -263,6 +263,18 @@ export default function AnalyticsDashboard() {
         () => assistants.reduce((sum, a) => sum + a.count, 0),
         [assistants]
     );
+    // Which page an assistant sent them to. The prompt itself never reaches
+    // us, so the landing page is the closest thing to knowing what was asked:
+    // somebody who lands on the cookie study was asking about concept testing,
+    // somebody who lands on /methodology was asking how the numbers are made.
+    const aiLandings = useMemo(
+        () =>
+            tally(
+                views.filter((r) => assistantFor(r.ref_host, r.utm_source)),
+                (r) => r.path
+            ),
+        [views]
+    );
 
     if (!isConfigured()) {
         return (
@@ -486,6 +498,26 @@ export default function AnalyticsDashboard() {
                                     rows={assistants}
                                     head="Assistant"
                                     empty="Nobody has arrived from an assistant yet."
+                                />
+                            )}
+                        </div>
+                    </section>
+
+                    <section className={styles.panel} aria-labelledby="ai-landing-heading">
+                        <div className={styles.panelHead}>
+                            <h2 className={styles.panelTitle} id="ai-landing-heading">
+                                What AI sent them to read
+                            </h2>
+                            <span className={styles.panelNote}>Your best clue to the question</span>
+                        </div>
+                        <div className={styles.panelBody}>
+                            {loading ? (
+                                <div className={`${styles.skeleton} ${styles.skelLine}`} aria-hidden="true" />
+                            ) : (
+                                <TallyTable
+                                    rows={aiLandings}
+                                    head="Landing page"
+                                    empty="No assistant has sent anyone yet."
                                 />
                             )}
                         </div>
