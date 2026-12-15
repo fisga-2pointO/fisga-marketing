@@ -18,6 +18,7 @@ import {
     tokenSnapshot,
     type EventRow,
 } from "@/lib/analyticsApi";
+import { assistantFor } from "@/lib/aiSources";
 import UtmBuilder from "./UtmBuilder";
 import styles from "./analytics.module.css";
 
@@ -254,6 +255,14 @@ export default function AnalyticsDashboard() {
     );
     const campaigns = useMemo(() => tally(views, (r) => r.utm_campaign), [views]);
     const linkClicks = useMemo(() => tally(clicks, (r) => r.label), [clicks]);
+    const assistants = useMemo(
+        () => tally(views, (r) => assistantFor(r.ref_host, r.utm_source)),
+        [views]
+    );
+    const fromAi = useMemo(
+        () => assistants.reduce((sum, a) => sum + a.count, 0),
+        [assistants]
+    );
 
     if (!isConfigured()) {
         return (
@@ -384,6 +393,11 @@ export default function AnalyticsDashboard() {
                         <p className={styles.kpiValue}>{loading ? "—" : pages.length}</p>
                     </div>
                     <div className={styles.kpi}>
+                        <p className={styles.kpiLabel}>From AI</p>
+                        <p className={styles.kpiValue}>{loading ? "\u2014" : fromAi}</p>
+                        <p className={styles.kpiNote}>Clicked through from an assistant</p>
+                    </div>
+                    <div className={styles.kpi}>
                         <p className={styles.kpiLabel}>Link taps</p>
                         <p className={styles.kpiValue}>{loading ? "—" : clicks.length}</p>
                         <p className={styles.kpiNote}>Email, calls, LinkedIn, contact card</p>
@@ -452,6 +466,26 @@ export default function AnalyticsDashboard() {
                                     rows={campaigns}
                                     head="Campaign"
                                     empty="No tagged links have been clicked yet. Make one below."
+                                />
+                            )}
+                        </div>
+                    </section>
+
+                    <section className={styles.panel} aria-labelledby="ai-heading">
+                        <div className={styles.panelHead}>
+                            <h2 className={styles.panelTitle} id="ai-heading">
+                                AI assistants
+                            </h2>
+                            <span className={styles.panelNote}>People, not crawlers</span>
+                        </div>
+                        <div className={styles.panelBody}>
+                            {loading ? (
+                                <div className={`${styles.skeleton} ${styles.skelLine}`} aria-hidden="true" />
+                            ) : (
+                                <TallyTable
+                                    rows={assistants}
+                                    head="Assistant"
+                                    empty="Nobody has arrived from an assistant yet."
                                 />
                             )}
                         </div>

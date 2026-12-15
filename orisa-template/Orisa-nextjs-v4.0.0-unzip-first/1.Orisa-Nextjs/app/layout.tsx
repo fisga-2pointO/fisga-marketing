@@ -13,6 +13,7 @@ import "@/public/assets/css/sticky-cards.css";
 import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import SiteAnalytics from "@/components/common/SiteAnalytics";
+import GoogleAnalytics from "@/components/common/GoogleAnalytics";
 
 const robotoBody = Roboto({
     subsets: ["latin"],
@@ -148,6 +149,7 @@ export default function RootLayout({
             <body className={`${robotoBody.variable} ${robotoHeading.variable}`}>
                 <div className="px-blur-bottom"></div>
                 <SiteAnalytics />
+                <GoogleAnalytics />
                 {children}
             </body>
         </html>
