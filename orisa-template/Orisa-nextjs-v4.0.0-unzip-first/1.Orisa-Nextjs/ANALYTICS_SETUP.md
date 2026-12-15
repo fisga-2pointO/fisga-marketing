@@ -34,12 +34,19 @@ Open the SQL editor for the **Fisga Website** project, paste the whole of
 `supabase/site_events.sql`, and run it.
 
 It creates the table and sets the two permissions that matter: the website may
-add rows, and only a signed-in user may read them.
+add rows, and only the named account may read them.
+
+The read policy names `ed@fisga.co` rather than allowing every signed-in user,
+because this Supabase project has other users and "signed in" is not the same
+thing as "me". To give someone else access, add their address to the list in
+that policy and run it again.
 
 ### 2. Make your login
 
 In the same project, go to **Authentication → Users → Add user**, and create one
-with your email and a password you choose. That is the login for `/analytics`.
+for **ed@fisga.co** with a password you choose. That is the login for
+`/analytics`, and it has to be the same address named in the read policy above
+or the dashboard will sign in and show nothing.
 
 Use **Auto Confirm User** so it works straight away.
 
@@ -117,9 +124,9 @@ campaign link and fill the form three pages later, and it still gets the credit.
 **The dashboard says "Not connected yet".** The two build variables are missing.
 They have to be set before the build, so set them and redeploy.
 
-**Signed in, but everything is zero.** Either the table does not exist yet
-(step 1), or nothing has been recorded since the deploy. Visit the live site in
-another tab and reload the dashboard.
+**Signed in, but everything is zero.** Either the account is not one named in
+the read policy (step 1), the table does not exist yet, or nothing has been
+recorded since the deploy. Visit the live site in another tab and reload.
 
 **"That email and password did not match."** The user from step 2 was not
 created, or was created without Auto Confirm.

@@ -66,10 +66,17 @@ create policy "anon can record events"
     to anon
     with check (true);
 
--- Only a signed-in user (you, on /analytics) can read the data back.
+-- Only the named account can read the data back.
+--
+-- "to authenticated" on its own would mean every confirmed user in this
+-- Supabase project, which is not the same thing as "me". This project already
+-- has other users, so the policy names the one address instead.
+--
+-- To let someone else in, add their address to the list.
 drop policy if exists "signed in can read events" on public.site_events;
-create policy "signed in can read events"
+drop policy if exists "named accounts can read events" on public.site_events;
+create policy "named accounts can read events"
     on public.site_events
     for select
     to authenticated
-    using (true);
+    using ((auth.jwt() ->> 'email') in ('ed@fisga.co'));
