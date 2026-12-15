@@ -41,8 +41,9 @@
 		# blocking anything, so we can watch for anything this misses before
 		# switching to the enforcing Content-Security-Policy header. Covers the
 		# site's known external calls -- the koalendar.com booking iframe on
-		# /contact and the Google Apps Script endpoint the lead forms post to.
-		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self' https://koalendar.com; connect-src 'self' https://script.google.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+		# /contact, the Google Apps Script endpoint the lead forms post to,
+		# and the Supabase project the traffic beacon writes to.
+		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self' https://koalendar.com; connect-src 'self' https://script.google.com https://yakrfqkobcqwznherhph.supabase.co; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 		# Remove Server header
 		-Server
 	}
@@ -75,6 +76,19 @@
 	# So Safari/Chrome offer to add it as a contact instead of downloading plain text.
 	@vcf path *.vcf
 	header @vcf Content-Type "text/vcard"
+
+	# Short links. Each one is a memorable address that expands to a real page
+	# with its campaign tags attached, so the page's own beacon records where the
+	# visit came from. 302 and not 301 on purpose: a 301 is cached by the browser
+	# more or less forever, and these need to be repointable.
+	#
+	# To add one, copy a line and change the code and the tags. Keep utm_source
+	# (where it was posted), utm_medium (how) and utm_campaign (which push).
+	@shortlinks path /go/*
+	header @shortlinks Cache-Control "no-store"
+	redir /go/card /ed?utm_source=business-card&utm_medium=print&utm_campaign=ed-card&fz=card
+	redir /go/li /?utm_source=linkedin&utm_medium=social&utm_campaign=li-profile&fz=li
+	redir /go/nl /?utm_source=newsletter&utm_medium=email&utm_campaign=building-fisga&fz=nl
 
 	# Handle static files
 	file_server {
