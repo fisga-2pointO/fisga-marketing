@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { GOOGLE_SHEETS_ENDPOINT } from "@/lib/leadFormEndpoint";
+import { firstTouch } from "@/lib/analytics";
 
 // Early Access lead-capture form, used in both the hero and the closing CTA.
 
@@ -87,7 +88,7 @@ export default function EarlyAccessForm({ idPrefix }: { idPrefix: string }) {
                 method: "POST",
                 mode: "no-cors",
                 headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: new URLSearchParams({ form: "early_access", name, company, email, role }),
+                body: new URLSearchParams({ form: "early_access", name, company, email, role, ...firstTouch() }),
             });
             setStatus("sent");
             form.reset();

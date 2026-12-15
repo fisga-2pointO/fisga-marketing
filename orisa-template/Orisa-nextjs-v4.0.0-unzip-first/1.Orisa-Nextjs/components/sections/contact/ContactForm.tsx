@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { GOOGLE_SHEETS_ENDPOINT } from "@/lib/leadFormEndpoint";
+import { firstTouch } from "@/lib/analytics";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -89,7 +90,7 @@ export default function ContactForm({ idPrefix, locale = "en" }: { idPrefix: str
                 method: "POST",
                 mode: "no-cors",
                 headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: new URLSearchParams({ form: "contact", name, email, company, message }),
+                body: new URLSearchParams({ form: "contact", name, email, company, message, ...firstTouch() }),
             });
             setStatus("sent");
             form.reset();

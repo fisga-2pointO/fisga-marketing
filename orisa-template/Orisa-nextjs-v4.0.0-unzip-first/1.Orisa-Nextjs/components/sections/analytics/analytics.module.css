@@ -1,0 +1,501 @@
+/* Scoped to the /analytics page. A CSS module so none of this can leak into
+   the marketing site, and so Bootstrap's global table and form rules do not
+   fight it. Every colour is stated here rather than inherited. */
+
+.page {
+    --ink: #0c0c0a;
+    --paper: #f7f7f4;
+    --card: #ffffff;
+    --yellow: #ebfc72;
+    --muted: #6b6b64;
+    --line: rgba(0, 0, 0, 0.1);
+    --line-strong: rgba(0, 0, 0, 0.18);
+    --bar: #2f2f28;
+
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--at-ff-body), "Roboto", system-ui, sans-serif;
+    padding: 28px max(16px, env(safe-area-inset-right, 0px)) 72px
+        max(16px, env(safe-area-inset-left, 0px));
+}
+
+.shell {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* ---------- header ---------- */
+
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.title {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.sub {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.headActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ---------- range tabs ---------- */
+
+.ranges {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.range {
+    appearance: none;
+    border: 0;
+    border-right: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    padding: 9px 15px;
+    min-height: 40px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.range:last-child {
+    border-right: 0;
+}
+
+.range:hover {
+    background: #f0efe9;
+    color: var(--ink);
+}
+
+.rangeOn,
+.rangeOn:hover {
+    background: var(--ink);
+    color: #fff;
+}
+
+/* ---------- cards ---------- */
+
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--line-strong);
+    border: 1px solid var(--line-strong);
+    margin: 22px 0 0;
+}
+
+.kpi {
+    background: var(--card);
+    padding: 16px 18px 18px;
+    min-width: 0;
+}
+
+.kpiLabel {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.kpiValue {
+    margin: 8px 0 0;
+    font-size: 29px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpiNote {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    margin-top: 22px;
+    min-width: 0;
+}
+
+.panelHead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.panelTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.panelNote {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.panelBody {
+    padding: 18px;
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.cols > .panel {
+    margin-top: 0;
+}
+
+/* ---------- chart ---------- */
+
+.chartWrap {
+    overflow-x: auto;
+}
+
+.chart {
+    display: block;
+    width: 100%;
+    min-width: 700px;
+    height: auto;
+}
+
+.chartBar {
+    fill: var(--bar);
+}
+
+.chartBar:hover {
+    fill: var(--ink);
+}
+
+.chartAxis {
+    fill: var(--muted);
+    font-size: 12px;
+    font-family: var(--at-ff-body), "Roboto", system-ui, sans-serif;
+}
+
+.chartGrid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+
+/* ---------- tables ---------- */
+
+.tableWrap {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: var(--ink);
+    margin: 0;
+}
+
+.table th,
+.table td {
+    text-align: left;
+    padding: 9px 12px 9px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    color: var(--ink);
+}
+
+.table th {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-right: 0;
+}
+
+.pathCell {
+    word-break: break-word;
+}
+
+.meter {
+    position: relative;
+    display: block;
+    height: 4px;
+    margin-top: 6px;
+    background: #ecebe5;
+}
+
+.meterFill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--bar);
+}
+
+.empty {
+    margin: 0;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ---------- forms ---------- */
+
+.field {
+    display: block;
+    margin-bottom: 14px;
+}
+
+.label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: var(--ink);
+}
+
+.hint {
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.input,
+.select {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    padding: 10px 12px;
+    min-height: 44px;
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.range:focus-visible,
+.button:focus-visible,
+.ghostButton:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.button {
+    appearance: none;
+    border: 0;
+    border-radius: 3px;
+    background: var(--ink);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 20px;
+    min-height: 44px;
+    cursor: pointer;
+    transition: opacity 0.18s ease;
+}
+
+.button:hover:not(:disabled) {
+    opacity: 0.86;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.ghostButton {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    padding: 10px 15px;
+    min-height: 40px;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.ghostButton:hover {
+    background: #f0efe9;
+}
+
+.error {
+    margin: 0 0 14px;
+    padding: 11px 13px;
+    font-size: 13px;
+    background: #fdeceb;
+    border: 1px solid #e4b4b0;
+    color: #8a2019;
+    border-radius: 3px;
+}
+
+/* ---------- utm builder output ---------- */
+
+.output {
+    margin-top: 6px;
+    padding: 13px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    word-break: break-all;
+    color: var(--ink);
+}
+
+.outputRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.copied {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ---------- login ---------- */
+
+.login {
+    max-width: 380px;
+    margin: 12vh auto 0;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    padding: 28px 26px 30px;
+}
+
+.loginTitle {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.loginSub {
+    margin: 0 0 20px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.mark {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--yellow);
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    margin-right: 8px;
+    vertical-align: 1px;
+}
+
+/* ---------- loading skeleton ---------- */
+
+.skeleton {
+    background: linear-gradient(90deg, #ededE7 25%, #f4f3ee 50%, #ededE7 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+    border-radius: 2px;
+}
+
+.skelLine {
+    height: 12px;
+    margin-bottom: 10px;
+}
+
+.skelChart {
+    height: 180px;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+
+    .range,
+    .button,
+    .ghostButton,
+    .chartBar {
+        transition: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .page {
+        padding-top: 20px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    .kpiValue {
+        font-size: 25px;
+    }
+}
+
+/* Two fields side by side once there is room, so the builder stays compact
+   instead of becoming a long column of full-width inputs. */
+@media (min-width: 720px) {
+    .fieldGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 20px;
+    }
+
+    .fieldGrid > .fieldWide {
+        grid-column: 1 / -1;
+    }
+}
