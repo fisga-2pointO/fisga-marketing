@@ -8,6 +8,8 @@
 // database. The anon key below is public by design and grants nothing on its
 // own. See supabase/site_events.sql.
 
+import { isCountedPath } from "./analytics";
+
 const URL_BASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -25,6 +27,11 @@ export type EventRow = {
     tag: string | null;
     visit: string | null;
     device: string | null;
+    country: string | null;
+    country_code: string | null;
+    region: string | null;
+    city: string | null;
+    org: string | null;
 };
 
 export function isConfigured(): boolean {
@@ -117,7 +124,9 @@ export async function signIn(email: string, password: string): Promise<string> {
     return data.access_token;
 }
 
-const COLUMNS = "ts,kind,path,label,ref_host,utm_source,utm_medium,utm_campaign,tag,visit,device";
+const COLUMNS =
+    "ts,kind,path,label,ref_host,utm_source,utm_medium,utm_campaign,tag,visit,device," +
+    "country,country_code,region,city,org";
 const PAGE_SIZE = 1000;
 const MAX_PAGES = 25;
 
@@ -128,6 +137,10 @@ const MAX_PAGES = 25;
  * Range headers instead of asking for everything at once and silently getting a
  * truncated answer. `capped` says the walk hit its own ceiling, so the page can
  * say so rather than quietly under-reporting.
+ *
+ * Views of the dashboard itself are dropped here. The site stopped recording
+ * them, but rows written before that are still stored, and counting them would
+ * mean every figure on this page included the act of reading it.
  */
 export async function fetchEvents(
     token: string,
@@ -159,7 +172,9 @@ export async function fetchEvents(
         if (!res.ok) throw new Error("Could not load the numbers. Please try again.");
 
         const batch = (await res.json()) as EventRow[];
-        rows.push(...batch);
+        rows.push(...batch.filter((r) => isCountedPath(r.path)));
+        // The cap is about how much was fetched, not how much survived the
+        // filter, so this tests the batch rather than what was kept.
         if (batch.length < PAGE_SIZE) return { rows, capped: false };
     }
     return { rows, capped: true };

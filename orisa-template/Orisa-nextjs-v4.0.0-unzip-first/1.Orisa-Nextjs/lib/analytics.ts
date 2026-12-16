@@ -6,7 +6,10 @@
 // Nothing here identifies a person: no cookie, no IP address, no fingerprint.
 // The only id is `visit`, a random string held in sessionStorage that dies with
 // the tab. That is enough to tell one visit from another and nothing more, so
-// the site needs no cookie banner for it.
+// the site needs no cookie banner for it. A rough location comes from lib/geo,
+// which never stores the address it was derived from.
+
+import { cachedGeo, lookupGeo, type Geo } from "./geo";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -21,6 +24,19 @@ export type Utm = Partial<Record<UtmKey, string>> & { tag?: string };
 
 const VISIT_KEY = "fz_visit";
 const FIRST_TOUCH_KEY = "fz_first";
+
+// Pages that must never count as traffic.
+//
+// The traffic dashboard is itself a page on the site, so without this, opening
+// it to look at the numbers adds to them. It was reliably the most visited page
+// on fisga.co, which made the figures mostly a record of us checking the
+// figures. The /__ paths are the throwaway ones used to verify an install.
+const NOT_TRAFFIC = [/^\/analytics(\/|$)/, /^\/__/];
+
+/** False for pages whose views are our own doing rather than real traffic. */
+export function isCountedPath(path: string): boolean {
+    return !NOT_TRAFFIC.some((re) => re.test(path));
+}
 
 type Event = {
     kind: "view" | "click";
@@ -109,8 +125,48 @@ export function firstTouch(): Utm {
     return {};
 }
 
+function write(body: Record<string, unknown>): Promise<Response | null> {
+    return fetch(`${ENDPOINT}/rest/v1/site_events`, {
+        method: "POST",
+        // The click handler fires while the browser is already leaving the
+        // page, so the request has to be allowed to outlive it.
+        keepalive: true,
+        headers: {
+            "Content-Type": "application/json",
+            apikey: KEY as string,
+            Authorization: `Bearer ${KEY}`,
+            Prefer: "return=minimal",
+        },
+        body: JSON.stringify(body),
+    }).catch(() => null);
+}
+
+/**
+ * Record one row, falling back to a row without the location.
+ *
+ * The location columns are added by a separate migration, and a table that has
+ * not had it run yet rejects the whole row for naming columns it does not
+ * have. Without this, deploying the site before running the migration would
+ * stop every event being recorded, not just the location, and would do it
+ * silently. The retry keeps plain traffic working either way.
+ */
+function post(body: Record<string, unknown>, place?: Record<string, unknown>): void {
+    try {
+        const full = place ? { ...body, ...place } : body;
+        void write(full).then((res) => {
+            if (!place || !res || res.ok) return;
+            // 400 here means the column does not exist. Anything else will fail
+            // the same way a second time, so only that one is worth retrying.
+            if (res.status === 400) void write(body);
+        });
+    } catch {
+        // A blocked or failed beacon must never affect the page.
+    }
+}
+
 function send(event: Event): void {
     if (!configured() || !onLiveSite()) return;
+    if (!isCountedPath(event.path)) return;
 
     const utm = utmFromUrl();
     const body = {
@@ -128,25 +184,25 @@ function send(event: Event): void {
         device: device(),
     };
 
-    try {
-        void fetch(`${ENDPOINT}/rest/v1/site_events`, {
-            method: "POST",
-            // The click handler fires while the browser is already leaving the
-            // page, so the request has to be allowed to outlive it.
-            keepalive: true,
-            headers: {
-                "Content-Type": "application/json",
-                apikey: KEY as string,
-                Authorization: `Bearer ${KEY}`,
-                Prefer: "return=minimal",
-            },
-            body: JSON.stringify(body),
-        }).catch(() => {
-            // A blocked or failed beacon must never affect the page.
-        });
-    } catch {
-        // Same.
+    // Known already, which is every page after the first in a visit.
+    const here = cachedGeo();
+    if (here) {
+        post(body, here);
+        return;
     }
+
+    // A click happens as the browser is leaving, so it goes at once and takes
+    // whatever we have. The page view that follows carries the location.
+    if (event.kind === "click") {
+        post(body);
+        void lookupGeo();
+        return;
+    }
+
+    // First view of a visit: worth the short wait, because a visit that only
+    // ever loads one page would otherwise never appear on the map. lookupGeo
+    // gives up by itself rather than holding the beacon open.
+    void lookupGeo().then((geo: Geo) => post(body, geo));
 }
 
 export function recordView(path: string): void {
