@@ -19,7 +19,9 @@ import {
     type EventRow,
 } from "@/lib/analyticsApi";
 import { assistantFor } from "@/lib/aiSources";
+import { COUNTRY_NAMES } from "@/lib/worldMap";
 import UtmBuilder from "./UtmBuilder";
+import WorldMap, { type CountryCount } from "./WorldMap";
 import styles from "./analytics.module.css";
 
 const RANGES = [
@@ -32,6 +34,7 @@ const RANGES = [
 // bookmark: fisga.co/analytics#ai
 const VIEWS = [
     { id: "overview", label: "Overview" },
+    { id: "places", label: "Places" },
     { id: "ai", label: "AI visits" },
     { id: "campaigns", label: "Campaigns" },
     { id: "live", label: "Live" },
@@ -52,6 +55,30 @@ function tally(rows: EventRow[], pick: (r: EventRow) => string | null): Tally[] 
     }
     return [...counts.entries()]
         .map(([key, count]) => ({ key, count }))
+        .sort((a, b) => b.count - a.count);
+}
+
+/**
+ * Distinct visits per key, rather than page views.
+ *
+ * For places this is the honest unit: someone reading six pages from Lisbon is
+ * one person in Lisbon, not six. A visit is counted under the first place we
+ * managed to resolve for it.
+ */
+function tallyVisits(rows: EventRow[], pick: (r: EventRow) => string | null): Tally[] {
+    const seen = new Map<string, Set<string>>();
+    for (const r of rows) {
+        const k = pick(r);
+        if (!k) continue;
+        // A visit with storage blocked has no id; count the row on its own so
+        // it is not silently dropped.
+        const who = r.visit ?? `row:${r.ts}`;
+        const set = seen.get(k) ?? new Set<string>();
+        set.add(who);
+        seen.set(k, set);
+    }
+    return [...seen.entries()]
+        .map(([key, who]) => ({ key, count: who.size }))
         .sort((a, b) => b.count - a.count);
 }
 
@@ -171,9 +198,21 @@ function Bars({ data }: { data: { day: string; count: number }[] }) {
     );
 }
 
-function TallyTable({ rows, head, empty }: { rows: Tally[]; head: string; empty: string }) {
+function TallyTable({
+    rows,
+    head,
+    empty,
+    unit = "Views",
+    limit = 8,
+}: {
+    rows: Tally[];
+    head: string;
+    empty: string;
+    unit?: string;
+    limit?: number;
+}) {
     if (!rows.length) return <p className={styles.empty}>{empty}</p>;
-    const top = rows.slice(0, 8);
+    const top = rows.slice(0, limit);
     const max = top[0].count;
     return (
         <div className={styles.tableWrap}>
@@ -182,7 +221,7 @@ function TallyTable({ rows, head, empty }: { rows: Tally[]; head: string; empty:
                     <tr>
                         <th scope="col">{head}</th>
                         <th scope="col" className={styles.num}>
-                            Views
+                            {unit}
                         </th>
                     </tr>
                 </thead>
@@ -387,6 +426,46 @@ export default function AnalyticsDashboard() {
         [views]
     );
 
+    // Places. Counted by visit, and only over rows a location was resolved for.
+    const placed = useMemo(() => views.filter((r) => r.country_code), [views]);
+    const locatedVisits = useMemo(
+        () => new Set(placed.map((r) => r.visit).filter(Boolean)).size,
+        [placed]
+    );
+
+    const countries = useMemo(
+        () => tallyVisits(placed, (r) => r.country_code),
+        [placed]
+    );
+    const mapData = useMemo<CountryCount[]>(
+        () =>
+            countries.map((c) => ({
+                code: c.key,
+                name: COUNTRY_NAMES[c.key] ?? c.key,
+                count: c.count,
+            })),
+        [countries]
+    );
+    const countryRows = useMemo(
+        () => mapData.map((c) => ({ key: c.name, count: c.count })),
+        [mapData]
+    );
+    const regions = useMemo(
+        () =>
+            tallyVisits(placed, (r) =>
+                r.region ? `${r.region}, ${r.country_code}` : null
+            ),
+        [placed]
+    );
+    const cities = useMemo(
+        () =>
+            tallyVisits(placed, (r) =>
+                r.city ? `${r.city}, ${r.region ?? r.country_code}` : null
+            ),
+        [placed]
+    );
+    const orgs = useMemo(() => tallyVisits(placed, (r) => r.org), [placed]);
+
     const liveFeed = useMemo(
         () => [...liveRows].sort((a, b) => (a.ts < b.ts ? 1 : -1)).slice(0, 40),
         [liveRows]
@@ -572,6 +651,129 @@ export default function AnalyticsDashboard() {
                                 <TallyTable rows={sources} head="Source" empty="Nothing recorded yet." />
                             </Panel>
                         </div>
+                    </>
+                )}
+
+                {view === "places" && (
+                    <>
+                        <section className={styles.kpis} aria-busy={loading}>
+                            <div className={styles.kpi}>
+                                <p className={styles.kpiLabel}>Countries</p>
+                                <p className={styles.kpiValue}>{dash ?? countries.length}</p>
+                            </div>
+                            <div className={styles.kpi}>
+                                <p className={styles.kpiLabel}>Cities</p>
+                                <p className={styles.kpiValue}>{dash ?? cities.length}</p>
+                            </div>
+                            <div className={styles.kpi}>
+                                <p className={styles.kpiLabel}>Top country</p>
+                                <p className={styles.kpiValue}>
+                                    {dash ?? (mapData.length ? mapData[0].name : "None yet")}
+                                </p>
+                                {!loading && mapData.length > 0 && (
+                                    <p className={styles.kpiNote}>
+                                        {mapData[0].count}{" "}
+                                        {mapData[0].count === 1 ? "visit" : "visits"}
+                                    </p>
+                                )}
+                            </div>
+                            <div className={styles.kpi}>
+                                <p className={styles.kpiLabel}>Visits placed</p>
+                                <p className={styles.kpiValue}>
+                                    {dash ?? `${locatedVisits} of ${visits}`}
+                                </p>
+                                <p className={styles.kpiNote}>
+                                    The rest blocked the lookup or arrived before it was added
+                                </p>
+                            </div>
+                        </section>
+
+                        <Panel
+                            title="Where they are"
+                            note="Hover a country for its count"
+                            id="map-h"
+                        >
+                            {loading ? (
+                                <div
+                                    className={`${styles.skeleton} ${styles.skelChart}`}
+                                    aria-hidden="true"
+                                />
+                            ) : (
+                                <>
+                                    <WorldMap data={mapData} />
+                                    {mapData.length === 0 && (
+                                        <p className={styles.empty}>
+                                            No visit has been placed yet. The map fills in as
+                                            people arrive.
+                                        </p>
+                                    )}
+                                </>
+                            )}
+                        </Panel>
+
+                        <div className={styles.cols}>
+                            <Panel title="Countries" id="country-h">
+                                <TallyTable
+                                    rows={countryRows}
+                                    head="Country"
+                                    unit="Visits"
+                                    empty="Nothing placed yet."
+                                />
+                            </Panel>
+                            <Panel title="States and regions" id="region-h">
+                                <TallyTable
+                                    rows={regions}
+                                    head="Region"
+                                    unit="Visits"
+                                    empty="Nothing placed yet."
+                                />
+                            </Panel>
+                        </div>
+
+                        <div className={styles.cols}>
+                            <Panel title="Cities" id="city-h">
+                                <TallyTable
+                                    rows={cities}
+                                    head="City"
+                                    unit="Visits"
+                                    empty="Nothing placed yet."
+                                />
+                            </Panel>
+                            <Panel
+                                title="Networks they came in on"
+                                note="Often the employer, often just an ISP"
+                                id="org-h"
+                            >
+                                <TallyTable
+                                    rows={orgs}
+                                    head="Network"
+                                    unit="Visits"
+                                    empty="Nothing recorded yet."
+                                />
+                            </Panel>
+                        </div>
+
+                        <aside className={styles.note}>
+                            <h3 className={styles.noteTitle}>How close this gets</h3>
+                            <p>
+                                Location comes from the network the visit arrived on, not from
+                                the device. Country is almost always right. City is a good guess
+                                and can be off by a long way, because it points at wherever the
+                                provider routes the connection, which for a phone on mobile data
+                                may be a different state entirely.
+                            </p>
+                            <p>
+                                The network name is the closest honest answer to which company is
+                                visiting. Someone browsing from an office often shows their
+                                employer. Everyone else shows a broadband or mobile provider,
+                                which says nothing about who they are. A VPN makes both the place
+                                and the network meaningless.
+                            </p>
+                            <p>
+                                No IP address is stored. The lookup happens in the visitor&rsquo;s
+                                browser and only its answer is kept.
+                            </p>
+                        </aside>
                     </>
                 )}
 

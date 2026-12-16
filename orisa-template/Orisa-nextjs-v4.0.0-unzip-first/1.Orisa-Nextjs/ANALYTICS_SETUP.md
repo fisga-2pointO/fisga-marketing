@@ -20,15 +20,39 @@ Supabase project: **Fisga Website** (`yakrfqkobcqwznherhph`).
 | Link tap | Someone left by a link: email, phone, LinkedIn, the contact card, Book a call |
 | Source | The site that sent them, or the `utm_source` on a campaign link |
 | Campaign | The `utm_campaign` on a link made in the builder |
+| Place | Country, region and city, from the network the visit arrived on |
+| Network | The organisation that owns that network |
 
 Not recorded: names, emails, IP addresses, cookies, anything that follows a
 person between sites or between days.
+
+Views of `/analytics` itself are not counted. The dashboard is a page on the
+site, so without that rule, checking the numbers would be the biggest single
+source of traffic in them.
+
+### How the place is worked out
+
+The site is a static export with no server of its own, so there is no request
+handler that could read a visitor's IP address. The browser asks `ipwho.is`
+which city its own address maps to, once per visit, and the site stores only
+the answer. That service sees the address; we never receive or store it.
+
+Country is almost always right. City points at wherever the provider routes the
+connection and can be off by a long way, especially on mobile data. A VPN makes
+both the place and the network meaningless.
+
+The network name is the closest honest answer to "which company is this". An
+office visitor often shows their employer. Everyone else shows a broadband or
+mobile provider, which says nothing about who they are.
 
 ---
 
 ## One-time setup
 
 ### 1. Make the table
+
+If the table already exists from an earlier setup, run
+`supabase/site_events_geo.sql` instead, which adds the location columns to it.
 
 Open the SQL editor for the **Fisga Website** project, paste the whole of
 `supabase/site_events.sql`, and run it.
@@ -81,6 +105,16 @@ builds stay out of the numbers.
 `noindex` and absent from the sitemap, so it will not turn up in search.
 
 Pick 7, 30 or 90 days. Everything on the page follows that choice.
+
+Five sections, each with its own address so you can bookmark one:
+
+| Tab | Address | What it answers |
+|---|---|---|
+| Overview | `/analytics#overview` | How much traffic, from where, to which pages |
+| Places | `/analytics#places` | A world map, plus country, region, city and network |
+| AI visits | `/analytics#ai` | Who arrived from ChatGPT and the rest |
+| Campaigns | `/analytics#campaigns` | Tagged links, and the builder that makes them |
+| Live | `/analytics#live` | The last 30 minutes, refreshing itself |
 
 ### Making a campaign link
 
