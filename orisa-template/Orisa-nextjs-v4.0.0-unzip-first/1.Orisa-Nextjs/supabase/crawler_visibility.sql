@@ -92,3 +92,46 @@ create policy crawler_hits_select
     on public.crawler_hits for select
     to authenticated
     using ((auth.jwt() ->> 'email') in ('ed@fisga.co'));
+
+-- 3 ------------------------------------------------------------------------
+--
+-- Dedupe without granting update rights.
+--
+-- The importer used to send `?on_conflict=ts,ip,path`, which is how PostgREST
+-- spells an upsert. PostgREST implements that as ON CONFLICT DO UPDATE, so it
+-- needs an update policy as well as an insert one, and the write was refused
+-- with 42501 even though the insert policy above allows it. Adding an update
+-- policy would let anyone holding the public key rewrite crawler history, not
+-- merely append to it, which is a wider hole than the one we accepted for
+-- inserts.
+--
+-- So the importer now does a plain insert and the duplicate check happens
+-- here. security definer matters: the anon role cannot select from this table,
+-- so without it the trigger would see nothing and drop nothing.
+
+create or replace function public.crawler_hits_skip_dupe()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+    if exists (
+        select 1
+        from public.crawler_hits h
+        where h.ts = new.ts
+          and h.path = new.path
+          and h.ip is not distinct from new.ip
+    ) then
+        return null;  -- already recorded, drop it quietly
+    end if;
+    return new;
+end $$;
+
+drop trigger if exists crawler_hits_skip_dupe on public.crawler_hits;
+create trigger crawler_hits_skip_dupe
+    before insert on public.crawler_hits
+    for each row execute function public.crawler_hits_skip_dupe();
+
+-- Clear the two rows written while diagnosing the above.
+delete from public.crawler_hits where bot in ('probe', 'probe2');

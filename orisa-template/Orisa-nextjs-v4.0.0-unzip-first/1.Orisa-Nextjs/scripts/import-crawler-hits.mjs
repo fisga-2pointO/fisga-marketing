@@ -137,24 +137,36 @@ async function push(rows) {
             "NEXT_PUBLIC_SUPABASE_ANON_KEY is not set. Export it, or run with --dry-run.",
         );
     }
+    // Two rows of the same window with the same key would collide on the
+    // unique index and take the whole batch down with them, so collapse them
+    // here. Rows already stored from an earlier run are dropped by the
+    // crawler_hits_skip_dupe trigger instead; this script cannot check for
+    // them, because the public key may insert but not read.
+    const seen = new Set();
+    const fresh = rows.filter((r) => {
+        const key = `${r.ts}|${r.ip}|${r.path}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+
     let written = 0;
-    for (let i = 0; i < rows.length; i += 500) {
-        const batch = rows.slice(i, i + 500);
-        const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/crawler_hits?on_conflict=ts,ip,path`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    apikey: SUPABASE_KEY,
-                    Authorization: `Bearer ${SUPABASE_KEY}`,
-                    // Re-importing an overlapping window is expected, so a row
-                    // that is already there is a no-op rather than an error.
-                    Prefer: "resolution=ignore-duplicates,return=minimal",
-                },
-                body: JSON.stringify(batch),
+    for (let i = 0; i < fresh.length; i += 500) {
+        const batch = fresh.slice(i, i + 500);
+        // A plain insert, deliberately not PostgREST's `?on_conflict=` upsert.
+        // That spelling is ON CONFLICT DO UPDATE underneath, so it demands an
+        // update policy, and granting one would let anyone holding this public
+        // key rewrite stored rows rather than only add to them.
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/crawler_hits`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                apikey: SUPABASE_KEY,
+                Authorization: `Bearer ${SUPABASE_KEY}`,
+                Prefer: "return=minimal",
             },
-        );
+            body: JSON.stringify(batch),
+        });
         if (!res.ok) {
             throw new Error(`Supabase refused the batch: ${res.status} ${await res.text()}`);
         }
