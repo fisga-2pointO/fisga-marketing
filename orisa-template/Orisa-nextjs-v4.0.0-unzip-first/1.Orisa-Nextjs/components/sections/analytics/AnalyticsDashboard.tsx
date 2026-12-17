@@ -1055,6 +1055,12 @@ export default function AnalyticsDashboard() {
                                 to date.
                             </p>
                             <p>
+                                The server only keeps about a day of log, and deploying clears it,
+                                so anything not imported before a deploy is lost. Run the import
+                                daily, and again before you deploy, or this tab will have gaps it
+                                cannot tell you about.
+                            </p>
+                            <p>
                                 <strong>ChatGPT-User is the one to watch.</strong> Every other name
                                 here is a machine building an index. That one fires when a person
                                 inside ChatGPT asks it to open a link, so it means someone was

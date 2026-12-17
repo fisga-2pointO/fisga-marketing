@@ -188,8 +188,7 @@ they are recorded, and every human figure on the dashboard excludes them.
 **Everything else** is read from Caddy's access logs and imported by hand:
 
 ```
-node scripts/import-crawler-hits.mjs            # last 24 hours
-node scripts/import-crawler-hits.mjs --since 7d
+node scripts/import-crawler-hits.mjs            # the whole available log
 node scripts/import-crawler-hits.mjs --dry-run  # show, write nothing
 ```
 
@@ -197,6 +196,16 @@ Needs the Railway CLI signed in and the project linked. Re-running over a
 window you have already imported is safe: duplicates are dropped by a unique
 index. Run it whenever you want the Crawlers tab brought up to date; nothing
 runs it automatically.
+
+**How far back it can see is not up to us.** Railway serves only the running
+container's own log and caps a request at 5000 lines, and a deploy starts a
+fresh container, so the old log is gone. Measured on 17 Dec 2026, the whole
+available log covered 23 hours, and `--since 7d` returned exactly the same rows
+as `--since 24h`. Treat roughly a day as the ceiling, less after heavy traffic.
+The practical consequence: run the import daily to accumulate a history, and
+run it before any deploy, or that day's crawler activity is gone for good. The
+script prints the span it actually read, which is the figure to trust over the
+span you asked for.
 
 Before the first run, apply `supabase/crawler_visibility.sql` in the Supabase
 SQL editor. The site keeps working if you do not, it just has nothing to show.
