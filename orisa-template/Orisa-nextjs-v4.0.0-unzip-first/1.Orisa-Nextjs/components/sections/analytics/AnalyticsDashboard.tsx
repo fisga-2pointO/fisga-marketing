@@ -10,6 +10,8 @@ import {
 } from "react";
 import {
     fetchEvents,
+    fetchCrawlerHits,
+    type CrawlerRow,
     forgetToken,
     isConfigured,
     signIn,
@@ -36,6 +38,7 @@ const VIEWS = [
     { id: "overview", label: "Overview" },
     { id: "places", label: "Places" },
     { id: "ai", label: "AI visits" },
+    { id: "crawlers", label: "Crawlers" },
     { id: "campaigns", label: "Campaigns" },
     { id: "live", label: "Live" },
 ] as const;
@@ -44,9 +47,31 @@ type ViewId = (typeof VIEWS)[number]["id"];
 const LIVE_WINDOW_MIN = 30;
 const LIVE_POLL_MS = 20000;
 
+/**
+ * The crawlers that feed AI assistants, as opposed to search engines and SEO
+ * tools. These are the ones worth watching: they are how Fisga gets quoted
+ * when someone asks an assistant about market research.
+ *
+ * ChatGPT-User is the odd one out and the most interesting. It is not a
+ * crawler building an index, it fires when a person inside ChatGPT asks it to
+ * open a link. One of those is a human being sent to the site.
+ */
+const AI_CRAWLERS = new Set([
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "PerplexityBot",
+    "Applebot",
+    "Amazonbot",
+    "Bytespider",
+    "CCBot",
+    "Meta",
+]);
+
 type Tally = { key: string; count: number };
 
-function tally(rows: EventRow[], pick: (r: EventRow) => string | null): Tally[] {
+function tally<T>(rows: T[], pick: (r: T) => string | null): Tally[] {
     const counts = new Map<string, number>();
     for (const r of rows) {
         const k = pick(r);
@@ -289,6 +314,10 @@ export default function AnalyticsDashboard() {
     const [liveOn, setLiveOn] = useState(true);
     const [liveAt, setLiveAt] = useState("");
 
+    // Read from the server logs, not the beacon, because almost no crawler
+    // runs JavaScript. Imported by scripts/import-crawler-hits.mjs.
+    const [crawlers, setCrawlers] = useState<CrawlerRow[]>([]);
+
     // The open view lives in the address, so it can be bookmarked and shared.
     useEffect(() => {
         function fromHash() {
@@ -318,6 +347,11 @@ export default function AnalyticsDashboard() {
             const { rows: got, capped: hitCap } = await fetchEvents(activeToken, since);
             setRows(got);
             setCapped(hitCap);
+            // Separate table, and its absence must not break the page, so it
+            // is fetched after the numbers that matter and never rethrows.
+            fetchCrawlerHits(activeToken, since)
+                .then(setCrawlers)
+                .catch(() => setCrawlers([]));
         } catch (err) {
             setDataError(err instanceof Error ? err.message : "Something went wrong.");
         } finally {
@@ -386,8 +420,21 @@ export default function AnalyticsDashboard() {
         return d.toISOString();
     }, [days]);
 
-    const current = useMemo(() => rows.filter((r) => r.ts >= cutoff), [rows, cutoff]);
-    const previous = useMemo(() => rows.filter((r) => r.ts < cutoff), [rows, cutoff]);
+    // Crawlers that run a browser engine reach the beacon and look exactly
+    // like people. Baidu's renderer was the great majority of what this page
+    // used to call visits, and because each rendered page gets its own
+    // browsing context, every one arrived as a separate session. Splitting
+    // them out here means every number below this line is about people.
+    const human = useMemo(() => rows.filter((r) => !r.bot), [rows]);
+    const botRows = useMemo(() => rows.filter((r) => r.bot), [rows]);
+
+    const current = useMemo(() => human.filter((r) => r.ts >= cutoff), [human, cutoff]);
+    const previous = useMemo(() => human.filter((r) => r.ts < cutoff), [human, cutoff]);
+
+    const botViews = useMemo(
+        () => botRows.filter((r) => r.ts >= cutoff && r.kind === "view"),
+        [botRows, cutoff]
+    );
 
     const views = useMemo(() => current.filter((r) => r.kind === "view"), [current]);
     const prevViews = useMemo(() => previous.filter((r) => r.kind === "view"), [previous]);
@@ -465,6 +512,51 @@ export default function AnalyticsDashboard() {
         [placed]
     );
     const orgs = useMemo(() => tallyVisits(placed, (r) => r.org), [placed]);
+
+    // --- Crawlers -----------------------------------------------------------
+
+    const crawlerIn = useMemo(
+        () => crawlers.filter((c) => c.ts >= cutoff),
+        [crawlers, cutoff]
+    );
+
+    /** Every crawler that read the site, from the logs and from the beacon. */
+    const crawlerTally = useMemo(() => {
+        const n = new Map<string, number>();
+        for (const c of crawlerIn) n.set(c.bot, (n.get(c.bot) ?? 0) + 1);
+        // Browser-engine crawlers reach the beacon too. Counting both means a
+        // crawler is not missing from this list just because it renders.
+        for (const r of botViews) {
+            const k = r.bot as string;
+            n.set(k, (n.get(k) ?? 0) + 1);
+        }
+        return [...n.entries()]
+            .map(([key, count]) => ({ key, count }))
+            .sort((a, b) => b.count - a.count);
+    }, [crawlerIn, botViews]);
+
+    const assistantCrawlers = useMemo(
+        () => crawlerTally.filter((c) => AI_CRAWLERS.has(c.key)),
+        [crawlerTally]
+    );
+
+    const crawlerPages = useMemo(
+        () => tally(crawlerIn.filter((c) => !c.path.startsWith("/robots") &&
+            !c.path.startsWith("/sitemap")), (c) => c.path),
+        [crawlerIn]
+    );
+
+    /** When each crawler was last here, newest first. Answers "is it still coming back?" */
+    const lastSeen = useMemo(() => {
+        const seen = new Map<string, string>();
+        for (const c of crawlers) {
+            const prev = seen.get(c.bot);
+            if (!prev || c.ts > prev) seen.set(c.bot, c.ts);
+        }
+        return [...seen.entries()]
+            .sort((a, b) => (a[1] < b[1] ? 1 : -1))
+            .map(([key, ts]) => ({ key, ts }));
+    }, [crawlers]);
 
     const liveFeed = useMemo(
         () => [...liveRows].sort((a, b) => (a.ts < b.ts ? 1 : -1)).slice(0, 40),
@@ -839,8 +931,144 @@ export default function AnalyticsDashboard() {
                             </p>
                             <p>
                                 The crawlers that read the site to build those answers, GPTBot and
-                                the rest, never run JavaScript and so never appear here. Those are
-                                only visible in the server or CDN logs.
+                                the rest, never run JavaScript and so never appear here. They are
+                                on the Crawlers tab, read from the server logs. A zero here with
+                                activity there is the normal early state: assistants have indexed
+                                Fisga, but nobody has clicked through from one yet.
+                            </p>
+                        </aside>
+                    </>
+                )}
+
+                {view === "crawlers" && (
+                    <>
+                        <section className={styles.kpis} aria-busy={loading}>
+                            <div className={styles.kpi}>
+                                <p className={styles.kpiLabel}>AI crawlers here</p>
+                                <p className={styles.kpiValue}>
+                                    {dash ?? assistantCrawlers.length}
+                                </p>
+                                <p className={styles.kpiNote}>
+                                    of {crawlerTally.length} crawlers in all
+                                </p>
+                            </div>
+                            <div className={styles.kpi}>
+                                <p className={styles.kpiLabel}>Pages they read</p>
+                                <p className={styles.kpiValue}>{dash ?? crawlerPages.length}</p>
+                            </div>
+                            <div className={styles.kpi}>
+                                <p className={styles.kpiLabel}>Crawler requests</p>
+                                <p className={styles.kpiValue}>
+                                    {dash ?? crawlerIn.length + botViews.length}
+                                </p>
+                            </div>
+                            <div className={styles.kpi}>
+                                <p className={styles.kpiLabel}>Busiest</p>
+                                <p className={styles.kpiValue}>
+                                    {dash ??
+                                        (crawlerTally.length ? crawlerTally[0].key : "None yet")}
+                                </p>
+                                {!loading && crawlerTally.length > 0 && (
+                                    <p className={styles.kpiNote}>
+                                        {crawlerTally[0].count} requests
+                                    </p>
+                                )}
+                            </div>
+                        </section>
+
+                        <div className={styles.cols}>
+                            <Panel
+                                title="Assistant crawlers"
+                                note="The ones that decide whether Fisga gets quoted"
+                                id="crawl-ai-h"
+                            >
+                                <TallyTable
+                                    rows={assistantCrawlers}
+                                    head="Crawler"
+                                    unit="Requests"
+                                    empty="No assistant has read the site yet. Run the importer to check."
+                                />
+                            </Panel>
+                            <Panel title="Every crawler" id="crawl-all-h">
+                                <TallyTable
+                                    rows={crawlerTally}
+                                    head="Crawler"
+                                    unit="Requests"
+                                    empty="Nothing imported yet."
+                                />
+                            </Panel>
+                        </div>
+
+                        <div className={styles.cols}>
+                            <Panel
+                                title="What they read"
+                                note="robots.txt and sitemap.xml left out"
+                                id="crawl-pages-h"
+                            >
+                                <TallyTable
+                                    rows={crawlerPages}
+                                    head="Page"
+                                    unit="Requests"
+                                    empty="No content pages crawled in this window."
+                                />
+                            </Panel>
+                            <Panel title="Last seen" note="Is it still coming back?" id="crawl-seen-h">
+                                {lastSeen.length === 0 ? (
+                                    <p className={styles.empty}>Nothing imported yet.</p>
+                                ) : (
+                                    <div className={styles.tableWrap}>
+                                        <table className={styles.table}>
+                                            <thead>
+                                                <tr>
+                                                    <th>Crawler</th>
+                                                    <th>Last visit</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {lastSeen.slice(0, 10).map((c) => (
+                                                    <tr key={c.key}>
+                                                        <td>{c.key}</td>
+                                                        <td className={styles.num}>
+                                                            {agoFrom(c.ts)}
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                )}
+                            </Panel>
+                        </div>
+
+                        <aside className={styles.note}>
+                            <h3 className={styles.noteTitle}>Where these numbers come from</h3>
+                            <p>
+                                Not from this site&apos;s own beacon. Almost no crawler runs
+                                JavaScript, so the beacon never fires for them, which is why this
+                                page showed nothing at all while GPTBot was reading the sitemap.
+                                These come from the web server&apos;s logs instead, imported by
+                                hand.
+                            </p>
+                            <p>
+                                They are a snapshot, not a live feed. Run{" "}
+                                <code>node scripts/import-crawler-hits.mjs</code> to bring them up
+                                to date.
+                            </p>
+                            <p>
+                                The server only keeps about a day of log, and deploying clears it,
+                                so anything not imported before a deploy is lost. Run the import
+                                daily, and again before you deploy, or this tab will have gaps it
+                                cannot tell you about.
+                            </p>
+                            <p>
+                                <strong>ChatGPT-User is the one to watch.</strong> Every other name
+                                here is a machine building an index. That one fires when a person
+                                inside ChatGPT asks it to open a link, so it means someone was
+                                actually sent here.
+                            </p>
+                            <p>
+                                A crawler is only as trustworthy as its name, which anything can
+                                copy. These are grouped by what each one called itself.
                             </p>
                         </aside>
                     </>
