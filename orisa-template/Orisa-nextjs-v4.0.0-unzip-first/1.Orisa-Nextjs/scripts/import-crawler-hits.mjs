@@ -11,13 +11,22 @@
 //
 // Usage, from this directory:
 //
-//     node scripts/import-crawler-hits.mjs            # last 24h
-//     node scripts/import-crawler-hits.mjs --since 7d
+//     node scripts/import-crawler-hits.mjs            # the whole available log
 //     node scripts/import-crawler-hits.mjs --dry-run  # print, write nothing
 //
 // Needs the Railway CLI logged in (`railway whoami`) and the project linked.
 // Re-running over an overlapping window is safe: duplicates are ignored by a
 // unique index on (ts, ip, path).
+//
+// HOW FAR BACK IT CAN SEE, which is less than you would expect:
+// Railway serves only the running container's own log, and caps a single
+// request at 5000 lines. A deploy starts a new container and the old log is
+// gone. In practice that is about a day of traffic, less after a busy day, and
+// nothing at all from before the last deploy. `--since 7d` does not reach any
+// further back than `--since 24h`; it just asks for a window the log cannot
+// fill. So run this daily to keep a history, and run it before deploying
+// anything, or that day's crawler activity is lost for good. The script prints
+// the span it actually read, which is the figure to trust.
 
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -33,7 +42,9 @@ const SERVICE = process.env.RAILWAY_SERVICE || "fisga-marketing";
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry-run");
 const SINCE = valueOf("--since") ?? "24h";
-const LINES = valueOf("--lines") ?? "5000";
+// Railway rejects anything above 5000 with an opaque "Error in limit" message.
+const LINE_CAP = 5000;
+const LINES = String(Math.min(Number(valueOf("--lines") ?? LINE_CAP) || LINE_CAP, LINE_CAP));
 
 function valueOf(flag) {
     const i = args.indexOf(flag);
@@ -158,7 +169,15 @@ const rows = parse(text);
 const byBot = new Map();
 for (const r of rows) byBot.set(r.bot, (byBot.get(r.bot) ?? 0) + 1);
 
-console.log(`Window: last ${SINCE}`);
+// Report the span actually read, not the span asked for: the log is usually
+// shorter than the request, and a figure without its range invites trust it
+// has not earned.
+const stamps = rows.map((r) => r.ts).sort();
+const spanned = stamps.length
+    ? `${stamps[0]} to ${stamps[stamps.length - 1]}`
+    : "nothing in range";
+console.log(`Asked for: last ${SINCE}`);
+console.log(`Actually read: ${spanned}`);
 console.log(`Crawler page requests found: ${rows.length}`);
 for (const [bot, n] of [...byBot].sort((a, b) => b[1] - a[1])) {
     console.log(`  ${String(n).padStart(5)}  ${bot}`);
