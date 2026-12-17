@@ -10,6 +10,7 @@
 // which never stores the address it was derived from.
 
 import { cachedGeo, lookupGeo, type Geo } from "./geo";
+import { botName } from "./botCheck";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -142,20 +143,24 @@ function write(body: Record<string, unknown>): Promise<Response | null> {
 }
 
 /**
- * Record one row, falling back to a row without the location.
+ * Record one row, falling back to a row without the newer columns.
  *
- * The location columns are added by a separate migration, and a table that has
- * not had it run yet rejects the whole row for naming columns it does not
- * have. Without this, deploying the site before running the migration would
- * stop every event being recorded, not just the location, and would do it
- * silently. The retry keeps plain traffic working either way.
+ * The location and crawler columns are added by separate migrations, and a
+ * table that has not had them run yet rejects the whole row for naming columns
+ * it does not have. Without this, deploying the site before running a
+ * migration would stop every event being recorded, not just the new field, and
+ * would do it silently. The retry keeps plain traffic working either way, so
+ * the deploy and the migration can happen in either order.
+ *
+ * `extra` must therefore hold every column added after the original table, and
+ * nothing else: it is exactly the set the retry gives up.
  */
-function post(body: Record<string, unknown>, place?: Record<string, unknown>): void {
+function post(body: Record<string, unknown>, extra?: Record<string, unknown>): void {
     try {
-        const full = place ? { ...body, ...place } : body;
+        const full = extra ? { ...body, ...extra } : body;
         void write(full).then((res) => {
-            if (!place || !res || res.ok) return;
-            // 400 here means the column does not exist. Anything else will fail
+            if (!extra || !res || res.ok) return;
+            // 400 here means a column does not exist. Anything else will fail
             // the same way a second time, so only that one is worth retrying.
             if (res.status === 400) void write(body);
         });
@@ -184,17 +189,22 @@ function send(event: Event): void {
         device: device(),
     };
 
+    // Crawlers that run a browser engine reach this code and otherwise look
+    // exactly like people. Recording what they call themselves lets the
+    // dashboard take them out of the human numbers instead of guessing later.
+    const bot = botName();
+
     // Known already, which is every page after the first in a visit.
     const here = cachedGeo();
     if (here) {
-        post(body, here);
+        post(body, { ...here, bot });
         return;
     }
 
     // A click happens as the browser is leaving, so it goes at once and takes
     // whatever we have. The page view that follows carries the location.
     if (event.kind === "click") {
-        post(body);
+        post(body, { bot });
         void lookupGeo();
         return;
     }
@@ -202,7 +212,7 @@ function send(event: Event): void {
     // First view of a visit: worth the short wait, because a visit that only
     // ever loads one page would otherwise never appear on the map. lookupGeo
     // gives up by itself rather than holding the beacon open.
-    void lookupGeo().then((geo: Geo) => post(body, geo));
+    void lookupGeo().then((geo: Geo) => post(body, { ...geo, bot }));
 }
 
 export function recordView(path: string): void {

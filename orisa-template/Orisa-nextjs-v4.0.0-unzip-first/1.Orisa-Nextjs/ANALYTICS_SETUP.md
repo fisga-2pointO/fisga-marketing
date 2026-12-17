@@ -167,3 +167,54 @@ created, or was created without Auto Confirm.
 
 **A range warns that it has too many events.** The page loads up to 25,000
 events. Pick a shorter range for an exact count.
+
+## Crawlers, and why they need their own tab
+
+The beacon on each page only runs where JavaScript runs. Almost no crawler
+executes JavaScript, so GPTBot, OAI-SearchBot, Googlebot's plain fetcher and
+most scrapers are invisible to it and always will be. For a long time that made
+the dashboard look as though no assistant had ever touched the site, while the
+server logs showed GPTBot reading the sitemap.
+
+Two fixes, which is why there are two places crawlers show up.
+
+**Crawlers that do run JavaScript** reach the beacon and otherwise look exactly
+like people. Baidu's renderer was the great majority of what this page used to
+call visits, and because each rendered page gets its own browsing context,
+every one arrived as a separate session. That is what made the visit count
+nearly equal the page view count. These are now tagged with a `bot` column as
+they are recorded, and every human figure on the dashboard excludes them.
+
+**Everything else** is read from Caddy's access logs and imported by hand:
+
+```
+node scripts/import-crawler-hits.mjs            # last 24 hours
+node scripts/import-crawler-hits.mjs --since 7d
+node scripts/import-crawler-hits.mjs --dry-run  # show, write nothing
+```
+
+Needs the Railway CLI signed in and the project linked. Re-running over a
+window you have already imported is safe: duplicates are dropped by a unique
+index. Run it whenever you want the Crawlers tab brought up to date; nothing
+runs it automatically.
+
+Before the first run, apply `supabase/crawler_visibility.sql` in the Supabase
+SQL editor. The site keeps working if you do not, it just has nothing to show.
+
+### Reading the Crawlers tab
+
+`ChatGPT-User` is the one worth watching. Every other name is a machine
+building an index. That one fires when a person inside ChatGPT asks it to open
+a link, so it means a human was actually sent to the site.
+
+A zero on **AI visits** alongside activity on **Crawlers** is the normal early
+state: assistants have read and indexed Fisga, but nobody has clicked through
+from one yet. Indexing comes first and referrals follow.
+
+Crawlers are grouped by what they call themselves, which anything can copy. To
+confirm a crawler is genuine, check that its address really belongs to who it
+claims, which is why `crawler_hits` keeps the IP:
+
+```
+host 116.179.37.148     # -> baiduspider-...crawl.baidu.com
+```

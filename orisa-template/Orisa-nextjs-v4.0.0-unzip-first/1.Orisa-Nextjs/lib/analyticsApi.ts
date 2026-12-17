@@ -32,6 +32,17 @@ export type EventRow = {
     region: string | null;
     city: string | null;
     org: string | null;
+    /** What the visitor called itself, when that was a crawler. Null for people. */
+    bot: string | null;
+};
+
+/** One request from a declared crawler, read from the server logs. */
+export type CrawlerRow = {
+    ts: string;
+    bot: string;
+    ip: string | null;
+    path: string;
+    status: number | null;
 };
 
 export function isConfigured(): boolean {
@@ -124,9 +135,10 @@ export async function signIn(email: string, password: string): Promise<string> {
     return data.access_token;
 }
 
-const COLUMNS =
+const COLUMNS_BEFORE_BOT =
     "ts,kind,path,label,ref_host,utm_source,utm_medium,utm_campaign,tag,visit,device," +
     "country,country_code,region,city,org";
+const COLUMNS = `${COLUMNS_BEFORE_BOT},bot`;
 const PAGE_SIZE = 1000;
 const MAX_PAGES = 25;
 
@@ -146,11 +158,32 @@ export async function fetchEvents(
     token: string,
     since: Date
 ): Promise<{ rows: EventRow[]; capped: boolean }> {
+    try {
+        return await fetchEventsWith(token, since, COLUMNS);
+    } catch (err) {
+        // A column the migration has not added yet makes PostgREST reject the
+        // whole query. Falling back means the dashboard keeps working before
+        // the migration is run, instead of showing an error that looks like a
+        // sign-in problem. Anything else is a real failure and is rethrown.
+        if (err instanceof MissingColumn) {
+            return fetchEventsWith(token, since, COLUMNS_BEFORE_BOT);
+        }
+        throw err;
+    }
+}
+
+class MissingColumn extends Error {}
+
+async function fetchEventsWith(
+    token: string,
+    since: Date,
+    columns: string
+): Promise<{ rows: EventRow[]; capped: boolean }> {
     if (!isConfigured()) return { rows: [], capped: false };
 
     const query =
         `${URL_BASE}/rest/v1/site_events` +
-        `?select=${COLUMNS}` +
+        `?select=${columns}` +
         `&ts=gte.${encodeURIComponent(since.toISOString())}` +
         `&order=ts.asc`;
 
@@ -169,6 +202,7 @@ export async function fetchEvents(
             forgetToken();
             throw new Error("Your session expired. Please sign in again.");
         }
+        if (res.status === 400) throw new MissingColumn();
         if (!res.ok) throw new Error("Could not load the numbers. Please try again.");
 
         const batch = (await res.json()) as EventRow[];
@@ -178,4 +212,53 @@ export async function fetchEvents(
         if (batch.length < PAGE_SIZE) return { rows, capped: false };
     }
     return { rows, capped: true };
+}
+
+/**
+ * Crawler requests taken from the server logs.
+ *
+ * These cannot come from the page beacon: almost every crawler ignores
+ * JavaScript, so it never runs. They are imported separately by
+ * scripts/import-crawler-hits.mjs.
+ *
+ * Returns an empty list rather than throwing when the table does not exist
+ * yet, so the dashboard still works before the migration has been run.
+ */
+export async function fetchCrawlerHits(
+    token: string,
+    since: Date
+): Promise<CrawlerRow[]> {
+    if (!isConfigured()) return [];
+
+    const query =
+        `${URL_BASE}/rest/v1/crawler_hits` +
+        `?select=ts,bot,ip,path,status` +
+        `&ts=gte.${encodeURIComponent(since.toISOString())}` +
+        `&order=ts.desc`;
+
+    const rows: CrawlerRow[] = [];
+    for (let page = 0; page < MAX_PAGES; page++) {
+        const from = page * PAGE_SIZE;
+        const res = await fetch(query, {
+            headers: {
+                apikey: KEY as string,
+                Authorization: `Bearer ${token}`,
+                Range: `${from}-${from + PAGE_SIZE - 1}`,
+            },
+        });
+
+        if (res.status === 401 || res.status === 403) {
+            forgetToken();
+            throw new Error("Your session expired. Please sign in again.");
+        }
+        // 404 is "the migration has not been run". That is a normal state on a
+        // fresh install and must not take the rest of the page down with it.
+        if (res.status === 404) return [];
+        if (!res.ok) return rows;
+
+        const batch = (await res.json()) as CrawlerRow[];
+        rows.push(...batch);
+        if (batch.length < PAGE_SIZE) break;
+    }
+    return rows;
 }

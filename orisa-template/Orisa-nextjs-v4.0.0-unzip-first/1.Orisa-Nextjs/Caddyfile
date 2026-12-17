@@ -73,6 +73,12 @@
 	}
 	request_header @htmlPages -Range
 
+	# /about is a guess people and crawlers make, and it 404ed: there is no
+	# company about page, only the founder's, one level down. Send them there
+	# rather than to a dead end. Seen in the access logs as real 404s.
+	redir /about /about/ed-henriques permanent
+	redir /es/about /es/about/ed-henriques permanent
+
 	# So Safari/Chrome offer to add it as a contact instead of downloading plain text.
 	@vcf path *.vcf
 	header @vcf Content-Type "text/vcard"

@@ -1,0 +1,5 @@
+# Security notes are deliberately NOT committed.
+# This repository is PUBLIC (gh repo view --json visibility).
+# Publishing an audit of our own weaknesses would hand attackers a map.
+security/
+.DS_Store
